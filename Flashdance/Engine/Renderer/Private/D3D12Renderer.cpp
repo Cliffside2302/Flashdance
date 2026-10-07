@@ -1,8 +1,9 @@
 #include <Renderer\\Public\\Renderer.h>
 
 #include <vector>
+#include "Renderer.h"
 
-void Renderer::Initialize(HWND hwnd)
+void D3D12Renderer::Initialize(HWND hwnd)
 {
 	this->hwnd = hwnd;
 
@@ -21,7 +22,7 @@ void Renderer::Initialize(HWND hwnd)
 
 }
 
-void Renderer::Update()
+void D3D12Renderer::Update()
 {
 	FLOAT clearColor[4] = { 0.3f, 0.3f, 0.5f, 1.0f };
 
@@ -38,12 +39,22 @@ void Renderer::Update()
 	swapChain->Present(0, DXGI_PRESENT_TEST);
 }
 
-
-void Renderer::Shutdown()
+void D3D12Renderer::EnableDebugLayer()
 {
-//	WaitForGPU();
-//	CloseHandle(fenceEvent);
-//
+    if (SUCCEEDED(D3D12GetDebugInterface(IID_PPV_ARGS(&debugController))))
+    {
+        debugController->EnableDebugLayer();
+    }
+	else {
+		//Handle Error
+	}
+}
+
+void D3D12Renderer::Shutdown()
+{
+	WaitForGPU();
+	CloseHandle(fenceEvent);
+
 //	//TODO: release all resources
 //
 //	debugger->DisableDebugLayer();
@@ -53,7 +64,7 @@ void Renderer::Shutdown()
 }
 
 
-void Renderer::WaitForGPU()
+void D3D12Renderer::WaitForGPU()
 {
 	//Increase fenceValue and Signal fence after completion with new value
 	++fenceValue;
@@ -61,13 +72,13 @@ void Renderer::WaitForGPU()
 
 	if ( graphicsFence->GetCompletedValue() < fenceValue )
 	{
-		graphicsFence->SetEventOnCompletion(fenceValue, Renderer::fenceEvent);
+		graphicsFence->SetEventOnCompletion(fenceValue, D3D12Renderer::fenceEvent);
 		WaitForSingleObject(fenceEvent, 5000); //Wait max 1 second for frame to be completed
 	}
 }
 
 
-void Renderer::CreateDevice()
+void D3D12Renderer::CreateDevice()
 {
 	IDXGIFactory7* factory;
 	HRESULT hr = CreateDXGIFactory2(DXGI_CREATE_FACTORY_DEBUG, IID_PPV_ARGS(&factory));
@@ -111,7 +122,7 @@ void Renderer::CreateDevice()
 
 
 
-void Renderer::CreatePSOs()
+void D3D12Renderer::CreatePSOs()
 {
 
 	D3D12_INPUT_ELEMENT_DESC pInputElements[] = {
@@ -179,18 +190,18 @@ void Renderer::CreatePSOs()
 //}
 
 
-void Renderer::CreateFences()
+void D3D12Renderer::CreateFences()
 {
 	device->CreateFence(fenceValue, D3D12_FENCE_FLAGS::D3D12_FENCE_FLAG_NONE, IID_PPV_ARGS(&graphicsFence));
 	HANDLE fenceEvent = CreateEvent(nullptr, FALSE, FALSE, nullptr);
-	Renderer::fenceEvent = CreateEventW(nullptr,
+	D3D12Renderer::fenceEvent = CreateEventW(nullptr,
 											FALSE,
 											FALSE,
 											nullptr); //Create a dummy Event Handle to wait on
 }
 
 
-void Renderer::CreateRootSignatures()
+void D3D12Renderer::CreateRootSignatures()
 {
 	//Initialize Root Parameters
 	D3D12_ROOT_PARAMETER1 rootParams[1] = { };
@@ -239,13 +250,13 @@ void Renderer::CreateRootSignatures()
 	device->CreateRootSignature(NULL, rootSignatureBlob->GetBufferPointer(), rootSignatureBlob->GetBufferSize(), IID_PPV_ARGS(&rootSignature));
 }
 
-void Renderer::CompileShaders()
+void D3D12Renderer::CompileShaders()
 {
 	//D3DCompileFromFile(L"Shaders\\VertexShader.hlsl", nullptr, nullptr, "main", "vs_5_1", 0, 0, &vertexShaderBlobs[VS_EXPERIMENTAL], nullptr);
 	//D3DCompileFromFile(L"Shaders\\PixelShader.hlsl", nullptr, nullptr, "main", "ps_5_1", 0, 0, &pixelShaderBlobs[PS_EXPERIMENTAL], nullptr);
 }
 
-void Renderer::CreateDescriptorHeaps()
+void D3D12Renderer::CreateDescriptorHeaps()
 {
 	D3D12_DESCRIPTOR_HEAP_DESC desc;
 	desc.Type = D3D12_DESCRIPTOR_HEAP_TYPE_RTV;
@@ -256,18 +267,18 @@ void Renderer::CreateDescriptorHeaps()
 	device->CreateDescriptorHeap(&desc, IID_PPV_ARGS(&swapChain));
 }
 
-void Renderer::CreateCommandLists()
+void D3D12Renderer::CreateCommandLists()
 {
 	device->CreateCommandList1(NULL, D3D12_COMMAND_LIST_TYPE_DIRECT, D3D12_COMMAND_LIST_FLAG_NONE, IID_PPV_ARGS(&graphicsList));
 }
 
-void Renderer::ResetCommandLists()
+void D3D12Renderer::ResetCommandLists()
 {
 	commandAllocator->Reset();
 	graphicsList->Reset(commandAllocator, nullptr);
 }
 
-void Renderer::CreateCommandQueues()
+void D3D12Renderer::CreateCommandQueues()
 {
 	D3D12_COMMAND_QUEUE_DESC qDesc = { };
 	qDesc.Flags = D3D12_COMMAND_QUEUE_FLAG_DISABLE_GPU_TIMEOUT;
@@ -280,7 +291,7 @@ void Renderer::CreateCommandQueues()
 }
 
 
-void Renderer::CreateCommandAllocators()
+void D3D12Renderer::CreateCommandAllocators()
 {
 	device->CreateCommandAllocator(D3D12_COMMAND_LIST_TYPE_DIRECT, IID_PPV_ARGS(&commandAllocator));
 }

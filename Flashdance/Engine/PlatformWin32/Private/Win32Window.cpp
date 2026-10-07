@@ -42,8 +42,12 @@ LRESULT CALLBACK WindowPrc(HWND hwnd, UINT uMsg, WPARAM wParam, LPARAM lParam) {
 	switch ( uMsg )
 	{
 	case WM_DESTROY:
+		//Cleanup Window and Release renderer resources
 		PostQuitMessage(0);
 		return 0;
+
+	case WM_QUIT: // Not received by a window just by the getMEssage functions
+	// GetMEssage Returns 0 now
 
 	}
 

@@ -6,7 +6,7 @@
 #include <IRenderer.h>
 
 
-class Renderer : public IRenderer
+class D3D12Renderer : public IRenderer
 {
 	public:
 
@@ -20,9 +20,11 @@ class Renderer : public IRenderer
 	void Update();
 
 	private:
+	void EnableDebugLayer();
+
 	// I.E. this function would NEVER leave this module cause neither GameCode, Cameras, Player Conrtoller
 	// OR Platform code should ever have to wait for GPU work to be finished
-	void WaitForGPU();
+	void WaitForGPU(); // Finish GPU Work so that memory used by GPU does not get overridden mid-work
 
 	//Create Graphics Pipeline
 	void CreateDevice(); //Initialize DX12 Device adapter
@@ -44,14 +46,17 @@ class Renderer : public IRenderer
 	private:
 	HWND hwnd;
 	UINT currentFrame;
-
 	HRESULT hr = S_OK;
+
+	ID3D12Debug debugController;
+	
 	IDXGISwapChain4* swapChain;
 	ID3D12Device8* device = nullptr;
 	ID3D12CommandQueue* cmdQueue = nullptr;
 	ID3D12GraphicsCommandList10* graphicsList = nullptr;
 	ID3D12CommandAllocator* commandAllocator = nullptr;
 	ID3D12RootSignature* rootSignature = nullptr;
+
 	D3D12_VIEWPORT viewport;
 	D3D12_RECT scissorRect;
 
