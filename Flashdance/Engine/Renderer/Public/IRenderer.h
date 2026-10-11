@@ -1,5 +1,6 @@
 #pragma once
 
+#include <PlatformWin32\\Public\\IWindow.h>
 
 
 // This exposes the Renderer Module's API to the Public; only these functions are visible
@@ -7,7 +8,7 @@
 class IRenderer {
 public:
 
-virtual void Initialize() = 0;
+virtual void Initialize(IWindow* window) = 0;
 virtual void Shutdown() = 0;
 
 

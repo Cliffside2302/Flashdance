@@ -1,68 +1,73 @@
-#include <Renderer\\Public\\Renderer.h>
+#include <Renderer\\Private\\D3D12Renderer.h>
+
+#include <PlatformWin32\\Private\\Win32Window.h>
+
 
 #include <vector>
-#include "Renderer.h"
 
-void D3D12Renderer::Initialize(HWND hwnd)
+void D3D12Renderer::Initialize(IWindow* window)
 {
-	this->hwnd = hwnd;
+	this->window = static_cast<HWND>(window->GetNativeWindowHandle().value);
 
-	//Create Graphics Pipeline
-	CreateDescriptorHeaps();
+	EnableDebugLayer();
+
+	CreateDevice();
 	CreateRootSignatures();
-	CompileShaders();
-	CreatePSOs();
-	CreateFences();
+	CreateDescriptorHeaps();
+	CreateCommandAllocators();
 	CreateCommandQueues();
 	CreateCommandLists();
-	CreateCommandAllocators();
-
-	//Create actual resources
-	CreateDepthStencils();
-
+	CreatePSOs();
+	CreateFences();
+	CreateSwapChain();
 }
 
-void D3D12Renderer::Update()
+void D3D12Renderer::BeginFrame()
 {
-	FLOAT clearColor[4] = { 0.3f, 0.3f, 0.5f, 1.0f };
+	ResetCommandLists();
+	currentFrame = swapChain->GetCurrentBackBufferIndex();
+	
+	D3D12_CPU_DESCRIPTOR_HANDLE rtvHandle = renderTargetDescHeap->GetCPUDescriptorHandleForHeapStart();
+	rtvHandle.ptr += (SIZE_T)currentFrame * device->GetDescriptorHandleIncrementSize(D3D12_DESCRIPTOR_HEAP_TYPE_RTV);
 
-	D3D12_CPU_DESCRIPTOR_HANDLE rtvHandle;
-	rtvHandle.ptr = GetCPUDescriptorHandleForHeapStart().ptr +
-		(SIZE_T)currentFrame * device->GetDescriptorHandleIncrementSize(D3D12_DESCRIPTOR_HEAP_TYPE_RTV);
-
-	graphicsList->SetGraphicsRootSignature(this->rootSignature.Get());
-	graphicsList->OMSetRenderTargets(1, &rtvHandle, TRUE, &dsvHandle);
+	D3D12_RESOURCE_BARRIER barrier  = CD3DX12_RESOURCE_BARRIER::Transition(swapChainRTV[currentFrame], D3D12_RESOURCE_STATE_COMMON, D3D12_RESOURCE_STATE_RENDER_TARGET);
+	
+	graphicsList->ResourceBarrier(1, &barrier);
+	graphicsList->SetGraphicsRootSignature(rootSignature);
+	graphicsList->SetPipelineState(pipelineState);
 	graphicsList->ClearRenderTargetView(rtvHandle, clearColor, 0, nullptr);
-	graphicsList->RSSetViewports(1, &viewport);
-	graphicsList->RSSetScissorRects(1, &scissorRect);
-	graphicsList->IASetPrimitiveTopology(D3D_PRIMITIVE_TOPOLOGY_TRIANGLELIST);
-	swapChain->Present(0, DXGI_PRESENT_TEST);
+	
 }
 
-void D3D12Renderer::EnableDebugLayer()
+void D3D12Renderer::Render()
 {
-    if (SUCCEEDED(D3D12GetDebugInterface(IID_PPV_ARGS(&debugController))))
-    {
-        debugController->EnableDebugLayer();
-    }
-	else {
-		//Handle Error
-	}
 }
+
+void D3D12Renderer::EndFrame()
+{
+	D3D12_RESOURCE_BARRIER barrier = CD3DX12_RESOURCE_BARRIER::Transition(swapChainRTV[currentFrame], D3D12_RESOURCE_STATE_RENDER_TARGET, D3D12_RESOURCE_STATE_PRESENT);
+	graphicsList->ResourceBarrier(1, &barrier);
+	graphicsList->Close();
+	ID3D12CommandList* lists[] = { graphicsList };
+	cmdQueue->ExecuteCommandLists(1, lists);
+	WaitForGPU();
+
+	hr = swapChain->Present(0, 0);
+}
+
+
 
 void D3D12Renderer::Shutdown()
 {
 	WaitForGPU();
-	CloseHandle(fenceEvent);
-
-//	//TODO: release all resources
-//
-//	debugger->DisableDebugLayer();
-//	memoryManager->Stop();
-//	graphicsTimer->Stop();
-//	return;
 }
 
+
+void D3D12Renderer::EnableDebugLayer()
+{
+	hr = D3D12GetDebugInterface(IID_PPV_ARGS(&debug));
+	debug->EnableDebugLayer();
+}
 
 void D3D12Renderer::WaitForGPU()
 {
@@ -86,44 +91,20 @@ void D3D12Renderer::CreateDevice()
 	std::vector<IDXGIAdapter4*> adapters;
 
 	IDXGIAdapter4* current;
-	while ( SUCCEEDED(factory->EnumAdapterByGpuPreference(adapterIndex, DXGI_GPU_PREFERENCE_HIGH_PERFORMANCE, IID_PPV_ARGS(&current))))
+	while ( SUCCEEDED(factory->EnumAdapterByGpuPreference(adapterIndex, DXGI_GPU_PREFERENCE_HIGH_PERFORMANCE, IID_PPV_ARGS(&current))) )
 	{
 		adapters.push_back(current);
 		++adapterIndex;
 	}
 
-	D3D12CreateDevice(adapters.at(0), D3D_FEATURE_LEVEL_1_0_CORE, IID_PPV_ARGS(&device));
-
-	IDXGISwapChain1* tmp;
-	DXGI_SWAP_CHAIN_DESC1 desc = { };
-	desc.BufferCount = 3;
-	desc.BufferUsage = DXGI_USAGE_RENDER_TARGET_OUTPUT;
-	desc.Flags = DXGI_SWAP_CHAIN_FLAG_ALLOW_TEARING;
-	desc.Format = DXGI_FORMAT_R8G8B8A8_UNORM;
-	desc.Height = 1020;
-	desc.Width = 1080;
-	desc.SampleDesc = { 1, 0 };
-	desc.Scaling = DXGI_SCALING_NONE;
-	desc.Stereo = FALSE;
-	desc.SwapEffect = DXGI_SWAP_EFFECT_FLIP_DISCARD;
-
-	//Turn swapChain1 into a swapChain4
-	hr = tmp->QueryInterface(IID_PPV_ARGS(&swapChain));
-
-
-	D3D12_CPU_DESCRIPTOR_HANDLE rtvHandle = heap->GetCPUDescriptorHandleForHeapStart();
-	for ( UINT i = 0; i < 3; ++i )
-	{
-		swapChain->GetBuffer();
-		device->CreateRenderTargetView(rtvs[i].Get(), nullptr, rtvHandle);
-		rtvHandle.ptr += device->GetDescriptorHandleIncrementSize(D3D12_DESCRIPTOR_HEAP_TYPE_RTV);
-	}
+	hr = D3D12CreateDevice(adapters.at(0), D3D_FEATURE_LEVEL_1_0_CORE, IID_PPV_ARGS(&device));
 }
 
 
 
 void D3D12Renderer::CreatePSOs()
 {
+	CompileShaders();
 
 	D3D12_INPUT_ELEMENT_DESC pInputElements[] = {
 		{"POSITION", 0, DXGI_FORMAT_R32G32B32_FLOAT, 0, 0, D3D12_INPUT_CLASSIFICATION_PER_VERTEX_DATA, 0},
@@ -131,63 +112,32 @@ void D3D12Renderer::CreatePSOs()
 	};
 
 	// Create graphics pipeline state for main rendering pass
-	{
-		D3D12_GRAPHICS_PIPELINE_STATE_DESC desc = { };
-		desc.NodeMask = 0;
-		desc.Flags = D3D12_PIPELINE_STATE_FLAG_NONE;
-		desc.pRootSignature = 
-		desc.NumRenderTargets = 1;
-		desc.RTVFormats[0] = DXGI_FORMAT_R8G8B8A8_UNORM;
-		desc.VS.pShaderBytecode = vertexShaderBlobs[VS_EXPERIMENTAL]->GetBufferPointer();
-		desc.VS.BytecodeLength = vertexShaderBlobs[VS_EXPERIMENTAL]->GetBufferSize();
-		desc.PS.pShaderBytecode = pixelShaderBlobs[PS_EXPERIMENTAL]->GetBufferPointer();
-		desc.PS.BytecodeLength = pixelShaderBlobs[PS_EXPERIMENTAL]->GetBufferSize();
-		desc.BlendState = CD3DX12_BLEND_DESC(D3D12_DEFAULT);
-		desc.SampleMask = UINT_MAX;
-		desc.PrimitiveTopologyType = D3D12_PRIMITIVE_TOPOLOGY_TYPE_TRIANGLE;
-		desc.RasterizerState = CD3DX12_RASTERIZER_DESC2(D3D12_DEFAULT);
-		desc.RasterizerState.FillMode = D3D12_FILL_MODE_SOLID;
-		desc.RasterizerState.CullMode = D3D12_CULL_MODE_NONE;
-		desc.DepthStencilState = CD3DX12_DEPTH_STENCIL_DESC2(D3D12_DEFAULT);
-		desc.DepthStencilState.DepthEnable = TRUE;
-		desc.DepthStencilState.DepthFunc = D3D12_COMPARISON_FUNC_ALWAYS;
-		desc.DSVFormat = DXGI_FORMAT_D16_UNORM;
-		desc.SampleDesc = { 1, 0 };
-		desc.InputLayout.pInputElementDescs = pInputElements;
-		desc.InputLayout.NumElements = _countof(pInputElements);
+	D3D12_GRAPHICS_PIPELINE_STATE_DESC desc = { };
+	desc.pRootSignature = rootSignature;
+	desc.NodeMask = 0;
+	desc.Flags = D3D12_PIPELINE_STATE_FLAG_NONE;
+	desc.NumRenderTargets = 1;
+	desc.RTVFormats[0] = DXGI_FORMAT_R8G8B8A8_UNORM;
+	desc.VS.pShaderBytecode = vertexShaderBlobs->GetBufferPointer();
+	desc.VS.BytecodeLength = vertexShaderBlobs->GetBufferSize();
+	desc.PS.pShaderBytecode = pixelShaderBlobs->GetBufferPointer();
+	desc.PS.BytecodeLength = pixelShaderBlobs->GetBufferSize();
+	desc.BlendState = CD3DX12_BLEND_DESC(D3D12_DEFAULT);
+	desc.SampleMask = UINT_MAX;
+	desc.PrimitiveTopologyType = D3D12_PRIMITIVE_TOPOLOGY_TYPE_TRIANGLE;
+	desc.RasterizerState = CD3DX12_RASTERIZER_DESC(D3D12_DEFAULT);
+	desc.RasterizerState.FillMode = D3D12_FILL_MODE_SOLID;
+	desc.RasterizerState.CullMode = D3D12_CULL_MODE_NONE;
+	desc.DepthStencilState = CD3DX12_DEPTH_STENCIL_DESC(D3D12_DEFAULT);
+	desc.DepthStencilState.DepthEnable = FALSE;
+	desc.DepthStencilState.DepthFunc = D3D12_COMPARISON_FUNC_ALWAYS;
+	desc.DSVFormat = DXGI_FORMAT_UNKNOWN;
+	desc.SampleDesc = { 1, 0 };
+	desc.InputLayout.pInputElementDescs = pInputElements;
+	desc.InputLayout.NumElements = _countof(pInputElements);
 
-		device->CreateGraphicsPipelineState(&desc, IID_PPV_ARGS(&pipelineState[PIPELINE_STATE_RENDER]));
-	}
+	hr = device->CreateGraphicsPipelineState(&desc, IID_PPV_ARGS(&pipelineState));
 }
-
-//void Renderer::ResizeRenderTarget(UINT width, UINT height)
-//{
-//	// Flush all GPU commands and wait till work is finished
-//	this->WaitForGPU();
-//
-//	// Release all references to SwapChain Backbuffer targets
-//	for ( UINT i = 0; i < Engine::Engine::settings.graphics.bufferCount; ++i )
-//	{
-//		window->swapChain.rtvs[i].Reset();
-//	}
-//
-//	// Resize Buffers
-//	window->swapChain.ptr->ResizeBuffers(0, //preserve bufferCount
-//										 width,
-//										 height,
-//										 DXGI_FORMAT_UNKNOWN, //preserve Format
-//										 DXGI_SWAP_CHAIN_FLAG_ALLOW_MODE_SWITCH);
-//
-//	//Recreate the RTV Resources
-//	D3D12_CPU_DESCRIPTOR_HANDLE rtvHandle = this->window->swapChain.heap->GetCPUDescriptorHandleForHeapStart();
-//	for ( UINT i = 0; i < Engine::Engine::settings.graphics.bufferCount; ++i )
-//	{
-//		window->swapChain.ptr->GetBuffer(i, IID_PPV_ARGS(&window->swapChain.rtvs[i]));
-//		device->CreateRenderTargetView(window->swapChain.rtvs[i].Get(), nullptr, rtvHandle);
-//		rtvHandle.ptr += device->GetDescriptorHandleIncrementSize(D3D12_DESCRIPTOR_HEAP_TYPE_RTV);
-//	}
-//
-//}
 
 
 void D3D12Renderer::CreateFences()
@@ -207,11 +157,11 @@ void D3D12Renderer::CreateRootSignatures()
 	D3D12_ROOT_PARAMETER1 rootParams[1] = { };
 
 	//Constant buffer view
-	rootParams[0].ParameterType = D3D12_ROOT_PARAMETER_TYPE_CBV;
-	rootParams[0].Descriptor.Flags = D3D12_ROOT_DESCRIPTOR_FLAG_NONE;
-	rootParams[0].Descriptor.ShaderRegister = 0; //ShaderRegister (b0)
-	rootParams[0].Descriptor.RegisterSpace = 0;
+	rootParams[0].ParameterType = D3D12_ROOT_PARAMETER_TYPE_32BIT_CONSTANTS;
 	rootParams[0].ShaderVisibility = D3D12_SHADER_VISIBILITY_ALL;
+	rootParams[0].Constants.Num32BitValues = 4;
+	rootParams[0].Constants.RegisterSpace = 0;
+	rootParams[0].Constants.ShaderRegister = 0;
 
 
 	D3D12_STATIC_SAMPLER_DESC1 staticSampler;
@@ -232,10 +182,10 @@ void D3D12Renderer::CreateRootSignatures()
 
 	//Create Description for the root signature version 1.2
 	D3D12_ROOT_SIGNATURE_DESC2 desc12 = { };
-	desc12.pParameters = rootParams;
-	desc12.NumParameters = 1;
-	desc12.pStaticSamplers = &staticSampler;
-	desc12.NumStaticSamplers = 1;
+	desc12.pParameters = 0;
+	desc12.NumParameters = 0;
+	desc12.pStaticSamplers = 0;
+	desc12.NumStaticSamplers = 0;
 	desc12.Flags = D3D12_ROOT_SIGNATURE_FLAG_ALLOW_INPUT_ASSEMBLER_INPUT_LAYOUT;
 
 	//Holds any version of a root signature description, and is designed to be used with serialization/deserialization functions.
@@ -247,13 +197,47 @@ void D3D12Renderer::CreateRootSignatures()
 	ID3DBlob* errorBlob;
 	HRESULT hr = D3D12SerializeVersionedRootSignature(&versionedDesc, &rootSignatureBlob, &errorBlob);
 
-	device->CreateRootSignature(NULL, rootSignatureBlob->GetBufferPointer(), rootSignatureBlob->GetBufferSize(), IID_PPV_ARGS(&rootSignature));
+	hr = device->CreateRootSignature(NULL, rootSignatureBlob->GetBufferPointer(), rootSignatureBlob->GetBufferSize(), IID_PPV_ARGS(&rootSignature));
+}
+
+void D3D12Renderer::CreateSwapChain()
+{
+	IDXGIFactory7* factory;
+	HRESULT hr = CreateDXGIFactory2(DXGI_CREATE_FACTORY_DEBUG, IID_PPV_ARGS(&factory));
+	IDXGISwapChain1* tmp = nullptr;
+
+	DXGI_SWAP_CHAIN_DESC1 desc = { };
+	desc.BufferCount = 3;
+	desc.BufferUsage = DXGI_USAGE_RENDER_TARGET_OUTPUT;
+	desc.Flags = DXGI_SWAP_CHAIN_FLAG_ALLOW_TEARING ;
+	desc.Format = DXGI_FORMAT_R8G8B8A8_UNORM;
+	desc.Height = 1080;
+	desc.Width = 1920;
+	desc.SampleDesc = { 1, 0 };
+	desc.Scaling = DXGI_SCALING_NONE;
+	desc.Stereo = FALSE;
+	desc.SwapEffect = DXGI_SWAP_EFFECT_FLIP_DISCARD;
+
+	//Create Swapchain
+	hr = factory->CreateSwapChainForHwnd(cmdQueue, this->window, &desc, nullptr, nullptr, &tmp);
+
+	//Turn swapChain1 into a swapChain4
+	hr = tmp->QueryInterface(IID_PPV_ARGS(&swapChain));
+
+
+	D3D12_CPU_DESCRIPTOR_HANDLE rtvHandle = renderTargetDescHeap->GetCPUDescriptorHandleForHeapStart();
+	for ( UINT i = 0; i < 3; ++i )
+	{
+		hr = swapChain->GetBuffer(i, IID_PPV_ARGS(&swapChainRTV[i]));
+		device->CreateRenderTargetView(swapChainRTV[i], nullptr, rtvHandle);
+		rtvHandle.ptr += device->GetDescriptorHandleIncrementSize(D3D12_DESCRIPTOR_HEAP_TYPE_RTV);
+	}
 }
 
 void D3D12Renderer::CompileShaders()
 {
-	//D3DCompileFromFile(L"Shaders\\VertexShader.hlsl", nullptr, nullptr, "main", "vs_5_1", 0, 0, &vertexShaderBlobs[VS_EXPERIMENTAL], nullptr);
-	//D3DCompileFromFile(L"Shaders\\PixelShader.hlsl", nullptr, nullptr, "main", "ps_5_1", 0, 0, &pixelShaderBlobs[PS_EXPERIMENTAL], nullptr);
+	hr = D3DCompileFromFile(L"E:\\Documents\\C++\\Flashdance\\Flashdance\\Engine\\Shaders\\VertexShader.hlsl", nullptr, nullptr, "main", "vs_5_1", 0, 0, &vertexShaderBlobs, nullptr);
+	hr = D3DCompileFromFile(L"E:\\Documents\\C++\\Flashdance\\Flashdance\\Engine\\Shaders\\PixelShader.hlsl", nullptr, nullptr, "main", "ps_5_1", 0, 0, &pixelShaderBlobs, nullptr);
 }
 
 void D3D12Renderer::CreateDescriptorHeaps()
@@ -264,7 +248,7 @@ void D3D12Renderer::CreateDescriptorHeaps()
 	desc.NumDescriptors = 3;
 	desc.NodeMask = NULL;
 
-	device->CreateDescriptorHeap(&desc, IID_PPV_ARGS(&swapChain));
+	hr = device->CreateDescriptorHeap(&desc, IID_PPV_ARGS(&renderTargetDescHeap));
 }
 
 void D3D12Renderer::CreateCommandLists()
@@ -272,16 +256,11 @@ void D3D12Renderer::CreateCommandLists()
 	device->CreateCommandList1(NULL, D3D12_COMMAND_LIST_TYPE_DIRECT, D3D12_COMMAND_LIST_FLAG_NONE, IID_PPV_ARGS(&graphicsList));
 }
 
-void D3D12Renderer::ResetCommandLists()
-{
-	commandAllocator->Reset();
-	graphicsList->Reset(commandAllocator, nullptr);
-}
 
 void D3D12Renderer::CreateCommandQueues()
 {
 	D3D12_COMMAND_QUEUE_DESC qDesc = { };
-	qDesc.Flags = D3D12_COMMAND_QUEUE_FLAG_DISABLE_GPU_TIMEOUT;
+	qDesc.Flags = D3D12_COMMAND_QUEUE_FLAG_NONE;
 	qDesc.NodeMask = NULL;
 	qDesc.Type = D3D12_COMMAND_LIST_TYPE_DIRECT;
 	qDesc.Priority = 0;
@@ -297,17 +276,10 @@ void D3D12Renderer::CreateCommandAllocators()
 }
 
 
-//void Renderer::ReleaseSizeDependentResources()
-//{
-//	const INT& frameCount = 3;
-//	WaitForGPU();
-//
-//	for ( int i = 0; i < frameCount; ++i )
-//	{
-//		window->swapChain.rtvs[i].Reset();
-//	}
-//}
 
 
-
-
+void D3D12Renderer::ResetCommandLists()
+{
+	commandAllocator->Reset();
+	graphicsList->Reset(commandAllocator, nullptr);
+}

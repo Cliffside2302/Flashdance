@@ -3,21 +3,36 @@
 #endif // ! UNICODE
 
 
-#include <Renderer\\Public\\Renderer.h>
-#include <PlatformWin32\\Public\\Window.h>
+#define WIN32_LEAN_AND_MEAN
+#include <windows.h>
+
+
+#include <Renderer\\Public\\IRenderer.h>
+#include <Renderer\\Public\\RenderFactory.h>
+#include <PlatformWin32\\Public\\IWindow.h>
+#include <PlatformWin32\\Public\\WindowFactory.h>
  
 
 int WINAPI wWinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, PWSTR pCmdLine, int nCmdShow)
 {
 
-	// Platform Module Code
-	MainWindow window;
-	HWND hwnd = window.Initialize(hInstance,  hPrevInstance,  pCmdLine,  nCmdShow);
+	CreateParams params;
+	params.win32.hInstance = (void*)hInstance;
+	params.win32.prevInstance = (void*)hPrevInstance;
+	params.win32.pCmdLine = (void*)pCmdLine;
+	params.win32.nCmdShow = nCmdShow;
 
+
+	// Platform Module Code
+	std::unique_ptr<	IWindow> window = WindowFactory::Create();
+	window->Initialize(params);
+	window->Show();
+
+	HWND handle = static_cast<HWND>(window->GetNativeWindowHandle().value);
 
 	// Renderer Module Code
-	Renderer renderer;
-	renderer.Initialize(hwnd);
+	std::unique_ptr<IRenderer> renderer = RendererFactory::Create();
+	renderer->Initialize(window.get());
 
 
 	MSG msg = { };
@@ -25,8 +40,11 @@ int WINAPI wWinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, PWSTR pCmdLine
 	{
 		TranslateMessage(&msg);
 		DispatchMessageW(&msg);
-		renderer.Update();
+
+		renderer->BeginFrame();
+		renderer->EndFrame();
 	}
+
 
 	return 0;
 }

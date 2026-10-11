@@ -1,6 +1,7 @@
 #pragma once
 
-#include <IWindow.h>
+
+#include <PlatformWin32\\Public\\IWindow.h>
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
@@ -10,15 +11,18 @@ LRESULT CALLBACK WindowPrc(HWND hwnd, UINT uMsg, WPARAM wParam, LPARAM lParam);
 
 
 
-class MainWindow : public IWindow
+class Win32Window : public IWindow
 {
 	public:
-	HWND Initialize(HINSTANCE hInstance, HINSTANCE hPrevInstance, PWSTR pCmdLine, int nCmdShow);
+	void Initialize(const CreateParams& params) override;
 
-
-
+	void Show() override;
+	bool ShouldDestroy() const override  { return true; };
 	
+	NativeWindowHandle GetNativeWindowHandle() const;
 
+	private:
+	HWND handle;
 };
 
 

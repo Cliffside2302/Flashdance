@@ -1,7 +1,6 @@
 <Solution>
   <Configurations>
     <Platform Name="x64" />
-    <Platform Name="x86" />
   </Configurations>
-  <Project Path="Flashdance/Flashdance.vcxproj" />
+  <Project Path="Flashdance/Flashdance.vcxproj" Id="d59e3643-1ede-489c-9939-5a8699a2dade" />
 </Solution>
