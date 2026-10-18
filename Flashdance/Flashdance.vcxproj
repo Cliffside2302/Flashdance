@@ -93,12 +93,26 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="Engine\App\Private\main.cpp" />
+    <ClCompile Include="Engine\Core\Private\Logger.cpp" />
+    <ClCompile Include="Engine\GameFramework\Private\PlayerStates.cpp" />
+    <ClCompile Include="Engine\Game\Private\PlayerController.cpp" />
+    <ClCompile Include="Engine\Input\Private\InputManager.cpp" />
+    <ClCompile Include="Engine\Input\Private\Win32InputAdapter.cpp" />
     <ClCompile Include="Engine\PlatformWin32\Private\Win32Window.cpp" />
     <ClCompile Include="Engine\PlatformWin32\Private\WindowFactory.cpp" />
     <ClCompile Include="Engine\Renderer\Private\D3D12Renderer.cpp" />
     <ClCompile Include="Engine\Renderer\Private\RenderFactory.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="Engine\Core\Public\Logger.h" />
+    <ClInclude Include="Engine\GameFramework\Private\PlayerStates.h" />
+    <ClInclude Include="Engine\GameFramework\Public\IPlayerState.h" />
+    <ClInclude Include="Engine\Game\Private\PlayerController.h" />
+    <ClInclude Include="Engine\Input\Public\GameAction.h" />
+    <ClInclude Include="Engine\Input\Private\InputManager.h" />
+    <ClInclude Include="Engine\Input\Private\Win32InputAdapter.h" />
+    <ClInclude Include="Engine\Input\Public\IInputAdapter.h" />
+    <ClInclude Include="Engine\Input\Public\InputEvent.h" />
     <ClInclude Include="Engine\PlatformWin32\Private\Win32Window.h" />
     <ClInclude Include="Engine\PlatformWin32\Public\IWindow.h" />
     <ClInclude Include="Engine\PlatformWin32\Public\WindowFactory.h" />

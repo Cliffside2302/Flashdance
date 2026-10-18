@@ -14,10 +14,14 @@ struct LinuxParams
 
 };
 
-union CreateParams
+struct CreateParams
 {
-	Win32Params win32;
-	LinuxParams linux;
+	void* pEngine;
+	union
+	{
+		Win32Params win32;
+		LinuxParams linux;
+	} platform;
 };
 
 struct NativeWindowHandle

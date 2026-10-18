@@ -6,6 +6,8 @@
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
 
+#include <Core\\Public\\Logger.h>
+
 
 LRESULT CALLBACK WindowPrc(HWND hwnd, UINT uMsg, WPARAM wParam, LPARAM lParam);
 
@@ -22,7 +24,12 @@ class Win32Window : public IWindow
 	NativeWindowHandle GetNativeWindowHandle() const;
 
 	private:
+	void EnableRawInput();
+	void DisableRawInput();
+
 	HWND handle;
 };
 
-
+void HandleRawKeyboard();
+void HandleRawMouse();
+void HandleRawHID();
