@@ -12,4 +12,6 @@ enum Action : char
 
 	JUMP = 5,
 
+	NUM_ACTIONS,
+
 };

@@ -33,5 +33,5 @@ class InputManager
 
 	std::unique_ptr<IInputAdapter> inputAdapter;
 	std::queue<InputEvent> inputQueue;
-	Action actionMap[256];
+	Action actionMap[256]; //todo: only listen for key input, that is currently bound to an action
 };

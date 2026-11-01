@@ -2,7 +2,7 @@
 
 void InputManager::Initialize(std::unique_ptr<IInputAdapter> src)
 {
-	this->inputAdapter = std::move(inputAdapter);
+	this->inputAdapter = std::move(src);
 	this->ReadActionMap();
 	this->FlushInputBuffer();
 
@@ -70,5 +70,5 @@ void InputManager::ReadActionMap()
 	this->actionMap['W'] = Action::FORWARD;
 	this->actionMap['S'] = Action::BACKWRD;
 	this->actionMap['D'] = Action::RIGHT;
-	this->actionMap['\ '] = Action::JUMP;
+	this->actionMap[' '] = Action::JUMP;
 }

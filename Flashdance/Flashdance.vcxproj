@@ -92,6 +92,8 @@
     </FxCompile>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="Engine\App\Private\Engine.cpp" />
+    <ClCompile Include="Engine\App\Private\EngineFactory.cpp" />
     <ClCompile Include="Engine\App\Private\main.cpp" />
     <ClCompile Include="Engine\Core\Private\Logger.cpp" />
     <ClCompile Include="Engine\GameFramework\Private\PlayerStates.cpp" />
@@ -102,8 +104,13 @@
     <ClCompile Include="Engine\PlatformWin32\Private\WindowFactory.cpp" />
     <ClCompile Include="Engine\Renderer\Private\D3D12Renderer.cpp" />
     <ClCompile Include="Engine\Renderer\Private\RenderFactory.cpp" />
+    <ClCompile Include="Engine\Renderer\Private\Vertex.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="Engine\App\Private\Engine.h" />
+    <ClInclude Include="Engine\App\Public\CreateParams.h" />
+    <ClInclude Include="Engine\App\Public\EngineFactory.h" />
+    <ClInclude Include="Engine\App\Public\IEngine.h" />
     <ClInclude Include="Engine\Core\Public\Logger.h" />
     <ClInclude Include="Engine\GameFramework\Private\PlayerStates.h" />
     <ClInclude Include="Engine\GameFramework\Public\IPlayerState.h" />
@@ -117,6 +124,8 @@
     <ClInclude Include="Engine\PlatformWin32\Public\IWindow.h" />
     <ClInclude Include="Engine\PlatformWin32\Public\WindowFactory.h" />
     <ClInclude Include="Engine\Renderer\Private\D3D12Renderer.h" />
+    <ClInclude Include="Engine\Renderer\Private\RenderStruct.h" />
+    <ClInclude Include="Engine\Renderer\Private\Vertex.h" />
     <ClInclude Include="Engine\Renderer\Public\IRenderer.h" />
     <ClInclude Include="Engine\Renderer\Public\RenderFactory.h" />
   </ItemGroup>

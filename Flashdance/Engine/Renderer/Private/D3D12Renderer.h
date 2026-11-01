@@ -7,6 +7,7 @@
 #include <d3dcompiler.h>
 
 #include <Renderer\\Public\\IRenderer.h>
+#include <Renderer\\Private\\RenderStruct.h>
 
 class D3D12Renderer : public IRenderer
 {
@@ -19,12 +20,12 @@ class D3D12Renderer : public IRenderer
 	virtual void Render() override; //Draw Calls
 
 	private: //constants
+	HWND window; //associated HWND
 	HRESULT hr = S_OK;
 	FLOAT clearColor[4] = { 1.0f, 0.5, 1.0f, 1.0f };
-	HWND window;
 	UINT currentFrame;
-	D3D12_VIEWPORT viewport;
-	D3D12_RECT scissorRect;
+	D3D12_VIEWPORT viewport{ .TopLeftX = 0, .TopLeftY = 0, .Width = 1920, .Height = 1080, .MinDepth = 0.01f, .MaxDepth = 1.0f };
+	D3D12_RECT scissorRect{ .left = 0, .top = 0, .right = 1920, .bottom = 1080 };
 
 	private: //d3d components
 	ID3D12Debug6* debug = nullptr;
@@ -49,6 +50,14 @@ class D3D12Renderer : public IRenderer
 	ID3D12Resource2* constantBufferResource = nullptr;
 	ID3D12Resource2* swapChainRTV[3] = { };
 
+	private: //triangle resources
+	ID3D12Heap* uploadHeap;
+	ID3D12Heap* defaultHeap;
+	ID3D12Resource2* defaultBuffer;
+
+	private: //MeshData
+	MeshData triangle;
+
 	private:
 	void EnableDebugLayer();
 
@@ -60,11 +69,17 @@ class D3D12Renderer : public IRenderer
 	void CreateCommandAllocators();
 	void CreateCommandLists();
 	void CreateCommandQueues();
+	void CreateHeaps();
+	void CreateUploadHeap(SIZE_T sizeInBytes);
+	void CreateBuffers();
 	void CreateSwapChain();
 	void CreateDescriptorHeaps();
 	void CreatePSOs();
 	void CreateRootSignatures();
 	void CreateFences();
 	void CompileShaders();
+
+	void CreateTriangleBuffers();
+	void CopyDataToBuffer(void* pData, SIZE_T size);
 
 };

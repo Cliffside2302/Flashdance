@@ -1,7 +1,8 @@
 #include <Renderer\\Private\\D3D12Renderer.h>
-
 #include <PlatformWin32\\Private\\Win32Window.h>
 
+
+#include <Renderer\\Private\\Vertex.h>
 
 #include <vector>
 
@@ -20,6 +21,11 @@ void D3D12Renderer::Initialize(IWindow* window)
 	CreatePSOs();
 	CreateFences();
 	CreateSwapChain();
+
+	CreateHeaps();
+	CreateBuffers();
+	CreateTriangleBuffers();
+
 }
 
 void D3D12Renderer::BeginFrame()
@@ -32,15 +38,32 @@ void D3D12Renderer::BeginFrame()
 
 	D3D12_RESOURCE_BARRIER barrier  = CD3DX12_RESOURCE_BARRIER::Transition(swapChainRTV[currentFrame], D3D12_RESOURCE_STATE_COMMON, D3D12_RESOURCE_STATE_RENDER_TARGET);
 	
+
+
 	graphicsList->ResourceBarrier(1, &barrier);
 	graphicsList->SetGraphicsRootSignature(rootSignature);
 	graphicsList->SetPipelineState(pipelineState);
 	graphicsList->ClearRenderTargetView(rtvHandle, clearColor, 0, nullptr);
-	
+
+
+	graphicsList->RSSetViewports(1, &viewport);
+	graphicsList->RSSetScissorRects(1, &scissorRect);
+	graphicsList->OMSetRenderTargets(1, &rtvHandle, false, nullptr);
 }
+
 
 void D3D12Renderer::Render()
 {
+	D3D12_VERTEX_BUFFER_VIEW view;
+	view.BufferLocation = defaultBuffer->GetGPUVirtualAddress();
+	view.SizeInBytes = 36;
+	view.StrideInBytes = 12;
+
+
+	graphicsList->IASetPrimitiveTopology(D3D_PRIMITIVE_TOPOLOGY_TRIANGLELIST);
+	graphicsList->IASetVertexBuffers(0, 1, &view);
+	graphicsList->DrawInstanced(3, 1, 0, 0);
+
 }
 
 void D3D12Renderer::EndFrame()
@@ -108,7 +131,7 @@ void D3D12Renderer::CreatePSOs()
 
 	D3D12_INPUT_ELEMENT_DESC pInputElements[] = {
 		{"POSITION", 0, DXGI_FORMAT_R32G32B32_FLOAT, 0, 0, D3D12_INPUT_CLASSIFICATION_PER_VERTEX_DATA, 0},
-		{"COLOR", 0, DXGI_FORMAT_R32G32B32A32_FLOAT, 0, D3D12_APPEND_ALIGNED_ELEMENT, D3D12_INPUT_CLASSIFICATION_PER_VERTEX_DATA, 0},
+		//{"COLOR", 0, DXGI_FORMAT_R32G32B32A32_FLOAT, 0, D3D12_APPEND_ALIGNED_ELEMENT, D3D12_INPUT_CLASSIFICATION_PER_VERTEX_DATA, 0},
 	};
 
 	// Create graphics pipeline state for main rendering pass
@@ -240,6 +263,58 @@ void D3D12Renderer::CompileShaders()
 	hr = D3DCompileFromFile(L"E:\\Documents\\C++\\Flashdance\\Flashdance\\Engine\\Shaders\\PixelShader.hlsl", nullptr, nullptr, "main", "ps_5_1", 0, 0, &pixelShaderBlobs, nullptr);
 }
 
+void D3D12Renderer::CreateTriangleBuffers()
+{
+	VertexPos triangle[] = {
+		{ -0.5, -0.5, 0.0f },
+		{-0.5, 0.5, 0.0f },
+		{ 0.5, 0.0, 0.0 },
+	};
+
+
+
+	CopyDataToBuffer(triangle, 36);
+
+	this->triangle.pIndexBuffer = defaultBuffer->GetGPUVirtualAddress();
+	this->triangle.indexOffset = 0;
+	this->triangle.numVertices = 3;
+	this->triangle.stride = sizeof(VertexPos);
+
+}
+
+void D3D12Renderer::CopyDataToBuffer(void* src, SIZE_T size)
+{
+	D3D12_HEAP_DESC desc = uploadHeap->GetDesc();
+
+	if ( desc.SizeInBytes > size )
+	{
+		CreateUploadHeap(size);
+	}
+
+	ID3D12Resource2* uploadBuffer;
+
+	D3D12_RESOURCE_DESC uploadBufferDesc = CD3DX12_RESOURCE_DESC::Buffer(size);
+	hr = device->CreatePlacedResource(uploadHeap, 0, &uploadBufferDesc, D3D12_RESOURCE_STATE_COMMON, nullptr, IID_PPV_ARGS(&uploadBuffer));
+
+
+	void* pDest = nullptr;
+	uploadBuffer->Map(0, 0, &pDest);
+	memcpy(pDest, src, size);
+	uploadBuffer->Unmap(0, 0);
+
+
+	//Copy from upload to default buffer
+	ResetCommandLists();
+	graphicsList->CopyBufferRegion(defaultBuffer, 0, uploadBuffer, 0, 36);
+
+
+	graphicsList->Close();
+	ID3D12CommandList* lists[] = { graphicsList };
+	cmdQueue->ExecuteCommandLists(1, lists);
+	WaitForGPU();
+
+}
+
 void D3D12Renderer::CreateDescriptorHeaps()
 {
 	D3D12_DESCRIPTOR_HEAP_DESC desc;
@@ -266,6 +341,31 @@ void D3D12Renderer::CreateCommandQueues()
 	qDesc.Priority = 0;
 
 	hr = device->CreateCommandQueue(&qDesc, IID_PPV_ARGS(&cmdQueue));
+
+}
+
+void D3D12Renderer::CreateHeaps()
+{
+	CreateUploadHeap(64);
+
+	D3D12_HEAP_DESC defaultHeapDesc = CD3DX12_HEAP_DESC(512'000, D3D12_HEAP_TYPE_DEFAULT);
+	hr = device->CreateHeap(&defaultHeapDesc, IID_PPV_ARGS(&defaultHeap));
+
+}
+
+void D3D12Renderer::CreateUploadHeap(SIZE_T sizeInBytes)
+{
+	if(uploadHeap) uploadHeap->Release();
+	
+	D3D12_HEAP_DESC uploadHeapDesc = CD3DX12_HEAP_DESC(sizeInBytes, D3D12_HEAP_TYPE_UPLOAD);
+	hr = device->CreateHeap(&uploadHeapDesc, IID_PPV_ARGS(&uploadHeap));
+
+}
+
+void D3D12Renderer::CreateBuffers()
+{
+	D3D12_RESOURCE_DESC defaultBufferDesc = CD3DX12_RESOURCE_DESC::Buffer(1024);
+	hr = device->CreatePlacedResource(defaultHeap, 0, &defaultBufferDesc, D3D12_RESOURCE_STATE_COMMON, nullptr, IID_PPV_ARGS(&defaultBuffer));
 
 }
 

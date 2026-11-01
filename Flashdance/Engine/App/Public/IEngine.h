@@ -1,10 +1,12 @@
 #pragma once
 
-class IEngine {
-public:
-virtual void Initialize() = 0;
-virtual void Shutdown() = 0;
+#include <App\\Public\\CreateParams.h>
 
-virtual void Update() = 0;
+class IEngine {
+
+public:
+	virtual void Initialize(CreateParams& params) = 0;
+	virtual void Update() = 0;
+	virtual void Shutdown() = 0;
 
 };
