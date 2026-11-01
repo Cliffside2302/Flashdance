@@ -11,9 +11,6 @@
 #include <App\\Public\\EngineFactory.h>
 
 
-#include <PlatformWin32\\Public\\IWindow.h>
-
-
 int WINAPI wWinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, PWSTR pCmdLine, int nCmdShow)
 {
 	//Core App module
@@ -33,10 +30,14 @@ int WINAPI wWinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, PWSTR pCmdLine
 
 	//Win32 Message Loop
 	MSG msg = { };
-	while ( GetMessage(&msg, NULL, 0, 0) > 0 )
+	while ( true )
 	{
-		TranslateMessage(&msg);
-		DispatchMessage(&msg);
+		if ( PeekMessageW(&msg, NULL, 0, 0, PM_NOREMOVE) != 0 )
+		{
+			GetMessage(&msg, NULL, 0, 0);
+			TranslateMessage(&msg);
+			DispatchMessage(&msg);
+		}
 
 		engine->Update();
 	}

@@ -5,9 +5,15 @@
 #include <d3dx12.h>
 #include <dxgi1_6.h>
 #include <d3dcompiler.h>
+#include <DirectXMath.h>
 
 #include <Renderer\\Public\\IRenderer.h>
-#include <Renderer\\Private\\RenderStruct.h>
+#include <Renderer\\Private\\RenderData.h>
+
+#include <Core\\Public\\Timer.h>
+
+
+
 
 class D3D12Renderer : public IRenderer
 {
@@ -17,7 +23,7 @@ class D3D12Renderer : public IRenderer
 
 	virtual void BeginFrame() override; //Frame prep
 	virtual void EndFrame() override; //Cleanup and present
-	virtual void Render() override; //Draw Calls
+	virtual void Render(const RenderData& data) override; //Draw Calls
 
 	private: //constants
 	HWND window; //associated HWND
@@ -26,6 +32,9 @@ class D3D12Renderer : public IRenderer
 	UINT currentFrame;
 	D3D12_VIEWPORT viewport{ .TopLeftX = 0, .TopLeftY = 0, .Width = 1920, .Height = 1080, .MinDepth = 0.01f, .MaxDepth = 1.0f };
 	D3D12_RECT scissorRect{ .left = 0, .top = 0, .right = 1920, .bottom = 1080 };
+
+	private:
+	Timer graphicsTimer;
 
 	private: //d3d components
 	ID3D12Debug6* debug = nullptr;
@@ -55,8 +64,8 @@ class D3D12Renderer : public IRenderer
 	ID3D12Heap* defaultHeap;
 	ID3D12Resource2* defaultBuffer;
 
-	private: //MeshData
-	MeshData triangle;
+
+
 
 	private:
 	void EnableDebugLayer();
@@ -83,3 +92,5 @@ class D3D12Renderer : public IRenderer
 	void CopyDataToBuffer(void* pData, SIZE_T size);
 
 };
+
+

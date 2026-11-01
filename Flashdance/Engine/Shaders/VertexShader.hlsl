@@ -1,12 +1,12 @@
 
-//SV_POSITION relays screen coords of pixel in PIXEL COORDINATES ( SCREEN COORDINATES )
 
+row_major float4x4 wvp : register(b0);
 
 float4 main( float3 pos : POSITION ) : SV_POSITION
 {
-	return float4(pos.x, pos.y, pos.z, 1.0f);
-
 	
+	float4 worldPosition = float4(pos, 1.0f);
 	
+	return mul(worldPosition, wvp);
 	
 }

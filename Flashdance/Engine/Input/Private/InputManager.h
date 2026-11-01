@@ -15,6 +15,15 @@
 #include <windows.h>
 
 
+struct InputState
+{
+	float moveX = 0.0f;       // +right, -left
+	float moveY = 0.0f;       // +forward, -backward
+	float moveZ = 0.0f;
+	float lookYawDelta = 0.0f;
+	float lookPitchDelta = 0.0f;
+	bool jumpPressed = false;
+};
 
 
 class InputManager
@@ -26,6 +35,7 @@ class InputManager
 	void FlushInputBuffer();
 	void EvaluateInput();
 	std::queue<InputEvent>& GetInputStream();
+	const InputState& GetCurrentInputState() const;
 
 	private:
 	void ReadActionMap(); //Defines Keybinds
@@ -34,4 +44,6 @@ class InputManager
 	std::unique_ptr<IInputAdapter> inputAdapter;
 	std::queue<InputEvent> inputQueue;
 	Action actionMap[256]; //todo: only listen for key input, that is currently bound to an action
+
+	InputState currentInputState;
 };

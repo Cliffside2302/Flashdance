@@ -20,6 +20,8 @@ class IInputAdapter
 
 	virtual bool GetKeyState(unsigned char index) = 0;
 	virtual bool GetHeldKey(unsigned char index) = 0;
+
+
 	protected:
 
 	bool keyStates[256];

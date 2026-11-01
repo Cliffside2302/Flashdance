@@ -26,6 +26,8 @@ void InputManager::FlushInputBuffer()
 {
 	std::queue<InputEvent> empty;
 	this->inputQueue.swap(empty);
+
+	this->currentInputState = InputState();
 }
 
 void InputManager::EvaluateInput()
@@ -34,8 +36,11 @@ void InputManager::EvaluateInput()
 	{
 		const InputEvent& next = GetNextInputEvent();
 
-		if ( next.action == FORWARD )
+
+		switch ( next.action )
 		{
+		case FORWARD:
+			this->currentInputState.moveZ = 1.0f;
 			if ( next.before == false )
 			{
 				OutputDebugStringW(L"FW\n");
@@ -44,14 +49,31 @@ void InputManager::EvaluateInput()
 			{
 				OutputDebugStringW(L"Holding....\n");
 			}
+			break;
+		case JUMP:
+			this->currentInputState.jumpPressed = true;
+			break;
+		case BACKWRD:
+			currentInputState.moveZ = -1.0f;
+			break;
+		case LEFT:
+			currentInputState.moveX = -1.0f;
+			break;
+		case RIGHT:
+			currentInputState.moveX = 1.0f;
+			break;
 		}
 	}
-
 }
 
 std::queue<InputEvent>& InputManager::GetInputStream()
 {
 	return inputQueue;
+}
+
+const InputState& InputManager::GetCurrentInputState() const
+{
+	return currentInputState;
 }
 
 

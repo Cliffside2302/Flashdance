@@ -26,6 +26,7 @@ void D3D12Renderer::Initialize(IWindow* window)
 	CreateBuffers();
 	CreateTriangleBuffers();
 
+	graphicsTimer.Start();
 }
 
 void D3D12Renderer::BeginFrame()
@@ -39,7 +40,6 @@ void D3D12Renderer::BeginFrame()
 	D3D12_RESOURCE_BARRIER barrier  = CD3DX12_RESOURCE_BARRIER::Transition(swapChainRTV[currentFrame], D3D12_RESOURCE_STATE_COMMON, D3D12_RESOURCE_STATE_RENDER_TARGET);
 	
 
-
 	graphicsList->ResourceBarrier(1, &barrier);
 	graphicsList->SetGraphicsRootSignature(rootSignature);
 	graphicsList->SetPipelineState(pipelineState);
@@ -49,11 +49,17 @@ void D3D12Renderer::BeginFrame()
 	graphicsList->RSSetViewports(1, &viewport);
 	graphicsList->RSSetScissorRects(1, &scissorRect);
 	graphicsList->OMSetRenderTargets(1, &rtvHandle, false, nullptr);
+
+
+
 }
 
 
-void D3D12Renderer::Render()
+void D3D12Renderer::Render(const RenderData& data)
 {
+
+	graphicsList->SetGraphicsRoot32BitConstants(0, 16, &data.wvpMatrix, 0);
+
 	D3D12_VERTEX_BUFFER_VIEW view;
 	view.BufferLocation = defaultBuffer->GetGPUVirtualAddress();
 	view.SizeInBytes = 36;
@@ -179,10 +185,10 @@ void D3D12Renderer::CreateRootSignatures()
 	//Initialize Root Parameters
 	D3D12_ROOT_PARAMETER1 rootParams[1] = { };
 
-	//Constant buffer view
+	//Player WVP Matrix
 	rootParams[0].ParameterType = D3D12_ROOT_PARAMETER_TYPE_32BIT_CONSTANTS;
-	rootParams[0].ShaderVisibility = D3D12_SHADER_VISIBILITY_ALL;
-	rootParams[0].Constants.Num32BitValues = 4;
+	rootParams[0].ShaderVisibility = D3D12_SHADER_VISIBILITY_VERTEX;
+	rootParams[0].Constants.Num32BitValues = 16;
 	rootParams[0].Constants.RegisterSpace = 0;
 	rootParams[0].Constants.ShaderRegister = 0;
 
@@ -205,10 +211,10 @@ void D3D12Renderer::CreateRootSignatures()
 
 	//Create Description for the root signature version 1.2
 	D3D12_ROOT_SIGNATURE_DESC2 desc12 = { };
-	desc12.pParameters = 0;
-	desc12.NumParameters = 0;
-	desc12.pStaticSamplers = 0;
-	desc12.NumStaticSamplers = 0;
+	desc12.pParameters = rootParams;
+	desc12.NumParameters = _countof(rootParams);
+	desc12.pStaticSamplers = &staticSampler;
+	desc12.NumStaticSamplers = 1;
 	desc12.Flags = D3D12_ROOT_SIGNATURE_FLAG_ALLOW_INPUT_ASSEMBLER_INPUT_LAYOUT;
 
 	//Holds any version of a root signature description, and is designed to be used with serialization/deserialization functions.
@@ -266,19 +272,14 @@ void D3D12Renderer::CompileShaders()
 void D3D12Renderer::CreateTriangleBuffers()
 {
 	VertexPos triangle[] = {
-		{ -0.5, -0.5, 0.0f },
-		{-0.5, 0.5, 0.0f },
-		{ 0.5, 0.0, 0.0 },
+	{   0.0f,  100.0f, 50.0f },
+	{  100.0f, -100.0f, 50.0f },
+	{ -100.0f, -100.0f, 50.0f },
 	};
 
 
 
 	CopyDataToBuffer(triangle, 36);
-
-	this->triangle.pIndexBuffer = defaultBuffer->GetGPUVirtualAddress();
-	this->triangle.indexOffset = 0;
-	this->triangle.numVertices = 3;
-	this->triangle.stride = sizeof(VertexPos);
 
 }
 

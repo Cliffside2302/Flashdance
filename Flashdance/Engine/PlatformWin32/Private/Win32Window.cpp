@@ -120,7 +120,7 @@ void Win32Window::Initialize(const CreateParams& params)
 	this->handle = CreateWindowExW(
 		0,
 		CLASS_NAME,
-		L"Main Widow",
+		L"Flashdance Main Widow",
 		windowStyle,
 		CW_USEDEFAULT, CW_USEDEFAULT, rect.right - rect.left, rect.bottom-rect.top,
 		NULL,
@@ -141,7 +141,6 @@ void Win32Window::Initialize(const CreateParams& params)
 void Win32Window::Show()
 {
 	ShowWindow(this->handle, SW_SHOW);
-
 }
 
 NativeWindowHandle Win32Window::GetNativeWindowHandle() const

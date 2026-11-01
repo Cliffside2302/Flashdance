@@ -8,13 +8,15 @@
 #include <Renderer\\Public\\IRenderer.h>
 #include <Renderer\\Public\\RenderFactory.h>
 
-
-
-//WIP
 #include <Input\\Public\\IInputAdapter.h>
 #include <Input\\Private\\Win32InputAdapter.h>
 #include <Input\\Private\\InputManager.h>
-#include <Game\\Private\\PlayerController.h>
+
+#include <Core\\Public\\Timer.h>
+
+//WIP
+#include <GameFramework\\Private\\PlayerController.h>
+#include <Renderer\\Private\\RenderData.h>
 
 
 class Flashdance : public IEngine
@@ -27,14 +29,16 @@ class Flashdance : public IEngine
 
 
 	private:
-	void InitializeUniqueCores();
-	void InitializeInput();
-	void InitializeRenderer();
-	void InitializeRID();
-	void InitializePlatform();
-
-	std::unique_ptr<IInputAdapter> input = nullptr;
+	//Working
 	std::unique_ptr<	IWindow> window = nullptr;
 	std::unique_ptr<IRenderer> renderer = nullptr;
+	std::unique_ptr<IInputAdapter> inputAdapter = nullptr;
 	std::unique_ptr<InputManager> inputManager = nullptr;
+	std::unique_ptr<Timer> engineTimer = nullptr;
+
+	//WIP
+	std::unique_ptr<PlayerController> playerController = nullptr;
+
 };
+
+
