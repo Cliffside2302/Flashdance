@@ -35,6 +35,7 @@ class Flashdance : public IEngine
 	std::unique_ptr<IInputAdapter> inputAdapter = nullptr;
 	std::unique_ptr<InputManager> inputManager = nullptr;
 	std::unique_ptr<Timer> engineTimer = nullptr;
+	std::unique_ptr<Timer> frameTimer = nullptr;
 
 	//WIP
 	std::unique_ptr<PlayerController> playerController = nullptr;

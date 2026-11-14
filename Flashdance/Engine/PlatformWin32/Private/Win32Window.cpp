@@ -4,7 +4,7 @@
 
 #include <Input\\Private\\Win32InputAdapter.h>
 
-LRESULT CALLBACK WindowPrc(HWND hwnd, UINT uMsg, WPARAM wParam, LPARAM lParam) {
+LRESULT CALLBACK MainWindowProc(HWND hwnd, UINT uMsg, WPARAM wParam, LPARAM lParam) {
 	
 	IInputAdapter* inputManager = (IInputAdapter*)GetWindowLongPtr(hwnd, GWLP_USERDATA);
 
@@ -32,9 +32,11 @@ LRESULT CALLBACK WindowPrc(HWND hwnd, UINT uMsg, WPARAM wParam, LPARAM lParam) {
 		
 		if ( rawInput->data.keyboard.MakeCode == KEYBOARD_OVERRUN_MAKE_CODE || rawInput->data.keyboard.VKey >= UCHAR_MAX ) return 0;
 		if ( rawInput->data.keyboard.Reserved != 0 ) return 0; //Failed to fetch data
+
+
 		if ( rawInput->header.dwType == RIM_TYPEMOUSE )
 		{
-			//Evaluate
+			//Evaluate MOUSE
 			const RAWMOUSE& mouse = rawInput->data.mouse;
 			if ( mouse.usButtonFlags == RI_MOUSE_BUTTON_1_DOWN)
 			{
@@ -52,11 +54,13 @@ LRESULT CALLBACK WindowPrc(HWND hwnd, UINT uMsg, WPARAM wParam, LPARAM lParam) {
 			{
 				inputManager->OnRightMouseUp();
 			}
+
+			inputManager->OnMouseMove(mouse.lLastX, mouse.lLastY);
 		}
 		else if ( rawInput->header.dwType == RIM_TYPEKEYBOARD )
 		{
 
-			//Evaluate
+			//Evaluate KEYBOARD
 			const RAWKEYBOARD& keyboard = rawInput->data.keyboard;
 			char c = static_cast<char>(keyboard.VKey);
 			if ( c > 255 ) break; //out of bounds
@@ -104,7 +108,7 @@ void Win32Window::Initialize(const CreateParams& params)
 
 	WNDCLASS wc = { };
 
-	wc.lpfnWndProc = WindowPrc;
+	wc.lpfnWndProc = MainWindowProc;
 	wc.hInstance = hInstance;
 	wc.lpszClassName = CLASS_NAME;
 

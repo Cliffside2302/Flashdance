@@ -32,8 +32,11 @@ void Win32InputAdapter::OnRightMouseDown()
 {}
 
 
-void Win32InputAdapter::OnMouseMove()
-{}
+void Win32InputAdapter::OnMouseMove(float x, float y)
+{
+	
+
+}
 
 void Win32InputAdapter::ResetState()
 {

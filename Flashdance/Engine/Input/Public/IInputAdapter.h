@@ -1,7 +1,15 @@
 #pragma once
 
 
-
+struct InputState
+{
+	float moveX = 0.0f;       // +right, -left
+	float moveY = 0.0f;       // +forward, -backward
+	float moveZ = 0.0f;
+	float lookYawDelta = 0.0f;
+	float lookPitchDelta = 0.0f;
+	bool jumpPressed = false;
+};
 
 
 class IInputAdapter
@@ -16,7 +24,7 @@ class IInputAdapter
 	virtual void OnRightMouseUp() = 0;
 	virtual void OnRightMouseDown() = 0;
 
-	virtual void OnMouseMove() = 0;
+	virtual void OnMouseMove(float x, float y) = 0;
 
 	virtual bool GetKeyState(unsigned char index) = 0;
 	virtual bool GetHeldKey(unsigned char index) = 0;

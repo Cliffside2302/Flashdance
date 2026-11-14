@@ -34,11 +34,15 @@ int WINAPI wWinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, PWSTR pCmdLine
 	{
 		if ( PeekMessageW(&msg, NULL, 0, 0, PM_NOREMOVE) != 0 )
 		{
+			if ( msg.message == WM_QUIT )
+			{
+				break;
+			}
+
 			GetMessage(&msg, NULL, 0, 0);
 			TranslateMessage(&msg);
 			DispatchMessage(&msg);
 		}
-
 		engine->Update();
 	}
 

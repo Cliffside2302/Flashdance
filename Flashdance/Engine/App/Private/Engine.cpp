@@ -1,5 +1,9 @@
 #include "Engine.h"
 
+
+static unsigned int framesLastSecond = 0;
+
+
 void Flashdance::Initialize(CreateParams& params)
 {
 	//Input adapter Module (Convert WM_Messages to keyBuffer)
@@ -30,6 +34,8 @@ void Flashdance::Initialize(CreateParams& params)
 
 	engineTimer = std::make_unique<Timer>();
 	engineTimer->Start();
+	frameTimer = std::make_unique<Timer>();
+	frameTimer->Start();
 
 }
 
@@ -55,15 +61,28 @@ void Flashdance::Update()
 
 	inputManager->FlushInputBuffer();
 
-	double frameTime = engineTimer->RestartAndGetMilliseconds();
+	float time = engineTimer->GetMillisecondsElapsed();
+	float frameTime = frameTimer->RestartAndGetMilliseconds();
+	float sampleTime = 500;
+	++framesLastSecond;
+	if ( time < sampleTime )
+	{
+		return;
+	}
+
 
 	HWND handle = static_cast<HWND>(window->GetNativeWindowHandle().value);
 
+
 	std::wstring text = L"Flashdance Main Window";
-	text += L" FrameTime: " + std::to_wstring(frameTime) + L" ms";
-	text += L" | " + std::to_wstring(1 / frameTime * 1000) + L"FPS";
+	text += L" Time of last frame: " + std::to_wstring(frameTime) + L" ms";
+	UINT fps = (framesLastSecond * (1000 / sampleTime));
+	text += L" | " + std::to_wstring(fps) + L"FPS";
 
 	SetWindowText(handle, text.c_str());
+
+	engineTimer->Restart();
+	framesLastSecond = 0;
 }
 
 

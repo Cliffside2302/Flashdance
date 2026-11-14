@@ -11,6 +11,10 @@ enum Action : char
 	RIGHT = 4,
 
 	JUMP = 5,
+	
+	LOOK_X = 6,
+	LOOK_Y = 7,
+
 
 	NUM_ACTIONS,
 

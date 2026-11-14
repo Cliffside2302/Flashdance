@@ -66,6 +66,7 @@ void InputManager::EvaluateInput()
 	}
 }
 
+
 std::queue<InputEvent>& InputManager::GetInputStream()
 {
 	return inputQueue;

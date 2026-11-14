@@ -17,7 +17,7 @@ class Win32InputAdapter : public IInputAdapter
 	virtual void OnLeftMouseDown();
 	virtual void OnRightMouseUp();
 	virtual void OnRightMouseDown();
-	virtual void OnMouseMove();
+	virtual void OnMouseMove(float x, float y);
 
 	virtual bool GetKeyState(unsigned char index);
 	virtual bool GetHeldKey(unsigned char index);
