@@ -1,15 +1,21 @@
 #pragma once
 
 
-struct InputState
+#define WIN32_LEAN_AND_MEAN
+#include <windows.h>
+//TODO: clean this up with a backend specific
+
+enum MouseButton : unsigned char
 {
-	float moveX = 0.0f;       // +right, -left
-	float moveY = 0.0f;       // +forward, -backward
-	float moveZ = 0.0f;
-	float lookYawDelta = 0.0f;
-	float lookPitchDelta = 0.0f;
-	bool jumpPressed = false;
+	MOUSE_LEFT,
+	MOUSE_RIGHT,
+	MOUSE_MIDDLE,
+	MOUSE_4,
+	MOUSE_5,
+
+	NUM_MOUSE_BUTTONS,
 };
+
 
 
 class IInputAdapter
@@ -17,21 +23,21 @@ class IInputAdapter
 	public:
 	virtual ~IInputAdapter() = default;
 
-	virtual void OnKeyDown(char keyCode) = 0;
-	virtual void OnKeyUp(char keyCode) = 0;
-	virtual void OnLeftMouseUp() = 0;
-	virtual void OnLeftMouseDown() = 0;
-	virtual void OnRightMouseUp() = 0;
-	virtual void OnRightMouseDown() = 0;
+	virtual void ProcessRawInput(const RAWINPUT& input) = 0; //Called every frame
 
-	virtual void OnMouseMove(float x, float y) = 0;
+	virtual bool IsKeyDown(unsigned char index) = 0;
+	virtual bool WasKeyPressedThisFrame(unsigned char index) = 0;
 
-	virtual bool GetKeyState(unsigned char index) = 0;
-	virtual bool GetHeldKey(unsigned char index) = 0;
+	float GetMouseDeltaX() const { return mouseDeltaX; };
+	float GetMouseDeltaY() const { return mouseDeltaY; };
+
+	bool IsMouseButtonDown(MouseButton button) const { return mouseButtons[button]; };
 
 
 	protected:
+	bool keyStates[256] = { };
+	float mouseDeltaX;
+	float mouseDeltaY;
+	bool mouseButtons[MouseButton::NUM_MOUSE_BUTTONS];
 
-	bool keyStates[256];
-	bool heldKeys[256];
 };

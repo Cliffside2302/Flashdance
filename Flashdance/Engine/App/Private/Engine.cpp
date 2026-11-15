@@ -23,7 +23,7 @@ void Flashdance::Initialize(CreateParams& params)
 	playerController->Initialize();
 
 	//Callback pointer to the inputManager via windowProc
-	params.pEngine = inputAdapter.get();
+	params.pEngine = window.get();
 
 	window->Initialize(params);
 	window->Show();

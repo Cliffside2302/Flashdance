@@ -6,7 +6,8 @@
 
 LRESULT CALLBACK MainWindowProc(HWND hwnd, UINT uMsg, WPARAM wParam, LPARAM lParam) {
 	
-	IInputAdapter* inputManager = (IInputAdapter*)GetWindowLongPtr(hwnd, GWLP_USERDATA);
+	//TODO: maybe pass the whole IWindow* into here
+	IWindow* window = (IWindow*)GetWindowLongPtr(hwnd, GWLP_USERDATA);
 
 	switch ( uMsg )
 	{
@@ -21,78 +22,18 @@ LRESULT CALLBACK MainWindowProc(HWND hwnd, UINT uMsg, WPARAM wParam, LPARAM lPar
 	{
 		if ( GET_RAWINPUT_CODE_WPARAM(wParam) == RIM_INPUTSINK ) break;
 
-		UINT requiredSize = 0;
-		GetRawInputData((HRAWINPUT)lParam, RID_INPUT, 0, &requiredSize, sizeof(RAWINPUTHEADER));
-		std::vector<BYTE> buffer = std::vector<BYTE>(requiredSize);
-		GetRawInputData((HRAWINPUT)lParam, RID_INPUT, buffer.data(), &requiredSize, sizeof(RAWINPUTHEADER));
+		RAWINPUT rawInput = { };
+		UINT size = sizeof(RAWINPUT);
 
-		if ( requiredSize > buffer.size() ) { OutputDebugStringW(L"Error: ridBuffer too small\n"); }
-
-		RAWINPUT* rawInput = reinterpret_cast<RAWINPUT*>(buffer.data());
-		
-		if ( rawInput->data.keyboard.MakeCode == KEYBOARD_OVERRUN_MAKE_CODE || rawInput->data.keyboard.VKey >= UCHAR_MAX ) return 0;
-		if ( rawInput->data.keyboard.Reserved != 0 ) return 0; //Failed to fetch data
+		const UINT result = GetRawInputData((HRAWINPUT)lParam, RID_INPUT, &rawInput, &size, sizeof(RAWINPUTHEADER));
+		if ( result == static_cast<UINT>(-1) )break;
 
 
-		if ( rawInput->header.dwType == RIM_TYPEMOUSE )
-		{
-			//Evaluate MOUSE
-			const RAWMOUSE& mouse = rawInput->data.mouse;
-			if ( mouse.usButtonFlags == RI_MOUSE_BUTTON_1_DOWN)
-			{
-				inputManager->OnLeftMouseDown();
-			}
-			if ( mouse.usButtonFlags == RI_MOUSE_BUTTON_1_UP)
-			{
-				inputManager->OnLeftMouseUp();
-			}
-			if ( mouse.usButtonFlags == RI_MOUSE_BUTTON_2_DOWN)
-			{
-				inputManager->OnRightMouseDown();
-			}
-			if ( mouse.usButtonFlags == RI_MOUSE_BUTTON_2_UP)
-			{
-				inputManager->OnRightMouseUp();
-			}
-
-			inputManager->OnMouseMove(mouse.lLastX, mouse.lLastY);
-		}
-		else if ( rawInput->header.dwType == RIM_TYPEKEYBOARD )
-		{
-
-			//Evaluate KEYBOARD
-			const RAWKEYBOARD& keyboard = rawInput->data.keyboard;
-			char c = static_cast<char>(keyboard.VKey);
-			if ( c > 255 ) break; //out of bounds
-
-			if ( keyboard.Flags == RI_KEY_MAKE )
-			{
-				inputManager->OnKeyDown(c);
-			}
-			else if ( keyboard.Flags & RI_KEY_BREAK )
-			{
-				inputManager->OnKeyUp(c);
-			}
-		}
-		else {
-			const RAWHID& hid = rawInput->data.hid;
-			const HANDLE& handle = rawInput->header.hDevice;
-			GetRawInputDeviceInfoW(handle, RIDI_DEVICENAME, 0, &requiredSize);
-			std::vector<DWORD> buffer = std::vector<DWORD>(requiredSize);
-			GetRawInputDeviceInfoW(handle, RIDI_DEVICENAME, &buffer, &requiredSize);
-		}
-
-
-	return 0;
+		return 0;
 	}
 	case WM_DESTROY:
 		//Cleanup Window and Release renderer resources
 		PostQuitMessage(0);
-		return 0;
-
-	case WM_QUIT: 
-		// Not received by a window just by the getMEssage functions
-		// GetMEssage Returns 0 now
 		return 0;
 	}
 

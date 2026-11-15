@@ -13,14 +13,15 @@ void InputManager::FillInputBuffer()
 
 	for ( unsigned int i = 0; i < 256; ++i )
 	{
-		if ( inputAdapter->GetKeyState(i) )
+		if ( inputAdapter->IsKeyDown(i) )
 		{
-			inputQueue.push(InputEvent(actionMap[i], inputAdapter->GetHeldKey(i)));
+			inputQueue.push(InputEvent(actionMap[i], inputAdapter->IsKeyDown(i)));
 			continue;
 		}
 	}
-
 }
+
+
 
 void InputManager::FlushInputBuffer()
 {
