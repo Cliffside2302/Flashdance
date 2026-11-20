@@ -14,5 +14,7 @@ class IWindow
 
 	virtual NativeWindowHandle GetNativeWindowHandle() const = 0;
 
+	virtual void HandleRawInput(WPARAM wParam, LPARAM lParam) const = 0;
+
 
 };

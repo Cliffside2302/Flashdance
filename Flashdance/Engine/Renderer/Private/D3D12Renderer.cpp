@@ -265,8 +265,15 @@ void D3D12Renderer::CreateSwapChain()
 
 void D3D12Renderer::CompileShaders()
 {
-	hr = D3DCompileFromFile(L"E:\\Documents\\C++\\Flashdance\\Flashdance\\Engine\\Shaders\\VertexShader.hlsl", nullptr, nullptr, "main", "vs_5_1", 0, 0, &vertexShaderBlobs, nullptr);
-	hr = D3DCompileFromFile(L"E:\\Documents\\C++\\Flashdance\\Flashdance\\Engine\\Shaders\\PixelShader.hlsl", nullptr, nullptr, "main", "ps_5_1", 0, 0, &pixelShaderBlobs, nullptr);
+	SOLUTION_DIR;
+	std::wstring shaderPath = SOLUTION_DIR;
+
+
+	std::wstring vsPath = shaderPath + L"\Flashdance\\Engine\\Shaders\\VertexShader.hlsl";
+	std::wstring psPath = shaderPath + L"\Flashdance\\Engine\\Shaders\\PixelShader.hlsl";
+
+	hr = D3DCompileFromFile(vsPath.c_str(), nullptr, nullptr, "main", "vs_5_1", 0, 0, &vertexShaderBlobs, nullptr);
+	hr = D3DCompileFromFile(psPath.c_str(), nullptr, nullptr, "main", "ps_5_1", 0, 0, &pixelShaderBlobs, nullptr);
 }
 
 void D3D12Renderer::CreateTriangleBuffers()

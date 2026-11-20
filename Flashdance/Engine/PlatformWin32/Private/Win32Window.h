@@ -23,6 +23,9 @@ class Win32Window : public IWindow
 	
 	NativeWindowHandle GetNativeWindowHandle() const;
 
+	void HandleRawInput(WPARAM wParam, LPARAM lParam);
+
+
 	private:
 	void EnableRawInput();
 	void DisableRawInput();
@@ -30,6 +33,3 @@ class Win32Window : public IWindow
 	HWND handle;
 };
 
-void HandleRawKeyboard();
-void HandleRawMouse();
-void HandleRawHID();
