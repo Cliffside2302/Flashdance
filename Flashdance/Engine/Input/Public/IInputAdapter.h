@@ -5,17 +5,11 @@
 #include <windows.h>
 //TODO: clean this up with a backend specific
 
-enum MouseButton : unsigned char
-{
-	MOUSE_LEFT,
-	MOUSE_RIGHT,
-	MOUSE_MIDDLE,
-	MOUSE_4,
-	MOUSE_5,
 
-	NUM_MOUSE_BUTTONS,
-};
+//Input adapter converts the RAW Platform Inputs into INPUT events
+#include <Input\\Public\\IInputSink.h>
 
+#include <App\\Private\\EngineContext.h>
 
 
 class IInputAdapter
@@ -23,15 +17,12 @@ class IInputAdapter
 	public:
 	virtual ~IInputAdapter() = default;
 
-	virtual void ProcessRawInput(const RAWINPUT& input) = 0; //Called every frame
-
 	virtual bool IsKeyDown(unsigned char index) = 0;
 	virtual bool WasKeyPressedThisFrame(unsigned char index) = 0;
 
-	float GetMouseDeltaX() const { return mouseDeltaX; };
-	float GetMouseDeltaY() const { return mouseDeltaY; };
-
-	bool IsMouseButtonDown(MouseButton button) const { return mouseButtons[button]; };
+	virtual float GetMouseDeltaX() const = 0;
+	virtual float GetMouseDeltaY() const = 0;
+	virtual bool IsMouseButtonDown(MouseButton button) const = 0;
 
 
 	protected:

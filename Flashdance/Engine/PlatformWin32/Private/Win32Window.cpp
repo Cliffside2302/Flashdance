@@ -3,13 +3,14 @@
 
 
 #include <Input\\Private\\Win32InputAdapter.h>
+#include <Input\\Public\\InputEvent.h>
+
 
 LRESULT CALLBACK MainWindowProc(HWND hwnd, UINT uMsg, WPARAM wParam, LPARAM lParam) {
-	
-	//TODO: maybe pass the whole IWindow* into here
-	IWindow* window = (IWindow*)GetWindowLongPtr(hwnd, GWLP_USERDATA);
 
-	switch ( uMsg )
+	EngineContext* context = (EngineContext*)GetWindowLongPtr(hwnd, GWLP_USERDATA);
+
+	switch (uMsg)
 	{
 	case WM_CREATE:
 	{
@@ -20,22 +21,123 @@ LRESULT CALLBACK MainWindowProc(HWND hwnd, UINT uMsg, WPARAM wParam, LPARAM lPar
 	}
 	case WM_INPUT:
 	{
-		if ( GET_RAWINPUT_CODE_WPARAM(wParam) == RIM_INPUTSINK ) break;
+		if (GET_RAWINPUT_CODE_WPARAM(wParam) == RIM_INPUTSINK) break;
 
-		RAWINPUT rawInput = { };
+		RAWINPUT rawInput = {};
 		UINT size = sizeof(RAWINPUT);
 
 		const UINT result = GetRawInputData((HRAWINPUT)lParam, RID_INPUT, &rawInput, &size, sizeof(RAWINPUTHEADER));
-		if ( result == static_cast<UINT>(-1) )break;
+		if (result == static_cast<UINT>(-1))break;
 
-		window->HandleRawInput(wParam, lParam);
+		if (rawInput.data.keyboard.MakeCode == KEYBOARD_OVERRUN_MAKE_CODE || rawInput.data.keyboard.VKey >= 255) return 0;
+		//TODO: Log this: Failed to fetch data
 
+		InputEvent e = {};
+
+		switch (rawInput.header.dwType)
+		{
+		case RIM_TYPEMOUSE:		//Evaluate MOUSE
+		{
+			const RAWMOUSE& mouse = rawInput.data.mouse;
+			e.mouseDeltaX = mouse.lLastX;
+			e.mouseDeltaY = mouse.lLastY;
+			e.type = InputEventType::MouseMove;
+
+			if (mouse.usButtonFlags & RI_MOUSE_BUTTON_1_DOWN)
+			{
+				e.mouseButton = MouseButton::MOUSE_LEFT;
+				e.type = InputEventType::MouseButtonDown;
+			}
+			if (mouse.usButtonFlags & RI_MOUSE_BUTTON_1_UP)
+			{
+				e.mouseButton = MouseButton::MOUSE_LEFT;
+				e.type = InputEventType::MouseButtonUp;
+
+			}
+			if (mouse.usButtonFlags & RI_MOUSE_BUTTON_2_DOWN)
+			{
+				e.mouseButton = MouseButton::MOUSE_RIGHT;
+				e.type = InputEventType::MouseButtonDown;
+			}
+			if (mouse.usButtonFlags & RI_MOUSE_BUTTON_2_UP)
+			{
+				e.mouseButton = MouseButton::MOUSE_RIGHT;
+				e.type = InputEventType::MouseButtonUp;
+			}
+			break;
+		}
+		case RIM_TYPEKEYBOARD:		//Evaluate KEYBOARD
+		{
+			const RAWKEYBOARD& keyboard = rawInput.data.keyboard;
+			if (keyboard.VKey >= 255) return 0; //TODO: Log this out of bounds
+
+			e.keyCode = static_cast<unsigned char>(keyboard.VKey);
+
+			if (keyboard.Flags & RI_KEY_BREAK)
+			{
+				e.type = InputEventType::KeyUp;
+			}
+			else
+			{
+				e.type = InputEventType::KeyDown;
+
+			}
+			break;
+		}
+		default:
+		{
+			//Evaluate OTHER HID
+			const RAWHID& hid = rawInput.data.hid;
+			const HANDLE& handle = rawInput.header.hDevice;
+			break;
+		}
+		//Push event to Window InputSink
+		}
+		context->inputSink->OnInputEvent(e);
 		return 0;
 	}
+	case WM_SIZE:
+	{
+		switch (wParam)
+		{
+		case SIZE_RESTORED:
+		{
+			// Resize Window
+			UINT width = LOWORD(lParam);
+			UINT height = HIWORD(lParam);
+			context->pWindow->OnResize(100, 100);
+			return 0;
+		}
+		case SIZE_MINIMIZED:
+		{
+			context->pWindow->OnMinimized();
+			return 0;
+		}
+		case SIZE_MAXIMIZED:
+		{
+			context->pWindow->OnMaximized();
+			return 0;
+		}
+		default:
+			return DefWindowProc(hwnd, uMsg, wParam, lParam);
+		}
+	}
+
+	case WM_MOVING:
+	case WM_SIZING:
+	case WM_ENTERSIZEMOVE:
+		// Pause renderer
+		break;
+	case WM_MOVE:
+	case WM_EXITSIZEMOVE:
+		// Resume renderer
+		break;
 	case WM_DESTROY:
+	{
 		//Cleanup Window and Release renderer resources
 		PostQuitMessage(0);
 		return 0;
+	}
 	}
 
 	return DefWindowProc(hwnd, uMsg, wParam, lParam);
@@ -72,7 +174,7 @@ void Win32Window::Initialize(const CreateParams& params)
 		NULL,
 		NULL,
 		hInstance,
-		params.pEngine);
+		params.pUserData);
 
 
 		if ( handle == NULL )
@@ -82,6 +184,7 @@ void Win32Window::Initialize(const CreateParams& params)
 
 		EnableRawInput();
 
+		this->inputSink = (IInputSink*)params.inputSink;
 }
 
 void Win32Window::Show()
@@ -94,68 +197,6 @@ NativeWindowHandle Win32Window::GetNativeWindowHandle() const
 	return NativeWindowHandle((void*)handle);
 }
 
-void Win32Window::HandleRawInput(WPARAM wParam, LPARAM lParam)
-{
-	if (input.data.keyboard.MakeCode == KEYBOARD_OVERRUN_MAKE_CODE || input.data.keyboard.VKey >= 255) return;
-	//TODO: Log this: Failed to fetch data
-
-	switch (input.header.dwType)
-	{
-	case RIM_TYPEMOUSE:		//Evaluate MOUSE
-	{
-		const RAWMOUSE& mouse = input.data.mouse;
-		this->mouseDeltaX = mouse.lLastX;
-		this->mouseDeltaY = mouse.lLastY;
-
-		if (mouse.usButtonFlags & RI_MOUSE_BUTTON_1_DOWN)
-		{
-			this->mouseButtons[MOUSE_LEFT] = true;
-		}
-		if (mouse.usButtonFlags & RI_MOUSE_BUTTON_1_UP)
-		{
-			this->mouseButtons[MOUSE_LEFT] = false;
-
-		}
-		if (mouse.usButtonFlags & RI_MOUSE_BUTTON_2_DOWN)
-		{
-			this->mouseButtons[MOUSE_RIGHT] = true;
-
-		}
-		if (mouse.usButtonFlags & RI_MOUSE_BUTTON_2_UP)
-		{
-			this->mouseButtons[MOUSE_RIGHT] = false;
-		}
-		break;
-	}
-	case RIM_TYPEKEYBOARD:		//Evaluate KEYBOARD
-	{
-		const RAWKEYBOARD& keyboard = input.data.keyboard;
-		if (keyboard.VKey >= 255) return; //TODO: Log this out of bounds
-
-		unsigned char c = static_cast<unsigned char>(keyboard.VKey);
-
-		if (keyboard.Flags & RI_KEY_BREAK)
-		{
-			this->keyStates[c] = false;
-		}
-		else
-		{
-			this->keyStates[c] = true;
-		}
-
-		break;
-	}
-	default:
-	{
-		//Evaluate OTHER HID
-		const RAWHID& hid = input.data.hid;
-		const HANDLE& handle = input.header.hDevice;
-		break;
-	}
-
-	};
-
-}
 
 void Win32Window::EnableRawInput()
 {

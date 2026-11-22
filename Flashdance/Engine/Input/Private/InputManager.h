@@ -25,16 +25,12 @@ class InputManager
 	public:
 	InputManager() = default;
 	void Initialize(std::unique_ptr<IInputAdapter> inputAdapter);
-	void FillInputBuffer();
-	void FlushInputBuffer();
-	void EvaluateInput();
 	std::queue<InputEvent>& GetInputStream();
 
 	const InputState& GetCurrentInputState() const;
 
 	private:
 	void ReadActionMap(); //Defines Keybinds
-	InputEvent GetNextInputEvent();
 
 	std::unique_ptr<IInputAdapter> inputAdapter;
 	std::queue<InputEvent> inputQueue;

@@ -16,7 +16,8 @@ struct LinuxParams
 
 struct CreateParams
 {
-	void* pEngine;
+	void* pUserData;
+	void* inputSink;
 	union
 	{
 		Win32Params win32;

@@ -19,12 +19,15 @@ class Win32Window : public IWindow
 	void Initialize(const CreateParams& params) override;
 
 	void Show() override;
-	bool ShouldDestroy() const override  { return true; };
+	bool ShouldDestroy() const override  { return false; };
 	
 	NativeWindowHandle GetNativeWindowHandle() const;
 
-	void HandleRawInput(WPARAM wParam, LPARAM lParam);
+	virtual void OnResize(int newHeight, int newWidth) {};
+	virtual void OnMinimized() {};
+	virtual void OnMaximized() {};
 
+	virtual void SetInputSink(IInputSink* sink) { this->inputSink = sink; };
 
 	private:
 	void EnableRawInput();

@@ -2,12 +2,39 @@
 
 #include <Input\\Public\\GameAction.h>
 
+
+
+enum class InputEventType
+{
+    KeyDown,
+    KeyUp,
+    MouseMove,
+    MouseButtonDown,
+    MouseButtonUp
+};
+
+enum MouseButton : unsigned char
+{
+    MOUSE_LEFT,
+    MOUSE_RIGHT,
+    MOUSE_MIDDLE,
+    MOUSE_4,
+    MOUSE_5,
+
+    NUM_MOUSE_BUTTONS,
+};
+
 struct InputEvent
 {
-	InputEvent() : action(INVALID), before(false) {};
-	InputEvent(Action srcAction, bool srcBefore) : action(srcAction), before(srcBefore) {};
+    InputEventType type{};
 
-	Action action = INVALID;
-	bool before = false;
-	float timestamp = 0.0f;
+    // Keyboard
+    unsigned int keyCode = 0;
+
+    // Mouse movement
+    float mouseDeltaX = 0.0f;
+    float mouseDeltaY = 0.0f;
+
+    // Mouse buttons
+    MouseButton mouseButton = MouseButton::MOUSE_LEFT;
 };

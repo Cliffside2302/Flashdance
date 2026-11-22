@@ -2,6 +2,8 @@
 
 
 #include <App\\Public\\CreateParams.h>
+#include <Input\\Public\\IInputSink.h>
+
 
 class IWindow
 {
@@ -11,10 +13,13 @@ class IWindow
 	virtual void Initialize(const CreateParams& params) = 0;
 	virtual void Show() = 0;
 	virtual bool ShouldDestroy() const = 0;
+	virtual void OnResize(int newHeight, int newWidth) = 0;
+	virtual void OnMinimized() = 0;
+	virtual void OnMaximized() = 0;
 
 	virtual NativeWindowHandle GetNativeWindowHandle() const = 0;
 
-	virtual void HandleRawInput(WPARAM wParam, LPARAM lParam) const = 0;
-
-
+	virtual void SetInputSink(IInputSink* sink) = 0;
+	// Views the Win32InputAdapter as an InputSink
+	IInputSink* inputSink = nullptr;
 };

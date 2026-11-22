@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <Import Project="..\packages\Microsoft.Direct3D.D3D12.1.620.2\build\native\Microsoft.Direct3D.D3D12.props" Condition="Exists('..\packages\Microsoft.Direct3D.D3D12.1.620.2\build\native\Microsoft.Direct3D.D3D12.props')" />
   <ItemGroup Label="ProjectConfigurations">
@@ -111,6 +111,7 @@
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Engine\App\Private\Engine.h" />
+    <ClInclude Include="Engine\App\Private\EngineContext.h" />
     <ClInclude Include="Engine\App\Public\CreateParams.h" />
     <ClInclude Include="Engine\App\Public\EngineFactory.h" />
     <ClInclude Include="Engine\App\Public\IEngine.h" />
@@ -126,6 +127,7 @@
     <ClInclude Include="Engine\Input\Private\InputManager.h" />
     <ClInclude Include="Engine\Input\Private\Win32InputAdapter.h" />
     <ClInclude Include="Engine\Input\Public\IInputAdapter.h" />
+    <ClInclude Include="Engine\Input\Public\IInputSink.h" />
     <ClInclude Include="Engine\Input\Public\InputEvent.h" />
     <ClInclude Include="Engine\PlatformWin32\Private\Win32Window.h" />
     <ClInclude Include="Engine\PlatformWin32\Public\IWindow.h" />

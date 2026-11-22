@@ -17,20 +17,27 @@ void Flashdance::Initialize(CreateParams& params)
 
 	//Input Manager Module (Converts keyBuffers to game Actions)
 	this->inputManager = std::make_unique<InputManager>();
+	inputManager->Initialize(std::move(inputAdapter));
+
 
 	//Player Controller Module
 	this->playerController = std::make_unique<PlayerController>();
 	playerController->Initialize();
 
-	//Callback pointer to the inputManager via windowProc
-	params.pEngine = window.get();
+
+	//Callback pointer to the EngineContext via windowProc
+	EngineContext context = {};
+	context.pWindow = window.get();
+	context.inputAdapter = inputAdapter.get();
+	context.inputSink = (IInputSink*)inputAdapter.get();
+
+	params.pUserData = &context;
 
 	window->Initialize(params);
 	window->Show();
 
 	renderer->Initialize(window.get());
 
-	inputManager->Initialize(std::move(inputAdapter));
 
 	engineTimer = std::make_unique<Timer>();
 	engineTimer->Start();
@@ -41,9 +48,6 @@ void Flashdance::Initialize(CreateParams& params)
 
 void Flashdance::Update()
 {
-
-	inputManager->FillInputBuffer();
-	inputManager->EvaluateInput();
 
 	std::queue<InputEvent>& inputs = inputManager->GetInputStream();
 
@@ -59,7 +63,6 @@ void Flashdance::Update()
 	renderer->Render(data);
 	renderer->EndFrame();
 
-	inputManager->FlushInputBuffer();
 
 	float time = engineTimer->GetMillisecondsElapsed();
 	float frameTime = frameTimer->RestartAndGetMilliseconds();
@@ -88,7 +91,6 @@ void Flashdance::Update()
 
 void Flashdance::Shutdown()
 {
-	inputManager->FlushInputBuffer();
 	renderer->Shutdown();
 }
 
