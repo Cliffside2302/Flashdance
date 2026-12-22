@@ -9,8 +9,6 @@
 //Input adapter converts the RAW Platform Inputs into INPUT events
 #include <Input\\Public\\IInputSink.h>
 
-#include <App\\Private\\EngineContext.h>
-
 
 class IInputAdapter
 {

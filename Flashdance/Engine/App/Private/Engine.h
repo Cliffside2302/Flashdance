@@ -33,7 +33,7 @@ public:
 	virtual void Shutdown();
 
 private:
-
+EngineContext context = { };
 
 private:
 	//Working

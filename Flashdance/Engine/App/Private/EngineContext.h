@@ -10,4 +10,4 @@ struct EngineContext {
 	IWindow* pWindow;
 	IInputSink* inputSink;
 	IInputAdapter* inputAdapter;
-} context;
+};
