@@ -22,7 +22,7 @@ public:
 	virtual bool IsKeyDown(unsigned char index);
 	virtual bool WasKeyPressedThisFrame(unsigned char index);
 
-	virtual float GetMouseDeltaX() const {};
-	virtual float GetMouseDeltaY() const {};
-	virtual bool IsMouseButtonDown(MouseButton button) const {};
+	virtual float GetMouseDeltaX() const { return 0; };
+	virtual float GetMouseDeltaY() const { return 0;};
+	virtual bool IsMouseButtonDown(MouseButton button) const { return true; };
 };

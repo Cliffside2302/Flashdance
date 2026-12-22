@@ -26,10 +26,9 @@ void Flashdance::Initialize(CreateParams& params)
 
 
 	//Callback pointer to the EngineContext via windowProc
-	EngineContext context = {};
-	context.pWindow = window.get();
-	context.inputAdapter = inputAdapter.get();
-	context.inputSink = (IInputSink*)inputAdapter.get();
+	this->context.pWindow = window.get();
+	this->context.inputAdapter = inputAdapter.get();
+	this->context.inputSink = (IInputSink*)inputAdapter.get();
 
 	params.pUserData = &context;
 

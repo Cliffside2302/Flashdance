@@ -97,7 +97,6 @@
     <ClCompile Include="Engine\App\Private\main.cpp" />
     <ClCompile Include="Engine\Core\Private\Logger.cpp" />
     <ClCompile Include="Engine\Core\Private\Timer.cpp" />
-    <ClCompile Include="Engine\GameFramework\Private\PlayerStates.cpp" />
     <ClCompile Include="Engine\GameFramework\Private\Camera.cpp" />
     <ClCompile Include="Engine\GameFramework\Private\PlayerController.cpp" />
     <ClCompile Include="Engine\GameFramework\Private\TransformBase.cpp" />
@@ -117,10 +116,8 @@
     <ClInclude Include="Engine\App\Public\IEngine.h" />
     <ClInclude Include="Engine\Core\Public\Logger.h" />
     <ClInclude Include="Engine\Core\Public\Timer.h" />
-    <ClInclude Include="Engine\GameFramework\Private\PlayerStates.h" />
     <ClInclude Include="Engine\GameFramework\Public\IPlayerState.h" />
     <ClInclude Include="Engine\GameFramework\Private\Camera.h" />
-    <ClInclude Include="Engine\Game\Private\GameLogic.h" />
     <ClInclude Include="Engine\GameFramework\Private\PlayerController.h" />
     <ClInclude Include="Engine\GameFramework\Private\TransformBase.h" />
     <ClInclude Include="Engine\Input\Public\GameAction.h" />

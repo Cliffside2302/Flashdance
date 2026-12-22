@@ -5,6 +5,9 @@
 #include <Input\\Private\\Win32InputAdapter.h>
 #include <Input\\Public\\InputEvent.h>
 
+//For passing Engine Context
+#include <App\\Private\\EngineContext.h>
+
 
 LRESULT CALLBACK MainWindowProc(HWND hwnd, UINT uMsg, WPARAM wParam, LPARAM lParam) {
 
