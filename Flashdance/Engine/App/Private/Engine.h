@@ -3,19 +3,20 @@
 
 #include <App\\Public\\IEngine.h>
 
+//Render
 #include <PlatformWin32\\Public\\IWindow.h>
 #include <PlatformWin32\\Public\\WindowFactory.h>
 #include <Renderer\\Public\\IRenderer.h>
 #include <Renderer\\Public\\RenderFactory.h>
 
-#include <Input\\Public\\IInputAdapter.h>
+//Input
 #include <Input\\Public\\IInputSink.h>
 #include <Input\\Private\\InputAdapter.h> //Changed recently
 #include <Input\\Private\\InputManager.h>
 
+//Misc
 #include <Core\\Public\\Timer.h>
-
-#include <App\\Private\\EngineContext.h>
+#include <App\\Private\\EngineContext.h> //For Callback CreateStruct
 
 //WIP
 #include <GameFramework\\Private\\PlayerController.h>

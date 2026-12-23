@@ -80,9 +80,6 @@
     <ClInclude Include="Engine\PlatformWin32\Public\WindowFactory.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="Engine\Input\Public\IInputAdapter.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
     <ClInclude Include="Engine\Input\Private\InputManager.h">
       <Filter>Header Files</Filter>
     </ClInclude>

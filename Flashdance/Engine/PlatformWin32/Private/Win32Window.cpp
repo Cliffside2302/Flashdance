@@ -203,6 +203,11 @@ NativeWindowHandle Win32Window::GetNativeWindowHandle() const
 }
 
 
+void Win32Window::SetTitle(const std::wstring& txt)
+{
+	SetWindowText(this->handle, txt.c_str());
+}
+
 void Win32Window::EnableRawInput()
 {
 	RAWINPUTDEVICE rid[3];

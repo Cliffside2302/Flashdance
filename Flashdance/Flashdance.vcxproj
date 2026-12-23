@@ -123,7 +123,6 @@
     <ClInclude Include="Engine\Input\Public\GameAction.h" />
     <ClInclude Include="Engine\Input\Private\InputManager.h" />
     <ClInclude Include="Engine\Input\Private\InputAdapter.h" />
-    <ClInclude Include="Engine\Input\Public\IInputAdapter.h" />
     <ClInclude Include="Engine\Input\Public\IInputSink.h" />
     <ClInclude Include="Engine\Input\Public\InputEvent.h" />
     <ClInclude Include="Engine\PlatformWin32\Private\Win32Window.h" />

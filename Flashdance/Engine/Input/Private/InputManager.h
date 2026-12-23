@@ -21,7 +21,7 @@ struct InputState
 	float lookYawDelta = 0.0f;
 	float lookPitchDelta = 0.0f;
 
-	//TODO: Use contiuous controls as members and other StateEvents (jumping, shooting, ...) as events in a queue
+	//Use contiuous controls as members and other StateEvents (jumping, shooting, ...) as events in a queue
 	std::queue<InputEvent> events = { }; //Cleared each frame
 };
 

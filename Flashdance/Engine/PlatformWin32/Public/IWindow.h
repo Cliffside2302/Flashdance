@@ -3,6 +3,7 @@
 
 #include <App\\Public\\CreateParams.h>
 #include <Input\\Public\\IInputSink.h>
+#include <string>
 
 
 class IWindow
@@ -16,6 +17,7 @@ class IWindow
 	virtual void OnResize(int newHeight, int newWidth) = 0;
 	virtual void OnMinimized() = 0;
 	virtual void OnMaximized() = 0;
+	virtual void SetTitle(const std::wstring& txt) = 0;
 
 	virtual NativeWindowHandle GetNativeWindowHandle() const = 0;
 

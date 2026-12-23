@@ -49,10 +49,9 @@ void Flashdance::Initialize(EngineCreateParams& params)
 
 void Flashdance::Update()
 {
-	inputManager->FillInputEventQueue();
+	inputManager->FillInputEventQueue(); //Evaluate InputState
 
-	InputState currentInputState = inputManager->GetCurrentInputState();
-
+	const InputState& currentInputState = inputManager->GetCurrentInputState();
 
 	playerController->Update(currentInputState, 1.0f);
 
@@ -76,13 +75,13 @@ void Flashdance::Update()
 		{
 			return;
 		}
+
 		//Set Text to Window
-		HWND handle = static_cast<HWND>(window->GetNativeWindowHandle().value);
 		std::wstring text = L"Flashdance Main Window";
 		text += L" Time of last frame: " + std::to_wstring(frameTime) + L" ms";
-		UINT fps = (framesLastSecond * (1000 / sampleTime));
+		unsigned int fps = (framesLastSecond * (1000 / sampleTime));
 		text += L" | " + std::to_wstring(fps) + L"FPS";
-		SetWindowText(handle, text.c_str());
+		//window->SetTitle(text);
 
 		engineTimer->Restart();
 		framesLastSecond = 0;

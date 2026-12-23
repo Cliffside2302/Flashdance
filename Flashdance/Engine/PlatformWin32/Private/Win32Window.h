@@ -28,6 +28,7 @@ class Win32Window : public IWindow
 	virtual void OnMaximized() {};
 
 	virtual void SetInputSink(IInputSink* sink) { this->inputSink = sink; };
+	virtual void SetTitle(const std::wstring& txt);
 
 	private:
 	void EnableRawInput();

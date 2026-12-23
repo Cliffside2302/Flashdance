@@ -27,13 +27,18 @@ void InputAdapter::OnInputEvent(const InputEvent& event)
 
 
 
-bool InputAdapter::IsKeyDown(unsigned char index)
+bool InputAdapter::IsKeyDown(unsigned char key)
 {
-	return this->keyStates[index];
+	return this->keyStates[key];
 }
 
-bool InputAdapter::WasKeyPressedThisFrame(unsigned char index)
+bool InputAdapter::WasKeyPressed(unsigned char key)
 {
-	return false;
+	return this->keyStates[key] && !this->prevKeyStates[key];
+}
+
+bool InputAdapter::WasKeyReleased(unsigned char key)
+{
+	return !this->keyStates[key] && this->prevKeyStates[key];
 }
 
