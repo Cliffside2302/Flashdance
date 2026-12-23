@@ -14,10 +14,11 @@ struct LinuxParams
 
 };
 
-struct CreateParams
+struct EngineCreateParams
 {
-	void* pUserData;
+	void* engineContext;
 	void* inputSink;
+
 	union
 	{
 		Win32Params win32;

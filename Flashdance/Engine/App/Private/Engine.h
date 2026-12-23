@@ -10,7 +10,7 @@
 
 #include <Input\\Public\\IInputAdapter.h>
 #include <Input\\Public\\IInputSink.h>
-#include <Input\\Private\\Win32InputAdapter.h>
+#include <Input\\Private\\InputAdapter.h> //Changed recently
 #include <Input\\Private\\InputManager.h>
 
 #include <Core\\Public\\Timer.h>
@@ -28,18 +28,18 @@ class Flashdance : public IEngine
 {
 
 public:
-	virtual void Initialize(CreateParams& params);
+	virtual void Initialize(EngineCreateParams& params);
 	virtual void Update();
 	virtual void Shutdown();
 
 private:
-EngineContext context = { };
+EngineContext currentContext = { };
 
 private:
 	//Working
 	std::unique_ptr<IWindow> window = nullptr;
 	std::unique_ptr<IRenderer> renderer = nullptr;
-	std::unique_ptr<IInputAdapter> inputAdapter = nullptr;
+	std::unique_ptr<InputAdapter> inputAdapter = nullptr; //Now a concrete type
 	std::unique_ptr<InputManager> inputManager = nullptr;
 	std::unique_ptr<Timer> engineTimer = nullptr;
 	std::unique_ptr<Timer> frameTimer = nullptr;

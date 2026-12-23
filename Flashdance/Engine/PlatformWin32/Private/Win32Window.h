@@ -16,7 +16,7 @@ LRESULT CALLBACK MainWindowProc(HWND hwnd, UINT uMsg, WPARAM wParam, LPARAM lPar
 class Win32Window : public IWindow
 {
 	public:
-	void Initialize(const CreateParams& params) override;
+	void Initialize(const EngineCreateParams& params) override;
 
 	void Show() override;
 	bool ShouldDestroy() const override  { return false; };

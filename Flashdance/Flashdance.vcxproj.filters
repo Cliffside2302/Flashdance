@@ -30,7 +30,7 @@
     <ClCompile Include="Engine\PlatformWin32\Private\WindowFactory.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="Engine\Input\Private\Win32InputAdapter.cpp">
+    <ClCompile Include="Engine\Input\Private\InputAdapter.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="Engine\Core\Private\Logger.cpp">
@@ -86,7 +86,7 @@
     <ClInclude Include="Engine\Input\Private\InputManager.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="Engine\Input\Private\Win32InputAdapter.h">
+    <ClInclude Include="Engine\Input\Private\InputAdapter.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="Engine\Core\Public\Logger.h">

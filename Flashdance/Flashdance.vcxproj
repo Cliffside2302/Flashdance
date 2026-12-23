@@ -101,7 +101,7 @@
     <ClCompile Include="Engine\GameFramework\Private\PlayerController.cpp" />
     <ClCompile Include="Engine\GameFramework\Private\TransformBase.cpp" />
     <ClCompile Include="Engine\Input\Private\InputManager.cpp" />
-    <ClCompile Include="Engine\Input\Private\Win32InputAdapter.cpp" />
+    <ClCompile Include="Engine\Input\Private\InputAdapter.cpp" />
     <ClCompile Include="Engine\PlatformWin32\Private\Win32Window.cpp" />
     <ClCompile Include="Engine\PlatformWin32\Private\WindowFactory.cpp" />
     <ClCompile Include="Engine\Renderer\Private\D3D12Renderer.cpp" />
@@ -122,7 +122,7 @@
     <ClInclude Include="Engine\GameFramework\Private\TransformBase.h" />
     <ClInclude Include="Engine\Input\Public\GameAction.h" />
     <ClInclude Include="Engine\Input\Private\InputManager.h" />
-    <ClInclude Include="Engine\Input\Private\Win32InputAdapter.h" />
+    <ClInclude Include="Engine\Input\Private\InputAdapter.h" />
     <ClInclude Include="Engine\Input\Public\IInputAdapter.h" />
     <ClInclude Include="Engine\Input\Public\IInputSink.h" />
     <ClInclude Include="Engine\Input\Public\InputEvent.h" />

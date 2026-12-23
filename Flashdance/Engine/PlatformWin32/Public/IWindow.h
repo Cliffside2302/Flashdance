@@ -10,7 +10,7 @@ class IWindow
 	public:
 	virtual ~IWindow() = default;
 
-	virtual void Initialize(const CreateParams& params) = 0;
+	virtual void Initialize(const EngineCreateParams& params) = 0;
 	virtual void Show() = 0;
 	virtual bool ShouldDestroy() const = 0;
 	virtual void OnResize(int newHeight, int newWidth) = 0;

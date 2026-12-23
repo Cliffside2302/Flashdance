@@ -17,7 +17,7 @@ int WINAPI wWinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, PWSTR pCmdLine
 	std::unique_ptr<IEngine> engine = EngineFactory::Create();
 
 	// Platform dependent Input params
-	CreateParams params;
+	EngineCreateParams params;
 	params.platform.linux = { };
 	params.platform.win32.hInstance = (void*)hInstance;
 	params.platform.win32.prevInstance = (void*)hPrevInstance;

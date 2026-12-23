@@ -5,7 +5,7 @@
 class IEngine {
 
 public:
-	virtual void Initialize(CreateParams& params) = 0;
+	virtual void Initialize(EngineCreateParams& params) = 0;
 	virtual void Update() = 0;
 	virtual void Shutdown() = 0;
 

@@ -2,7 +2,7 @@
 
 
 
-#include <Input\\Private\\Win32InputAdapter.h>
+#include <Input\\Private\\InputAdapter.h>
 #include <Input\\Public\\InputEvent.h>
 
 //For passing Engine Context
@@ -37,6 +37,7 @@ LRESULT CALLBACK MainWindowProc(HWND hwnd, UINT uMsg, WPARAM wParam, LPARAM lPar
 
 		InputEvent e = {};
 
+		//Evaluate inputSink readable Type
 		switch (rawInput.header.dwType)
 		{
 		case RIM_TYPEMOUSE:		//Evaluate MOUSE
@@ -96,6 +97,7 @@ LRESULT CALLBACK MainWindowProc(HWND hwnd, UINT uMsg, WPARAM wParam, LPARAM lPar
 		}
 		//Push event to Window InputSink
 		}
+
 		context->inputSink->OnInputEvent(e);
 		return 0;
 	}
@@ -146,7 +148,7 @@ LRESULT CALLBACK MainWindowProc(HWND hwnd, UINT uMsg, WPARAM wParam, LPARAM lPar
 	return DefWindowProc(hwnd, uMsg, wParam, lParam);
 }
 
-void Win32Window::Initialize(const CreateParams& params)
+void Win32Window::Initialize(const EngineCreateParams& params)
 {
 	HINSTANCE hInstance = static_cast<HINSTANCE>(params.platform.win32.hInstance);
 
@@ -177,7 +179,7 @@ void Win32Window::Initialize(const CreateParams& params)
 		NULL,
 		NULL,
 		hInstance,
-		params.pUserData);
+		params.engineContext);
 
 
 		if ( handle == NULL )

@@ -1,7 +1,7 @@
-#include "Win32InputAdapter.h"
+#include "InputAdapter.h"
 
 
-void Win32InputAdapter::OnInputEvent(const InputEvent& event)
+void InputAdapter::OnInputEvent(const InputEvent& event)
 {
 	switch (event.type)
 	{
@@ -27,12 +27,12 @@ void Win32InputAdapter::OnInputEvent(const InputEvent& event)
 
 
 
-bool Win32InputAdapter::IsKeyDown(unsigned char index)
+bool InputAdapter::IsKeyDown(unsigned char index)
 {
 	return this->keyStates[index];
 }
 
-bool Win32InputAdapter::WasKeyPressedThisFrame(unsigned char index)
+bool InputAdapter::WasKeyPressedThisFrame(unsigned char index)
 {
 	return false;
 }

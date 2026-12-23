@@ -1,10 +1,9 @@
 #include "InputManager.h"
 
-void InputManager::Initialize(std::unique_ptr<IInputAdapter> src)
+void InputManager::Initialize(std::unique_ptr<InputAdapter> src)
 {
 	this->inputAdapter = std::move(src);
 	this->ReadActionMap();
-
 }
 
 
@@ -17,6 +16,11 @@ std::queue<InputEvent>& InputManager::GetInputStream()
 const InputState& InputManager::GetCurrentInputState() const
 {
 	return currentInputState;
+}
+
+InputAdapter* InputManager::GetInputAdapter() const
+{
+	return this->inputAdapter.get();
 }
 
 

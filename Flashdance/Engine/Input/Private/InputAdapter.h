@@ -5,9 +5,13 @@
 #include <Input\\Public\\IInputAdapter.h>
 
 
-// Win32InputAdapter is a Concrete Input adapter
-// It is also a Input Sink meaning it expects some INput Events
-class Win32InputAdapter : public IInputAdapter, public IInputSink
+// InputAdapter is a Concrete Input adapter
+// It is also a Input Sink meaning it expects some Input Events
+
+
+//IInputSink collects inputevents and stores buttonStates inside its members
+//IInputAdapter lets the engine (or InputManager) query these states
+class InputAdapter : public IInputAdapter, public IInputSink
 {
 
 //IInputSink Methods
@@ -16,7 +20,7 @@ public:
 
 //Queried by InputManager each frame
 public:
-	~Win32InputAdapter() = default;
+	~InputAdapter() = default;
 
 
 	virtual bool IsKeyDown(unsigned char index);
