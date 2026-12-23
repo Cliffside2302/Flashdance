@@ -24,16 +24,16 @@ public:
 	bool WasKeyPressed(unsigned char key);
 	bool WasKeyReleased(unsigned char key);
 
-	float GetMouseDeltaX() const { return 0; };
-	float GetMouseDeltaY() const { return 0;};
-	bool IsMouseButtonDown(MouseButton button) const { return true; };
+	float GetMouseDeltaX(); //Returns and RESETS mouse X
+	float GetMouseDeltaY();//Returns and RESETS mouse Y
+	bool IsMouseButtonDown(MouseButton button) const;
 
 	protected:
 	bool lastKeyState[256] = { };
 	bool nextKeyState[256] = { };
 	//TOOD: Figure out frame separation: Use keyStates and nextKeyState for example and switch the later frame (like move a tmp variable)
 
-	float mouseDeltaX;
-	float mouseDeltaY;
+	float mouseDeltaX = 0.0f;
+	float mouseDeltaY = 0.0f;
 	bool mouseButtons[MouseButton::NUM_MOUSE_BUTTONS];
 };

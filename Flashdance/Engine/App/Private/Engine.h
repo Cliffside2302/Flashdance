@@ -11,7 +11,6 @@
 
 //Input
 #include <Input\\Public\\IInputSink.h>
-#include <Input\\Private\\InputAdapter.h> //Changed recently
 #include <Input\\Private\\InputManager.h>
 
 //Misc
@@ -38,10 +37,11 @@ EngineContext currentContext = { };
 
 private:
 	//Working
+	//Interfaces
 	std::unique_ptr<IWindow> window = nullptr;
 	std::unique_ptr<IRenderer> renderer = nullptr;
-	std::unique_ptr<InputAdapter> inputAdapter = nullptr; //Now a concrete type
-	std::unique_ptr<InputManager> inputManager = nullptr;
+	//Concrete Types
+	std::unique_ptr<InputManager> inputManager = nullptr; //Should be a singleton anyway
 	std::unique_ptr<Timer> engineTimer = nullptr;
 	std::unique_ptr<Timer> frameTimer = nullptr;
 

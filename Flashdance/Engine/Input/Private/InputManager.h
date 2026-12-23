@@ -34,9 +34,10 @@ class InputManager
 {
 	public:
 	InputManager() = default;
-	void Initialize(std::unique_ptr<InputAdapter> inputAdapter);
+	void Initialize();
 
-	void FillInputEventQueue(); //Queries inputAdapter and fills InputState
+	void UpdateInputState(); //Queries inputAdapter and fills InputState
+	void ResetDeltas(); //Resets continuous movement deltas
 
 	InputState& GetCurrentInputState();
 	InputAdapter* GetInputAdapter() const;
