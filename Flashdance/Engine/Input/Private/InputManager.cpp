@@ -6,11 +6,17 @@ void InputManager::Initialize(std::unique_ptr<InputAdapter> src)
 	this->ReadActionMap();
 }
 
-
-
-std::queue<InputEvent>& InputManager::GetInputStream()
+void InputManager::FillInputEventQueue()
 {
-	return inputQueue;
+	currentInputState.lookYawDelta = inputAdapter->GetMouseDeltaX();
+	currentInputState.lookPitchDelta = inputAdapter->GetMouseDeltaY();
+
+	currentInputState.moveZ = inputAdapter->IsKeyDown('W') - inputAdapter->IsKeyDown('S');
+	currentInputState.moveX = inputAdapter->IsKeyDown('D') - inputAdapter->IsKeyDown('A');
+	currentInputState.moveY = inputAdapter->IsKeyDown(' ') - inputAdapter->IsKeyDown('C');
+
+	
+
 }
 
 const InputState& InputManager::GetCurrentInputState() const

@@ -49,7 +49,7 @@ void Flashdance::Initialize(EngineCreateParams& params)
 
 void Flashdance::Update()
 {
-	std::queue<InputEvent>& inputs = inputManager->GetInputStream();
+	inputManager->FillInputEventQueue();
 
 	InputState currentInputState = inputManager->GetCurrentInputState();
 
