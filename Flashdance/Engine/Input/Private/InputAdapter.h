@@ -29,8 +29,9 @@ public:
 	bool IsMouseButtonDown(MouseButton button) const { return true; };
 
 	protected:
-	bool keyStates[256] = { };
-	bool prevKeyStates[256] = { };
+	bool lastKeyState[256] = { };
+	bool nextKeyState[256] = { };
+	//TOOD: Figure out frame separation: Use keyStates and nextKeyState for example and switch the later frame (like move a tmp variable)
 
 	float mouseDeltaX;
 	float mouseDeltaY;

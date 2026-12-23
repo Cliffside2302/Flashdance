@@ -202,6 +202,12 @@ NativeWindowHandle Win32Window::GetNativeWindowHandle() const
 	return NativeWindowHandle((void*)handle);
 }
 
+void Win32Window::OnResize(int newHeight, int newWidth)
+{
+	
+
+}
+
 
 void Win32Window::SetTitle(const std::wstring& txt)
 {

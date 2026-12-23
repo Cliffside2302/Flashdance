@@ -11,8 +11,6 @@ void PlayerController::Initialize()
 
 void PlayerController::Update(const InputState& input, float dt)
 {
-
 	this->camera.AdjustPosition(input.moveX, input.moveY, input.moveZ);
 	this->camera.UpdateMatrices();
-
 }

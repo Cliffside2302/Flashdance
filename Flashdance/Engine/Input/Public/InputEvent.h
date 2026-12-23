@@ -1,6 +1,5 @@
 #pragma once
 
-#include <Input\\Public\\GameAction.h>
 
 
 
@@ -24,6 +23,7 @@ enum MouseButton : unsigned char
     NUM_MOUSE_BUTTONS,
 };
 
+//For Input ADAPTER - only input translation, no FORWARD, etc
 struct InputEvent
 {
     InputEventType type{};

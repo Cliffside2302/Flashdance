@@ -23,7 +23,7 @@ class Win32Window : public IWindow
 	
 	NativeWindowHandle GetNativeWindowHandle() const;
 
-	virtual void OnResize(int newHeight, int newWidth) {};
+	virtual void OnResize(int newHeight, int newWidth);
 	virtual void OnMinimized() {};
 	virtual void OnMaximized() {};
 

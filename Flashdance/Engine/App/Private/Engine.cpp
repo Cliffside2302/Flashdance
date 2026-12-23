@@ -50,10 +50,33 @@ void Flashdance::Initialize(EngineCreateParams& params)
 void Flashdance::Update()
 {
 	inputManager->FillInputEventQueue(); //Evaluate InputState
+	InputState& currentInputState = inputManager->GetCurrentInputState(); //Can become obsolete
+	std::queue<ActionEvent>& actionQueue = currentInputState.actionEvents;
 
-	const InputState& currentInputState = inputManager->GetCurrentInputState();
-
+	//Update continuous movements
 	playerController->Update(currentInputState, 1.0f);
+
+	while ( !actionQueue.empty() )
+	{
+		ActionEvent& next = actionQueue.front();
+		actionQueue.pop();
+
+		if ( next.consumed ) continue; //Already handled SOMEHOW (Should not yet be happening)
+
+		//Consume Action
+		next.consumed = true;
+		switch ( next.type )
+		{
+		case JUMP:
+		{
+			this->playerController->camera.AdjustPosition(0, 1.0f, 0); //TODO: Code physics to give player momentum and weight
+		}
+		}
+
+
+
+	}
+
 
 	DirectX::XMMATRIX wvp = playerController->camera.GetViewProjMatrix();
 

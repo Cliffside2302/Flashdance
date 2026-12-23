@@ -22,6 +22,7 @@ class IWindow
 	virtual NativeWindowHandle GetNativeWindowHandle() const = 0;
 
 	virtual void SetInputSink(IInputSink* sink) = 0;
-	// Views the Win32InputAdapter as an InputSink
+
+	// Views the InputAdapter as an InputSink
 	IInputSink* inputSink = nullptr;
 };
