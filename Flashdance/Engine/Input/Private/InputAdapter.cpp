@@ -6,7 +6,6 @@
 void InputAdapter::OnInputEvent(const InputEvent& event)
 {
 	const unsigned int& key = event.keyCode;
-	this->lastKeyState[key] = this->nextKeyState[key]; //Update for the frame that comes now
 
 	switch (event.type)
 	{
@@ -23,10 +22,11 @@ void InputAdapter::OnInputEvent(const InputEvent& event)
 		this->mouseButtons[event.mouseButton] = false;
 		break;
 	case InputEventType::MouseMove:
-		this->mouseDeltaX = event.mouseDeltaX;
-		this->mouseDeltaY = event.mouseDeltaY;
+		this->mouseDeltaX = static_cast<float>(event.mouseDeltaX);
+		this->mouseDeltaY = static_cast<float>(event.mouseDeltaY);
 		break;
 	}
+	this->lastKeyState[key] = this->nextKeyState[key]; //Update for the frame that comes now
 
 }
 

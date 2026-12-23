@@ -7,7 +7,7 @@ static unsigned int framesLastSecond = 0;
 void Flashdance::Initialize(EngineCreateParams& params)
 {
 	//Input adapter Module (Convert WM_Messages to keyBuffer)
-	this->inputAdapter = std::make_unique<InputAdapter>();
+	
 
 	// Platform Module (Win or Linux)
 	this->window = WindowFactory::Create();
@@ -17,7 +17,7 @@ void Flashdance::Initialize(EngineCreateParams& params)
 
 	//Input Manager Module (Converts keyBuffers to game Actions)
 	this->inputManager = std::make_unique<InputManager>();
-	inputManager->Initialize(std::move(inputAdapter)); //InputAdapter gets deleted here cause it was moved to belong to inputManager
+	inputManager->Initialize(); //InputAdapter gets deleted here cause it was moved to belong to inputManager
 
 
 	//Player Controller Module
@@ -49,19 +49,19 @@ void Flashdance::Initialize(EngineCreateParams& params)
 
 void Flashdance::Update()
 {
-	inputManager->FillInputEventQueue(); //Evaluate InputState
+	inputManager->UpdateInputState(); //Evaluate InputState
 	InputState& currentInputState = inputManager->GetCurrentInputState(); //Can become obsolete
 	std::queue<ActionEvent>& actionQueue = currentInputState.actionEvents;
 
 	//Update continuous movements
-	playerController->Update(currentInputState, 1.0f);
+	playerController->Update(currentInputState, 0.1f);
 
 	while ( !actionQueue.empty() )
 	{
 		ActionEvent& next = actionQueue.front();
 		actionQueue.pop();
 
-		if ( next.consumed ) continue; //Already handled SOMEHOW (Should not yet be happening)
+		if ( next.consumed ) continue; //Already handled SOMEHOW (Should not yet be happening) - actually should only be used inside a buffer type
 
 		//Consume Action
 		next.consumed = true;
@@ -71,12 +71,16 @@ void Flashdance::Update()
 		{
 			this->playerController->camera.AdjustPosition(0, 1.0f, 0); //TODO: Code physics to give player momentum and weight
 		}
+		case ActionEventType::INTERACT:
+		{
+			//Do something
 		}
-
-
+		}
 
 	}
 
+	//Reset continuous states
+	inputManager->ResetInputStates();
 
 	DirectX::XMMATRIX wvp = playerController->camera.GetViewProjMatrix();
 

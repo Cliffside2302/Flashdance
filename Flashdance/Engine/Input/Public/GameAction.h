@@ -15,6 +15,8 @@ enum ActionEventType : unsigned int
 	LOOK_X = 6,
 	LOOK_Y = 7,
 
+	INTERACT = 8,
+	CROUCH = 9,
 
 	NUM_ACTIONS,
 

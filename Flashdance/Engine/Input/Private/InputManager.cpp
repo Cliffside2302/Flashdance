@@ -1,19 +1,19 @@
 #include "InputManager.h"
 
-void InputManager::Initialize(std::unique_ptr<InputAdapter> src)
+void InputManager::Initialize()
 {
-	this->inputAdapter = std::move(src);
+	this->inputAdapter = std::make_unique<InputAdapter>();
 	this->ReadActionMap();
 }
 
-void InputManager::FillInputEventQueue()
+
+void InputManager::UpdateInputState()
 {
 	currentInputState.lookYawDelta = inputAdapter->GetMouseDeltaX();
 	currentInputState.lookPitchDelta = inputAdapter->GetMouseDeltaY();
 
 	currentInputState.moveZ = inputAdapter->IsKeyDown('W') - inputAdapter->IsKeyDown('S');
 	currentInputState.moveX = inputAdapter->IsKeyDown('D') - inputAdapter->IsKeyDown('A');
-	currentInputState.moveY = inputAdapter->IsKeyDown(' ') - inputAdapter->IsKeyDown('C');
 
 	
 	//Loop through whole array of keyStates
@@ -33,8 +33,17 @@ void InputManager::FillInputEventQueue()
 
 }
 
+void InputManager::ResetInputStates()
+{
+	currentInputState.lookPitchDelta = 0.0f;
+	currentInputState.lookYawDelta = 0.0f;
 
-//
+	currentInputState.moveX = 0.0f;
+	currentInputState.moveY = 0.0f;
+	currentInputState.moveZ = 0.0f;
+}
+
+
 InputState& InputManager::GetCurrentInputState()
 {
 	return currentInputState;

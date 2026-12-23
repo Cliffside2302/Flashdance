@@ -24,7 +24,8 @@ void D3D12Renderer::Initialize(IWindow* window)
 
 	CreateHeaps();
 	CreateBuffers();
-	CreateTriangleBuffers();
+	//CreateTriangleBuffers();
+	CreateFloor();
 
 	graphicsTimer.Start();
 }
@@ -60,15 +61,15 @@ void D3D12Renderer::Render(const RenderData& data)
 
 	graphicsList->SetGraphicsRoot32BitConstants(0, 16, &data.wvpMatrix, 0);
 
-	D3D12_VERTEX_BUFFER_VIEW view;
+	D3D12_VERTEX_BUFFER_VIEW view; //TODO: make this process cleaner and less hard coded
 	view.BufferLocation = defaultBuffer->GetGPUVirtualAddress();
-	view.SizeInBytes = 36;
-	view.StrideInBytes = 12;
+	view.SizeInBytes = 72;
+	view.StrideInBytes = sizeof(VertexPos);
 
 
 	graphicsList->IASetPrimitiveTopology(D3D_PRIMITIVE_TOPOLOGY_TRIANGLELIST);
 	graphicsList->IASetVertexBuffers(0, 1, &view);
-	graphicsList->DrawInstanced(3, 1, 0, 0);
+	graphicsList->DrawInstanced(6, 1, 0, 0); //TODO: same here
 
 }
 
@@ -286,7 +287,24 @@ void D3D12Renderer::CreateTriangleBuffers()
 
 
 
-	CopyDataToBuffer(triangle, 36);
+	CopyDataToBuffer(triangle, sizeof(triangle));
+
+}
+
+void D3D12Renderer::CreateFloor()
+{
+	VertexPos floor[] = {
+	{ 100.0f,  0.0f, 100.0f },
+	{ 100.0f, 0.0f, -100.0f },
+	{ -100.0f, 0.0f, 100.0f },
+
+	{ -100.0f, 0.0f, 100.0f },
+	{ 100.0f, 0.0f, -100.0f },
+	{ -100.0f, 0.0f, -100.0f },
+	};
+
+
+	CopyDataToBuffer(floor, sizeof(floor));
 
 }
 
@@ -294,17 +312,20 @@ void D3D12Renderer::CopyDataToBuffer(void* src, SIZE_T size)
 {
 	D3D12_HEAP_DESC desc = uploadHeap->GetDesc();
 
-	if ( desc.SizeInBytes > size )
+	//Resize upload heap if too small
+	//In future, shrink upload heap resource to free up memory
+	//Maybe only create it on the fly
+	if ( desc.SizeInBytes < size )
 	{
 		CreateUploadHeap(size);
 	}
 
-	ID3D12Resource2* uploadBuffer;
+	ID3D12Resource2* uploadBuffer = nullptr;
 
 	D3D12_RESOURCE_DESC uploadBufferDesc = CD3DX12_RESOURCE_DESC::Buffer(size);
 	hr = device->CreatePlacedResource(uploadHeap, 0, &uploadBufferDesc, D3D12_RESOURCE_STATE_COMMON, nullptr, IID_PPV_ARGS(&uploadBuffer));
 
-
+	//Copy data to upload buffer
 	void* pDest = nullptr;
 	uploadBuffer->Map(0, 0, &pDest);
 	memcpy(pDest, src, size);
@@ -313,7 +334,7 @@ void D3D12Renderer::CopyDataToBuffer(void* src, SIZE_T size)
 
 	//Copy from upload to default buffer
 	ResetCommandLists();
-	graphicsList->CopyBufferRegion(defaultBuffer, 0, uploadBuffer, 0, 36);
+	graphicsList->CopyBufferRegion(defaultBuffer, 0, uploadBuffer, 0, 72); //TODO: fix destination offset to access resources more efficiently
 
 
 	graphicsList->Close();

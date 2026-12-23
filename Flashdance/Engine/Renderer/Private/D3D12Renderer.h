@@ -88,7 +88,11 @@ class D3D12Renderer : public IRenderer
 	void CreateFences();
 	void CompileShaders();
 
+	//Scene
 	void CreateTriangleBuffers();
+	void CreateFloor();
+
+	//Utility
 	void CopyDataToBuffer(void* pData, SIZE_T size);
 
 };
