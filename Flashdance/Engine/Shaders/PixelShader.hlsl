@@ -15,7 +15,7 @@ float4 main(PS_INPUT input) : SV_Target
 	
 	
 	//I dont understand how, but it works
-	float tileSize = 0.3f;
+	float tileSize = 1.5f;
 	float2 uv = input.worldPos.xz;
 	float2 cell = floor(uv * tileSize) * 0.5f;
 	float mask = frac(cell.x + cell.y) * 2;

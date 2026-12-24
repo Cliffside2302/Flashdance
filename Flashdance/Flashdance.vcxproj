@@ -97,9 +97,9 @@
     <ClCompile Include="Engine\App\Private\main.cpp" />
     <ClCompile Include="Engine\Core\Private\Logger.cpp" />
     <ClCompile Include="Engine\Core\Private\Timer.cpp" />
-    <ClCompile Include="Engine\GameFramework\Private\Camera.cpp" />
-    <ClCompile Include="Engine\GameFramework\Private\PlayerController.cpp" />
-    <ClCompile Include="Engine\GameFramework\Private\TransformBase.cpp" />
+    <ClCompile Include="Engine\EngineFramework\Private\Camera.cpp" />
+    <ClCompile Include="Engine\EngineFramework\Private\PlayerController.cpp" />
+    <ClCompile Include="Engine\EngineFramework\Private\TransformBase.cpp" />
     <ClCompile Include="Engine\Input\Private\InputManager.cpp" />
     <ClCompile Include="Engine\Input\Private\InputAdapter.cpp" />
     <ClCompile Include="Engine\Physics\Private\RigidBody.cpp" />
@@ -109,6 +109,7 @@
     <ClCompile Include="Engine\Renderer\Private\RenderFactory.cpp" />
     <ClCompile Include="Engine\Renderer\Private\Vertex.cpp" />
     <ClCompile Include="Engine\Physics\Private\PhysicsWorld.cpp" />
+    <ClCompile Include="Engine\EngineFramework\Private\SceneManager.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Engine\App\Private\Engine.h" />
@@ -118,10 +119,9 @@
     <ClInclude Include="Engine\App\Public\IEngine.h" />
     <ClInclude Include="Engine\Core\Public\Logger.h" />
     <ClInclude Include="Engine\Core\Public\Timer.h" />
-    <ClInclude Include="Engine\GameFramework\Public\IPlayerState.h" />
-    <ClInclude Include="Engine\GameFramework\Private\Camera.h" />
-    <ClInclude Include="Engine\GameFramework\Private\PlayerController.h" />
-    <ClInclude Include="Engine\GameFramework\Private\TransformBase.h" />
+    <ClInclude Include="Engine\EngineFramework\Private\Camera.h" />
+    <ClInclude Include="Engine\EngineFramework\Private\PlayerController.h" />
+    <ClInclude Include="Engine\EngineFramework\Private\TransformBase.h" />
     <ClInclude Include="Engine\Input\Public\GameAction.h" />
     <ClInclude Include="Engine\Input\Private\InputManager.h" />
     <ClInclude Include="Engine\Input\Private\InputAdapter.h" />
@@ -137,6 +137,7 @@
     <ClInclude Include="Engine\Renderer\Public\IRenderer.h" />
     <ClInclude Include="Engine\Renderer\Public\RenderFactory.h" />
     <ClInclude Include="Engine\Physics\Private\PhysicsWorld.h" />
+    <ClInclude Include="Engine\EngineFramework\Private\SceneManager.h" />
   </ItemGroup>
   <ItemGroup>
     <FxCompile Include="Engine\Shaders\PixelShader.hlsl">

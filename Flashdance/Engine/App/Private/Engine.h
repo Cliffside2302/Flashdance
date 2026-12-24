@@ -18,7 +18,7 @@
 #include <App\\Private\\EngineContext.h> //For Callback CreateStruct
 
 //WIP - but is working as intended for now
-#include <GameFramework\\Private\\PlayerController.h>
+#include <EngineFramework\\Private\\PlayerController.h>
 #include <Renderer\\Private\\RenderData.h>
 
 //WIP 

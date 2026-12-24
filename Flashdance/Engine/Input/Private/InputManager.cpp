@@ -33,6 +33,8 @@ void InputManager::UpdateInputState()
 
 	}
 
+	inputAdapter->EndFrame();
+
 }
 
 InputState& InputManager::GetCurrentInputState()

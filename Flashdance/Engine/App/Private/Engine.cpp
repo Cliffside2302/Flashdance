@@ -97,11 +97,11 @@ void Flashdance::Update()
 
 	}
 
-	DirectX::XMMATRIX wvp = playerController->camera.GetViewProjMatrix();
-
-	RenderData data = { .wvpMatrix = wvp };
 
 	//Do render work with gathered data (POD)
+	DirectX::XMMATRIX wvp = playerController->camera.GetViewProjMatrix();
+	RenderData data = { .wvpMatrix = wvp };
+
 	renderer->BeginFrame();
 	renderer->Render(data);
 	renderer->EndFrame();
