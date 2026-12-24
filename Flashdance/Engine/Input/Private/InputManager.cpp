@@ -28,7 +28,7 @@ void InputManager::UpdateInputState()
 		{
 			ActionEvent action;
 			action.type = static_cast<ActionEventType>(i);
-			this->currentInputState.actionEvents.push(ActionEvent(JUMP)); //Push corresponding game Action of the pressed keyState to queue
+			this->currentInputState.actionEvents.push(actionMap[i]); //Push corresponding game Action of the pressed keyState to queue
 		}
 
 	}

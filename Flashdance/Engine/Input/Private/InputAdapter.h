@@ -2,6 +2,8 @@
 
 #include <Input\\Public\\IInputSink.h>
 
+#include <memory>
+
 // InputAdapter is a Concrete Input adapter
 // It is also a Input Sink meaning it expects some Input Events
 
@@ -23,6 +25,7 @@ public:
 	bool IsKeyDown(unsigned char key);
 	bool WasKeyPressed(unsigned char key);
 	bool WasKeyReleased(unsigned char key);
+	void EndFrame();
 
 	float GetMouseDeltaX(); //Returns and RESETS mouse X
 	float GetMouseDeltaY();//Returns and RESETS mouse Y

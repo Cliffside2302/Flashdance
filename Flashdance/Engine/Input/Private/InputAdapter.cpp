@@ -10,10 +10,10 @@ void InputAdapter::OnInputEvent(const InputEvent& event)
 	switch (event.type)
 	{
 	case InputEventType::KeyDown:
-		if ( !lastKeyState[key] ) nextKeyState[key] = true;//Set next keyState (that gets used as current)
+		nextKeyState[key] = true;//Set next keyState (that gets used as current)
 		break;
 	case InputEventType::KeyUp:
-		if ( lastKeyState[key] ) nextKeyState[key] = false;
+		nextKeyState[key] = false;
 		break;
 	case InputEventType::MouseButtonDown:
 		this->mouseButtons[event.mouseButton] = true;
@@ -45,6 +45,11 @@ bool InputAdapter::WasKeyPressed(unsigned char key)
 bool InputAdapter::WasKeyReleased(unsigned char key)
 {
 	return lastKeyState[key] && !nextKeyState[key];
+}
+
+void InputAdapter::EndFrame()
+{
+	std::copy(std::begin(nextKeyState), std::end(nextKeyState), lastKeyState);
 }
 
 

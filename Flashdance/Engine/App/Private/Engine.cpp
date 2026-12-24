@@ -85,7 +85,7 @@ void Flashdance::Update()
 		{
 		case JUMP:
 		{
-			this->playerController->physicsComponent.SetVelocity(0.0f, 3.0f, 0.0f);
+			this->playerController->physicsComponent.SetVelocity(0.0f, 5.0f, 0.0f);
 			break;
 		}
 		case INTERACT:
