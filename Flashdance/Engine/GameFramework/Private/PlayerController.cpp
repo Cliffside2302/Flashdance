@@ -15,10 +15,11 @@ void PlayerController::Initialize()
 void PlayerController::Update(const InputState& input, float dt)
 {
 	float lookSens = 0.1f;
-	this->camera.AdjustPositionLocal(input.moveX * dt, input.moveY * dt, input.moveZ * dt);
+	this->physicsComponent.AdjustPositionLocal(input.moveX * dt, input.moveY * dt, input.moveZ * dt);
 	this->camera.AdjustCamRotationNoRoll(input.lookPitchDelta * lookSens *dt, input.lookYawDelta * lookSens *dt);
 
 	this->camera.SetPosition(physicsComponent.GetPositionVec());
+	this->physicsComponent.SetRotation(camera.GetRotation());
 }
 
 RigidBody* const PlayerController::GetPhysicsComponent()

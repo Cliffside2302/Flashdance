@@ -46,5 +46,12 @@ void PhysicsWorld::ApplyGravity(RigidBody* obj, float dt)
 {
 	obj->AdjustVelocity(0, gravity * speedmodifier * dt, 0.0f); //Real fall - integrate acceleration (grav)
 	obj->AdjustPosition(obj->GetVelocityVec()); //Integrate the velocity
+
+
+	if ( DirectX::XMVectorGetY(obj->GetPositionVec()) < 0.1f )
+	{ // eye height
+		obj->SetPosition(DirectX::XMVectorSetY(obj->GetPositionVec(), 0.1f));
+		obj->SetVelocity(0.0f, 0.0f, 0.0f);
+	}
 }
 

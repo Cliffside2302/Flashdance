@@ -15,7 +15,6 @@ void InputManager::UpdateInputState()
 	currentInputState.moveZ = inputAdapter->IsKeyDown('W') - inputAdapter->IsKeyDown('S');
 	currentInputState.moveX = inputAdapter->IsKeyDown('D') - inputAdapter->IsKeyDown('A');
 
-	currentInputState.sprintHeld = inputAdapter->IsKeyDown(ActionEventType::SPRINT);
 
 
 	

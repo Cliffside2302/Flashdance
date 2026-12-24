@@ -7,10 +7,12 @@ public:
 	bool Start( );
 	bool Stop( );
 	void Restart( );
+	float GetSecondsElapsed() const;
 	double GetMillisecondsElapsed( ) const;
 	double GetNanosecondsElapsed( ) const;
 	double RestartAndGetMilliseconds( );
 	double RestartAndGetNanoseconds( );
+	float RestartAndGetSeconds( );
 	operator bool const( );
 
 private:

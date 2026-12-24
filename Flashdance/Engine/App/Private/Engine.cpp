@@ -50,8 +50,8 @@ void Flashdance::Initialize(EngineCreateParams& params)
 	physicsWorld = std::make_unique<PhysicsWorld>();
 	physicsWorld->Initialize();
 
-	physicsWorld->SetSpeedModifier(0.001f);
-	physicsWorld->SetTickrate(2.0f);
+	physicsWorld->SetSpeedModifier(1.0f);
+	physicsWorld->SetTickrate(60.0f);
 
 	//Create the default origin/Spawn
 	CreateDefaultScene();
@@ -74,7 +74,7 @@ void Flashdance::Update()
 
 	while ( !actionQueue.empty() )
 	{
-		ActionEvent& next = actionQueue.front();
+		ActionEvent next = actionQueue.front(); //Do not use reference cause the queu.pop() would leave it dangling
 		actionQueue.pop();
 
 		if ( next.consumed ) continue; //Already handled SOMEHOW (Should not yet be happening) - actually should only be used inside a buffer type
@@ -85,12 +85,14 @@ void Flashdance::Update()
 		{
 		case JUMP:
 		{
-			this->playerController->camera.AdjustPosition(0, 1.0f, 0); //TODO: Code physics to give player momentum and weight
+			this->playerController->physicsComponent.SetVelocity(0.0f, 3.0f, 0.0f);
+			break;
 		}
 		case INTERACT:
 		{
 			//Do something
 		}
+		default: break;
 		}
 
 	}
@@ -127,12 +129,12 @@ void Flashdance::Update()
 	}
 
 	//timestep for physics is the time between physics update instances
-	float physicTargetMs = 1 / physicsWorld->GetTickrate() * 1000;
-	float physicsTimeMs = physicsTimer->GetMillisecondsElapsed();
+	float physicTarget = 1 / physicsWorld->GetTickrate();
+	float physicsTime = physicsTimer->GetSecondsElapsed();
 
-	if ( physicsTimeMs > physicTargetMs )
+	if ( physicsTime > physicTarget )
 	{
-		physicsWorld->Update(physicsTimeMs); //Time since last update
+		physicsWorld->Update(physicsTime); //Time since last update
 		physicsTimer->Restart();
 	}
 

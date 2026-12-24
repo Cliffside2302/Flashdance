@@ -14,6 +14,5 @@ class PlayerController
 
 	CameraPerspective camera = CameraPerspective();
 
-	private:
-	RigidBody physicsComponent;
+	RigidBody physicsComponent; //TDOD: make private smh
 };

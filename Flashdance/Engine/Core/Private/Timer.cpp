@@ -24,6 +24,8 @@ void Timer::Restart( ) {
 	this->start = std::chrono::high_resolution_clock::now( );
 }
 
+
+
 double Timer::GetMillisecondsElapsed( ) const {
 	std::chrono::duration<double, std::milli> duration = { };
 
@@ -77,6 +79,41 @@ double Timer::RestartAndGetNanoseconds() {
 		this->Restart();
 	}
 	else {
+		duration = (stop - start);
+		this->Restart();
+	}
+
+	return duration.count();
+}
+
+float Timer::GetSecondsElapsed() const
+{
+	std::chrono::duration<float> duration = { };
+
+	if ( isRunning )
+	{
+		duration = (std::chrono::high_resolution_clock::now() - start);
+	}
+	else
+	{
+		duration = (stop - start);
+	}
+
+	return duration.count();
+}
+
+
+float Timer::RestartAndGetSeconds()
+{
+	std::chrono::duration<float> duration = { };
+
+	if ( isRunning )
+	{
+		duration = (std::chrono::high_resolution_clock::now() - start);
+		this->Restart();
+	}
+	else
+	{
 		duration = (stop - start);
 		this->Restart();
 	}
