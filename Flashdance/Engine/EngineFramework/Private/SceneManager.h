@@ -12,7 +12,7 @@
 //#include <Renderer\\Private\\MeshClass> //For Mesh Data
 
 
-struct Handle
+struct ObjectHandle
 {
 	unsigned int index = 0;
 	unsigned int generation = 0;
@@ -28,31 +28,34 @@ struct SceneObject
 {
 	public:
 	void Initialize();
-	void Destroy();
 	void GetHandle();
 	void GetVBufferView();
 	void GetIBufferView();
 	
+	bool requestDestroy = false;
+
 	private:
 
 	void* meshComponent = nullptr; 
 	void* rigidBodyComponent = nullptr; //Handled by Physics and holds positional data
 	void* vertexBufferViews = nullptr;//Passed to shaders after Buffer Uplaoded to GPU, managed by renderer
 
-	bool requestDestroy = false;
+	int uid = 0;
 	bool initialized = false;
 
 };
 
-//Manages all the object in a scene
+//Manages all the object in a scene and owns them
 class SceneManager
 {
 	void Initialize();
+	ObjectHandle CreateObject(); //Creates a new Object and returns its handle
 	void EndFrame(); //Destroys all flagged objects and cleans up
-	SceneObject* LookupHandle(Handle); //Returns the pointer to the Object from its handle
+	SceneObject* LookupHandle(ObjectHandle handle); //Returns the pointer to the Object from its handle
+	void DestroyObject(ObjectHandle handle);
 
 	std::vector<SceneObject> objectCollection = { };
-	Handle objectHandles[100];
-	std::vector<unsigned int> freeList;
+	std::vector<ObjectHandle> slots = { };
+	std::vector<unsigned int> freeSlots;
 };
 
