@@ -33,24 +33,11 @@ void InputManager::UpdateInputState()
 
 }
 
-<<<<<<< HEAD
 void InputManager::ResetDeltas()
 {
 	currentInputState.lookYawDelta = 0;
 	currentInputState.lookPitchDelta = 0;
 }
-=======
-void InputManager::ResetInputStates()
-{
-	currentInputState.lookPitchDelta = 0.0f;
-	currentInputState.lookYawDelta = 0.0f;
-
-	currentInputState.moveX = 0.0f;
-	currentInputState.moveY = 0.0f;
-	currentInputState.moveZ = 0.0f;
-}
-
->>>>>>> origin/master
 
 InputState& InputManager::GetCurrentInputState()
 {

@@ -54,7 +54,7 @@ void Flashdance::Update()
 	std::queue<ActionEvent>& actionQueue = currentInputState.actionEvents;
 
 	//Update continuous movements
-	playerController->Update(currentInputState, 0.1f);
+	playerController->Update(currentInputState, 1.0f);
 
 	while ( !actionQueue.empty() )
 	{
@@ -79,12 +79,7 @@ void Flashdance::Update()
 
 	}
 
-<<<<<<< HEAD
 	inputManager->ResetDeltas();
-=======
-	//Reset continuous states
-	inputManager->ResetInputStates();
->>>>>>> origin/master
 
 	DirectX::XMMATRIX wvp = playerController->camera.GetViewProjMatrix();
 
