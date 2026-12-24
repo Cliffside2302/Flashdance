@@ -40,6 +40,7 @@ struct SceneObject
 	void* vertexBufferViews = nullptr;//Passed to shaders after Buffer Uplaoded to GPU, managed by renderer
 
 	bool requestDestroy = false;
+	int uid = 0;
 	bool initialized = false;
 
 };
