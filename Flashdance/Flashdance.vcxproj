@@ -102,11 +102,13 @@
     <ClCompile Include="Engine\GameFramework\Private\TransformBase.cpp" />
     <ClCompile Include="Engine\Input\Private\InputManager.cpp" />
     <ClCompile Include="Engine\Input\Private\InputAdapter.cpp" />
+    <ClCompile Include="Engine\Physics\Private\RigidBody.cpp" />
     <ClCompile Include="Engine\PlatformWin32\Private\Win32Window.cpp" />
     <ClCompile Include="Engine\PlatformWin32\Private\WindowFactory.cpp" />
     <ClCompile Include="Engine\Renderer\Private\D3D12Renderer.cpp" />
     <ClCompile Include="Engine\Renderer\Private\RenderFactory.cpp" />
     <ClCompile Include="Engine\Renderer\Private\Vertex.cpp" />
+    <ClCompile Include="Engine\Physics\Private\PhysicsWorld.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Engine\App\Private\Engine.h" />
@@ -125,6 +127,7 @@
     <ClInclude Include="Engine\Input\Private\InputAdapter.h" />
     <ClInclude Include="Engine\Input\Public\IInputSink.h" />
     <ClInclude Include="Engine\Input\Public\InputEvent.h" />
+    <ClInclude Include="Engine\Physics\Private\RigidBody.h" />
     <ClInclude Include="Engine\PlatformWin32\Private\Win32Window.h" />
     <ClInclude Include="Engine\PlatformWin32\Public\IWindow.h" />
     <ClInclude Include="Engine\PlatformWin32\Public\WindowFactory.h" />
@@ -133,6 +136,7 @@
     <ClInclude Include="Engine\Renderer\Private\Vertex.h" />
     <ClInclude Include="Engine\Renderer\Public\IRenderer.h" />
     <ClInclude Include="Engine\Renderer\Public\RenderFactory.h" />
+    <ClInclude Include="Engine\Physics\Private\PhysicsWorld.h" />
   </ItemGroup>
   <ItemGroup>
     <FxCompile Include="Engine\Shaders\PixelShader.hlsl">

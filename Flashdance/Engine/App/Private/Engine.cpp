@@ -1,13 +1,12 @@
 #include "Engine.h"
 
 
-static unsigned int framesLastSecond = 0;
+static unsigned int framesSinceLast = 0;
 
 
 void Flashdance::Initialize(EngineCreateParams& params)
 {
 	//Input adapter Module (Convert WM_Messages to keyBuffer)
-	
 
 	// Platform Module (Win or Linux)
 	this->window = WindowFactory::Create();
@@ -42,19 +41,36 @@ void Flashdance::Initialize(EngineCreateParams& params)
 	//Setup internal timers
 	engineTimer = std::make_unique<Timer>(); //for physics, etc
 	frameTimer = std::make_unique<Timer>(); //for FPS counters
+	physicsTimer = std::make_unique<Timer>(); //For Physics
 	engineTimer->Start();
 	frameTimer->Start();
+	physicsTimer->Start();
+
+	//Initialize Physics World
+	physicsWorld = std::make_unique<PhysicsWorld>();
+	physicsWorld->Initialize();
+
+	physicsWorld->SetSpeedModifier(0.001f);
+	physicsWorld->SetTickrate(2.0f);
+
+	//Create the default origin/Spawn
+	CreateDefaultScene();
 
 }
 
 void Flashdance::Update()
 {
+	float frameTime = frameTimer->RestartAndGetMilliseconds(); //Time since the last time, this method was called (dt)
+	float tickMultiplier = 0.01f;
+	float dt = frameTime * tickMultiplier; //timestep for renderer is the time between frames
+
+	//TODO: maybe make input polling also run only 40 times a second to save resources
 	inputManager->UpdateInputState(); //Evaluate InputState
 	InputState& currentInputState = inputManager->GetCurrentInputState(); //Can become obsolete
 	std::queue<ActionEvent>& actionQueue = currentInputState.actionEvents;
 
 	//Update continuous movements
-	playerController->Update(currentInputState, 1.0f);
+	playerController->Update(currentInputState, dt);
 
 	while ( !actionQueue.empty() )
 	{
@@ -71,15 +87,13 @@ void Flashdance::Update()
 		{
 			this->playerController->camera.AdjustPosition(0, 1.0f, 0); //TODO: Code physics to give player momentum and weight
 		}
-		case ActionEventType::INTERACT:
+		case INTERACT:
 		{
 			//Do something
 		}
 		}
 
 	}
-
-	inputManager->ResetDeltas();
 
 	DirectX::XMMATRIX wvp = playerController->camera.GetViewProjMatrix();
 
@@ -92,25 +106,34 @@ void Flashdance::Update()
 
 
 	//Print FRAMES PER SECOND and/or GPU TIME
+	//TODO: make this a method and create a CLOCK class (similar to TIMER) that gives me a bool() operator overload if the tickrate is matched
 	{
 		float time = engineTimer->GetMillisecondsElapsed();
-		float frameTime = frameTimer->RestartAndGetMilliseconds();
 		float sampleTime = 500;
-		++framesLastSecond;
-		if ( time < sampleTime )
+		++framesSinceLast;
+
+		if ( time > sampleTime )
 		{
-			return;
+			//Set Text to Window
+			std::wstring text = L"Flashdance Main Window";
+			text += L" Time of last frame: " + std::to_wstring(frameTime) + L" ms";
+			unsigned int fps = (framesSinceLast * (1000 / sampleTime));
+			text += L" | " + std::to_wstring(fps) + L"FPS";
+			framesSinceLast = 0;
+
+			window->SetTitle(text);
+			engineTimer->Restart();
 		}
+	}
 
-		//Set Text to Window
-		std::wstring text = L"Flashdance Main Window";
-		text += L" Time of last frame: " + std::to_wstring(frameTime) + L" ms";
-		unsigned int fps = (framesLastSecond * (1000 / sampleTime));
-		text += L" | " + std::to_wstring(fps) + L"FPS";
-		//window->SetTitle(text);
+	//timestep for physics is the time between physics update instances
+	float physicTargetMs = 1 / physicsWorld->GetTickrate() * 1000;
+	float physicsTimeMs = physicsTimer->GetMillisecondsElapsed();
 
-		engineTimer->Restart();
-		framesLastSecond = 0;
+	if ( physicsTimeMs > physicTargetMs )
+	{
+		physicsWorld->Update(physicsTimeMs); //Time since last update
+		physicsTimer->Restart();
 	}
 
 
@@ -120,6 +143,11 @@ void Flashdance::Update()
 void Flashdance::Shutdown()
 {
 	renderer->Shutdown();
+}
+
+void Flashdance::CreateDefaultScene()
+{
+	physicsWorld->AddRigidBody(playerController->GetPhysicsComponent());
 }
 
 

@@ -17,10 +17,12 @@
 #include <Core\\Public\\Timer.h>
 #include <App\\Private\\EngineContext.h> //For Callback CreateStruct
 
-//WIP
+//WIP - but is working as intended for now
 #include <GameFramework\\Private\\PlayerController.h>
 #include <Renderer\\Private\\RenderData.h>
 
+//WIP 
+#include <Physics\\Private\\PhysicsWorld.h>
 
 
 
@@ -42,13 +44,18 @@ private:
 	std::unique_ptr<IRenderer> renderer = nullptr;
 	//Concrete Types
 	std::unique_ptr<InputManager> inputManager = nullptr; //Should be a singleton anyway
+	std::unique_ptr<PhysicsWorld> physicsWorld = nullptr; //Singleton here aswell
+
 	std::unique_ptr<Timer> engineTimer = nullptr;
 	std::unique_ptr<Timer> frameTimer = nullptr;
+	std::unique_ptr<Timer> physicsTimer = nullptr;
+
 
 
 	//WIP
 	std::unique_ptr<PlayerController> playerController = nullptr;
 
+	void CreateDefaultScene();
 };
 
 

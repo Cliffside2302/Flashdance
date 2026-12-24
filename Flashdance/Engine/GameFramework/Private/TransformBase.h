@@ -2,6 +2,10 @@
 
 #include <DirectXMath.h>
 
+////////////////////////////////////////////////////////////////
+// TODO: Make this cleaner and use the right separations
+////////////////////////////////////////////////////////////////
+
 //Class for storing basic 3D Transformations of an Object
 //Together with vertex information forms a static mesh
 class TransformationBase
@@ -42,7 +46,7 @@ class TransformationBase
 	//Updates the object's Matrices
 	virtual void UpdateMatrices() = 0; //Override this - different method for cameras / objects / etc.
 
-	//Do not call
+	//Call inside updateMatrices
 	void UpdateLocalTransforms();
 
 	DirectX::XMFLOAT3 pos = { 0.0f, 0.0f, 0.0f };

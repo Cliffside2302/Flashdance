@@ -15,6 +15,9 @@ void InputManager::UpdateInputState()
 	currentInputState.moveZ = inputAdapter->IsKeyDown('W') - inputAdapter->IsKeyDown('S');
 	currentInputState.moveX = inputAdapter->IsKeyDown('D') - inputAdapter->IsKeyDown('A');
 
+	currentInputState.sprintHeld = inputAdapter->IsKeyDown(ActionEventType::SPRINT);
+
+
 	
 	//Loop through whole array of keyStates
 	for ( unsigned int i = ActionEventType::JUMP(0); i < 256; ++i )
@@ -31,12 +34,6 @@ void InputManager::UpdateInputState()
 
 	}
 
-}
-
-void InputManager::ResetDeltas()
-{
-	currentInputState.lookYawDelta = 0;
-	currentInputState.lookPitchDelta = 0;
 }
 
 InputState& InputManager::GetCurrentInputState()
@@ -59,6 +56,8 @@ void InputManager::ReadActionMap()
 		actionMap[i] = INVALID;
 	}
 
+	//TODO:: make this action map reversed; every Action is assigned a KEY (this list then gets saved)
+	//Doing it like that brings not checking 256 every time and ignoring INVALID, but only loop through VALID
 	this->actionMap['A'] = ActionEventType::LEFT;
 	this->actionMap['W'] = ActionEventType::FORWARD;
 	this->actionMap['S'] = ActionEventType::BACKWRD;

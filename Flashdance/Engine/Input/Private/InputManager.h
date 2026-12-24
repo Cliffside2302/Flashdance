@@ -17,11 +17,15 @@
 struct InputState
 {
 	//Continuous over the frames (move, look, ...)
+	//ONLY stores if MOVEMENT/look/sprint are Held - NOT keys
 	float moveX = 0.0f;
 	float moveY = 0.0f;
 	float moveZ = 0.0f;
 	float lookYawDelta = 0.0f;
 	float lookPitchDelta = 0.0f;
+	bool sprintHeld = false;
+	bool crouchHeld = false;
+	bool aimHeld = false;
 
 	//Use contiuous controls as members and other StateEvents (jumping, shooting, ...) as events in a queue
 	std::queue<ActionEvent> actionEvents = { }; //Cleared each frame
@@ -37,7 +41,6 @@ class InputManager
 	void Initialize();
 
 	void UpdateInputState(); //Queries inputAdapter and fills InputState
-	void ResetDeltas(); //Resets continuous movement deltas
 
 	InputState& GetCurrentInputState();
 	InputAdapter* GetInputAdapter() const;

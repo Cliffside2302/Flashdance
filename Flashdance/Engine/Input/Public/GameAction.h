@@ -17,6 +17,7 @@ enum ActionEventType : unsigned int
 
 	INTERACT = 8,
 	CROUCH = 9,
+	SPRINT = 10,
 
 	NUM_ACTIONS,
 

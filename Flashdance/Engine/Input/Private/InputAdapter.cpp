@@ -60,7 +60,7 @@ float InputAdapter::GetMouseDeltaX()
 float InputAdapter::GetMouseDeltaY()
 {
 	float tmp = mouseDeltaY;
-	mouseDeltaX = 0.0f;
+	mouseDeltaY = 0.0f;
 	return tmp;
 }
 
