@@ -1,7 +1,7 @@
 #pragma once
 
 #include <Input\\Private\\InputManager.h>
-#include <GameFramework\\Private\\Camera.h>
+#include <EngineFramework\\Private\\Camera.h>
 #include <Physics\\Private\\RigidBody.h>
 
 

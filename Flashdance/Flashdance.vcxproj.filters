@@ -39,7 +39,7 @@
     <ClCompile Include="Engine\Input\Private\InputManager.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="Engine\GameFramework\Private\PlayerController.cpp">
+    <ClCompile Include="Engine\EngineFramework\Private\PlayerController.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="Engine\Renderer\Private\Vertex.cpp">
@@ -54,16 +54,19 @@
     <ClCompile Include="Engine\Core\Private\Timer.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="Engine\GameFramework\Private\TransformBase.cpp">
+    <ClCompile Include="Engine\EngineFramework\Private\TransformBase.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="Engine\GameFramework\Private\Camera.cpp">
+    <ClCompile Include="Engine\EngineFramework\Private\Camera.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="Engine\Physics\Private\PhysicsWorld.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="Engine\Physics\Private\RigidBody.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="Engine\EngineFramework\Private\SceneManager.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
   </ItemGroup>
@@ -95,10 +98,7 @@
     <ClInclude Include="Engine\Core\Public\Logger.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="Engine\GameFramework\Private\PlayerController.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="Engine\GameFramework\Public\IPlayerState.h">
+    <ClInclude Include="Engine\EngineFramework\Private\PlayerController.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="Engine\Input\Public\GameAction.h">
@@ -125,10 +125,10 @@
     <ClInclude Include="Engine\Core\Public\Timer.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="Engine\GameFramework\Private\TransformBase.h">
+    <ClInclude Include="Engine\EngineFramework\Private\TransformBase.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="Engine\GameFramework\Private\Camera.h">
+    <ClInclude Include="Engine\EngineFramework\Private\Camera.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="Engine\Renderer\Private\RenderData.h">
@@ -144,6 +144,9 @@
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="Engine\Physics\Private\RigidBody.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="Engine\EngineFramework\Private\SceneManager.h">
       <Filter>Header Files</Filter>
     </ClInclude>
   </ItemGroup>

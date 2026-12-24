@@ -1,4 +1,4 @@
-#include <GameFramework\\Private\\Camera.h>
+#include <EngineFramework\\Private\\Camera.h>
 
 
 const DirectX::XMMATRIX& Camera::GetProjectionMatrix() const {
