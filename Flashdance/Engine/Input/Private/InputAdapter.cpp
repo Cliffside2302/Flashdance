@@ -22,9 +22,14 @@ void InputAdapter::OnInputEvent(const InputEvent& event)
 		this->mouseButtons[event.mouseButton] = false;
 		break;
 	case InputEventType::MouseMove:
+<<<<<<< HEAD
 		//+= for several MouseDeltas per frame
 		this->mouseDeltaX += static_cast<float>(event.mouseDeltaX);
 		this->mouseDeltaY += static_cast<float>(event.mouseDeltaY);
+=======
+		this->mouseDeltaX = static_cast<float>(event.mouseDeltaX);
+		this->mouseDeltaY = static_cast<float>(event.mouseDeltaY);
+>>>>>>> origin/master
 		break;
 	}
 	this->lastKeyState[key] = this->nextKeyState[key]; //Update for the frame that comes now

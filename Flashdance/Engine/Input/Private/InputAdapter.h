@@ -24,9 +24,15 @@ public:
 	bool WasKeyPressed(unsigned char key);
 	bool WasKeyReleased(unsigned char key);
 
+<<<<<<< HEAD
 	float GetMouseDeltaX(); //Returns and RESETS mouse X
 	float GetMouseDeltaY();//Returns and RESETS mouse Y
 	bool IsMouseButtonDown(MouseButton button) const;
+=======
+	float GetMouseDeltaX() const { return this->mouseDeltaX; };
+	float GetMouseDeltaY() const { return this->mouseDeltaY;	};
+	bool IsMouseButtonDown(MouseButton button) const { return true; };
+>>>>>>> origin/master
 
 	protected:
 	bool lastKeyState[256] = { };

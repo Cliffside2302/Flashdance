@@ -37,7 +37,11 @@ class InputManager
 	void Initialize();
 
 	void UpdateInputState(); //Queries inputAdapter and fills InputState
+<<<<<<< HEAD
 	void ResetDeltas(); //Resets continuous movement deltas
+=======
+	void ResetInputStates(); //Resets continuous deltas
+>>>>>>> origin/master
 
 	InputState& GetCurrentInputState();
 	InputAdapter* GetInputAdapter() const;
