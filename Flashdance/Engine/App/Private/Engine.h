@@ -23,6 +23,8 @@
 
 //WIP 
 #include <Physics\\Private\\PhysicsWorld.h>
+#include <EngineFramework\\Private\\SceneManager.h>
+
 
 
 
@@ -54,6 +56,7 @@ private:
 
 	//WIP
 	std::unique_ptr<PlayerController> playerController = nullptr;
+	std::unique_ptr<SceneManager> sceneManager = nullptr;
 
 	void CreateDefaultScene();
 };

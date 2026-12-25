@@ -64,4 +64,5 @@ void InputManager::ReadActionMap()
 	this->actionMap['S'] = ActionEventType::BACKWRD;
 	this->actionMap['D'] = ActionEventType::RIGHT;
 	this->actionMap[' '] = ActionEventType::JUMP;
+	this->actionMap['F'] = ActionEventType::INTERACT;
 }

@@ -53,6 +53,12 @@ void Flashdance::Initialize(EngineCreateParams& params)
 	physicsWorld->SetSpeedModifier(1.0f);
 	physicsWorld->SetTickrate(60.0f);
 
+	//Initialize Scene Manager
+	sceneManager = std::make_unique<SceneManager>();
+	sceneManager->Initialize();
+
+	sceneManager->CreateObject();
+
 	//Create the default origin/Spawn
 	CreateDefaultScene();
 
@@ -90,7 +96,7 @@ void Flashdance::Update()
 		}
 		case INTERACT:
 		{
-			//Do something
+
 		}
 		default: break;
 		}
@@ -138,6 +144,12 @@ void Flashdance::Update()
 		physicsTimer->Restart();
 	}
 
+	ObjectHandle h = sceneManager->CreateObject();
+	SceneObject* p = this->sceneManager->LookupHandle(h);
+	sceneManager->DestroyObject(h);
+	p = this->sceneManager->LookupHandle(h);
+	sceneManager->EndFrame();
+	p = this->sceneManager->LookupHandle(h);
 
 }
 
