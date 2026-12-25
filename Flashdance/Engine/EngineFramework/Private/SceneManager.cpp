@@ -44,7 +44,7 @@ void SceneManager::EndFrame()
 
 SceneObject* SceneManager::LookupHandle(ObjectHandle handle)
 {
-    if ( handle.index > handles.size() - 1 ) return nullptr; //Out of bounds vector
+    if ( handle.index >= handles.size()) return nullptr; //Out of bounds vector
     if ( handles.at(handle.index).generation != handle.generation ) return nullptr; //Handle is stale
 
     return &objectCollection.at(handle.index);

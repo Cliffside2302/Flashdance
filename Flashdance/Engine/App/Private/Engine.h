@@ -25,6 +25,10 @@
 //WIP - but is working as intended for now
 #include <EngineFramework\\Private\\PlayerController.h>
 #include <Renderer\\Private\\RenderData.h>
+#include <Renderer\\Private\\D3D12MeshManager.h>
+#include <Renderer\\Private\\D3D12ResourceManager.h>
+#include <Renderer\\Private\\D3D12DeviceManager.h>
+
 
 
 
@@ -44,6 +48,7 @@ private:
 	//Interfaces
 	std::unique_ptr<IWindow> window = nullptr;
 	std::unique_ptr<IRenderer> renderer = nullptr;
+
 	//Concrete Types
 	std::unique_ptr<InputManager> inputManager = nullptr; //Should be a singleton anyway
 	std::unique_ptr<PhysicsWorld> physicsWorld = nullptr; //Singleton here aswell
@@ -57,6 +62,10 @@ private:
 	//WIP
 	std::unique_ptr<PlayerController> playerController = nullptr;
 	std::unique_ptr<SceneManager> sceneManager = nullptr;
+	//Graphics
+	std::unique_ptr<D3D12DeviceManager> deviceManager = nullptr;
+	std::unique_ptr<D3D12MeshManager> meshManager = nullptr;
+	std::unique_ptr<D3D12ResourceManager> resourceManager = nullptr;
 
 	void CreateDefaultScene();
 };

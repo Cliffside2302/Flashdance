@@ -1,6 +1,6 @@
 #pragma once
 
-#include <EngineFramework\\Private\\EngineHandles.h>
+#include <Core\\Private\\EngineHandles.h>
 #include "D3D12ResourceWrapper.h"
 
 
@@ -8,13 +8,14 @@
 class D3D12Mesh
 {
 	public:
-	void Create();
+	void CreateBuffers(ID3D12Device* device, ID3D12Heap* heap);
 
 	bool requestDestroy = false;
 	private:
+	HRESULT hr = S_OK;
 	D3D12_VERTEX_BUFFER_VIEW vbView;
 	D3D12_INDEX_BUFFER_VIEW ibView;
-	ResourceHandle vertexBuffer;
-	ResourceHandle indexBuffer;
+	ID3D12Resource* vertexBuffer;
+	ID3D12Resource* indexBuffer;
 };
 

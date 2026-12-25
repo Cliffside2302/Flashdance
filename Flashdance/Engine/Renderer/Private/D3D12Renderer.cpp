@@ -6,13 +6,10 @@
 
 #include <vector>
 
-void D3D12Renderer::Initialize(IWindow* window)
+void D3D12Renderer::Initialize(ID3D12Device8* device, IWindow* pWindow)
 {
-	this->window = static_cast<HWND>(window->GetNativeWindowHandle().value);
+	this->device = device;
 
-	EnableDebugLayer();
-
-	CreateDevice();
 	CreateRootSignatures();
 	CreateDescriptorHeaps();
 	CreateCommandAllocators();
@@ -20,15 +17,47 @@ void D3D12Renderer::Initialize(IWindow* window)
 	CreateCommandLists();
 	CreatePSOs();
 	CreateFences();
-	CreateSwapChain();
-
-	CreateHeaps();
-	CreateBuffers();
-	//CreateTriangleBuffers();
-	CreateFloor();
 
 	graphicsTimer.Start();
 }
+
+//Maybe leave swapChain owned by renderer
+void D3D12Renderer::CreateSwapChain(IWindow* pWindow)
+{
+	HWND windowHandle = static_cast<HWND>(pWindow->GetNativeWindowHandle().value);
+
+	IDXGIFactory7* factory;
+	HRESULT hr = CreateDXGIFactory2(DXGI_CREATE_FACTORY_DEBUG, IID_PPV_ARGS(&factory));
+	IDXGISwapChain1* tmp = nullptr;
+
+	DXGI_SWAP_CHAIN_DESC1 desc = { };
+	desc.BufferCount = 3;
+	desc.BufferUsage = DXGI_USAGE_RENDER_TARGET_OUTPUT;
+	desc.Flags = DXGI_SWAP_CHAIN_FLAG_ALLOW_TEARING;
+	desc.Format = DXGI_FORMAT_R8G8B8A8_UNORM;
+	desc.Height = 1080;
+	desc.Width = 1920;
+	desc.SampleDesc = { 1, 0 };
+	desc.Scaling = DXGI_SCALING_NONE;
+	desc.Stereo = FALSE;
+	desc.SwapEffect = DXGI_SWAP_EFFECT_FLIP_DISCARD;
+
+	//Create Swapchain
+	hr = factory->CreateSwapChainForHwnd(cmdQueue, this->window, &desc, nullptr, nullptr, &tmp);
+
+	//Turn swapChain1 into a swapChain4
+	hr = tmp->QueryInterface(IID_PPV_ARGS(&swapChain));
+
+
+	D3D12_CPU_DESCRIPTOR_HANDLE rtvHandle = renderTargetDescHeap->GetCPUDescriptorHandleForHeapStart();
+	for ( UINT i = 0; i < 3; ++i )
+	{
+		hr = swapChain->GetBuffer(i, IID_PPV_ARGS(&swapChainRTV[i]));
+		device->CreateRenderTargetView(swapChainRTV[i], nullptr, rtvHandle);
+		rtvHandle.ptr += device->GetDescriptorHandleIncrementSize(D3D12_DESCRIPTOR_HEAP_TYPE_RTV);
+	}
+}
+
 
 void D3D12Renderer::BeginFrame()
 {
@@ -93,11 +122,7 @@ void D3D12Renderer::Shutdown()
 }
 
 
-void D3D12Renderer::EnableDebugLayer()
-{
-	hr = D3D12GetDebugInterface(IID_PPV_ARGS(&debug));
-	debug->EnableDebugLayer();
-}
+
 
 void D3D12Renderer::WaitForGPU()
 {
@@ -112,23 +137,6 @@ void D3D12Renderer::WaitForGPU()
 	}
 }
 
-
-void D3D12Renderer::CreateDevice()
-{
-	IDXGIFactory7* factory;
-	HRESULT hr = CreateDXGIFactory2(DXGI_CREATE_FACTORY_DEBUG, IID_PPV_ARGS(&factory));
-	UINT adapterIndex = 0;
-	std::vector<IDXGIAdapter4*> adapters;
-
-	IDXGIAdapter4* current;
-	while ( SUCCEEDED(factory->EnumAdapterByGpuPreference(adapterIndex, DXGI_GPU_PREFERENCE_HIGH_PERFORMANCE, IID_PPV_ARGS(&current))) )
-	{
-		adapters.push_back(current);
-		++adapterIndex;
-	}
-
-	hr = D3D12CreateDevice(adapters.at(0), D3D_FEATURE_LEVEL_1_0_CORE, IID_PPV_ARGS(&device));
-}
 
 
 
@@ -230,40 +238,6 @@ void D3D12Renderer::CreateRootSignatures()
 	hr = device->CreateRootSignature(NULL, rootSignatureBlob->GetBufferPointer(), rootSignatureBlob->GetBufferSize(), IID_PPV_ARGS(&rootSignature));
 }
 
-void D3D12Renderer::CreateSwapChain()
-{
-	IDXGIFactory7* factory;
-	HRESULT hr = CreateDXGIFactory2(DXGI_CREATE_FACTORY_DEBUG, IID_PPV_ARGS(&factory));
-	IDXGISwapChain1* tmp = nullptr;
-
-	DXGI_SWAP_CHAIN_DESC1 desc = { };
-	desc.BufferCount = 3;
-	desc.BufferUsage = DXGI_USAGE_RENDER_TARGET_OUTPUT;
-	desc.Flags = DXGI_SWAP_CHAIN_FLAG_ALLOW_TEARING ;
-	desc.Format = DXGI_FORMAT_R8G8B8A8_UNORM;
-	desc.Height = 1080;
-	desc.Width = 1920;
-	desc.SampleDesc = { 1, 0 };
-	desc.Scaling = DXGI_SCALING_NONE;
-	desc.Stereo = FALSE;
-	desc.SwapEffect = DXGI_SWAP_EFFECT_FLIP_DISCARD;
-
-	//Create Swapchain
-	hr = factory->CreateSwapChainForHwnd(cmdQueue, this->window, &desc, nullptr, nullptr, &tmp);
-
-	//Turn swapChain1 into a swapChain4
-	hr = tmp->QueryInterface(IID_PPV_ARGS(&swapChain));
-
-
-	D3D12_CPU_DESCRIPTOR_HANDLE rtvHandle = renderTargetDescHeap->GetCPUDescriptorHandleForHeapStart();
-	for ( UINT i = 0; i < 3; ++i )
-	{
-		hr = swapChain->GetBuffer(i, IID_PPV_ARGS(&swapChainRTV[i]));
-		device->CreateRenderTargetView(swapChainRTV[i], nullptr, rtvHandle);
-		rtvHandle.ptr += device->GetDescriptorHandleIncrementSize(D3D12_DESCRIPTOR_HEAP_TYPE_RTV);
-	}
-}
-
 void D3D12Renderer::CompileShaders()
 {
 	SOLUTION_DIR;
@@ -277,72 +251,6 @@ void D3D12Renderer::CompileShaders()
 	hr = D3DCompileFromFile(psPath.c_str(), nullptr, nullptr, "main", "ps_5_1", 0, 0, &pixelShaderBlobs, nullptr);
 }
 
-void D3D12Renderer::CreateTriangleBuffers()
-{
-	VertexPos triangle[] = {
-	{   0.0f,  100.0f, 50.0f },
-	{  100.0f, -100.0f, 50.0f },
-	{ -100.0f, -100.0f, 50.0f },
-	};
-
-
-
-	CopyDataToBuffer(triangle, sizeof(triangle));
-
-}
-
-void D3D12Renderer::CreateFloor()
-{
-	VertexPos floor[] = {
-	{ 100.0f,  0.0f, 100.0f },
-	{ 100.0f, 0.0f, -100.0f },
-	{ -100.0f, 0.0f, 100.0f },
-
-	{ -100.0f, 0.0f, 100.0f },
-	{ 100.0f, 0.0f, -100.0f },
-	{ -100.0f, 0.0f, -100.0f },
-	};
-
-
-	CopyDataToBuffer(floor, sizeof(floor));
-
-}
-
-void D3D12Renderer::CopyDataToBuffer(void* src, SIZE_T size)
-{
-	D3D12_HEAP_DESC desc = uploadHeap->GetDesc();
-
-	//Resize upload heap if too small
-	//In future, shrink upload heap resource to free up memory
-	//Maybe only create it on the fly
-	if ( desc.SizeInBytes < size )
-	{
-		CreateUploadHeap(size);
-	}
-
-	ID3D12Resource2* uploadBuffer = nullptr;
-
-	D3D12_RESOURCE_DESC uploadBufferDesc = CD3DX12_RESOURCE_DESC::Buffer(size);
-	hr = device->CreatePlacedResource(uploadHeap, 0, &uploadBufferDesc, D3D12_RESOURCE_STATE_COMMON, nullptr, IID_PPV_ARGS(&uploadBuffer));
-
-	//Copy data to upload buffer
-	void* pDest = nullptr;
-	uploadBuffer->Map(0, 0, &pDest);
-	memcpy(pDest, src, size);
-	uploadBuffer->Unmap(0, 0);
-
-
-	//Copy from upload to default buffer
-	ResetCommandLists();
-	graphicsList->CopyBufferRegion(defaultBuffer, 0, uploadBuffer, 0, 72); //TODO: fix destination offset to access resources more efficiently
-
-
-	graphicsList->Close();
-	ID3D12CommandList* lists[] = { graphicsList };
-	cmdQueue->ExecuteCommandLists(1, lists);
-	WaitForGPU();
-
-}
 
 void D3D12Renderer::CreateDescriptorHeaps()
 {
@@ -373,39 +281,10 @@ void D3D12Renderer::CreateCommandQueues()
 
 }
 
-void D3D12Renderer::CreateHeaps()
-{
-	CreateUploadHeap(64);
-
-	D3D12_HEAP_DESC defaultHeapDesc = CD3DX12_HEAP_DESC(512'000, D3D12_HEAP_TYPE_DEFAULT);
-	hr = device->CreateHeap(&defaultHeapDesc, IID_PPV_ARGS(&defaultHeap));
-
-}
-
-void D3D12Renderer::CreateUploadHeap(SIZE_T sizeInBytes)
-{
-	if(uploadHeap) uploadHeap->Release();
-	
-	D3D12_HEAP_DESC uploadHeapDesc = CD3DX12_HEAP_DESC(sizeInBytes, D3D12_HEAP_TYPE_UPLOAD);
-	hr = device->CreateHeap(&uploadHeapDesc, IID_PPV_ARGS(&uploadHeap));
-
-}
-
-void D3D12Renderer::CreateBuffers()
-{
-	D3D12_RESOURCE_DESC defaultBufferDesc = CD3DX12_RESOURCE_DESC::Buffer(1024);
-	hr = device->CreatePlacedResource(defaultHeap, 0, &defaultBufferDesc, D3D12_RESOURCE_STATE_COMMON, nullptr, IID_PPV_ARGS(&defaultBuffer));
-
-}
-
-
 void D3D12Renderer::CreateCommandAllocators()
 {
 	device->CreateCommandAllocator(D3D12_COMMAND_LIST_TYPE_DIRECT, IID_PPV_ARGS(&commandAllocator));
 }
-
-
-
 
 void D3D12Renderer::ResetCommandLists()
 {

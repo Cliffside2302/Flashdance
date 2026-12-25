@@ -16,7 +16,7 @@ class D3D12ResourceWrapper
 	void Destroy(); //Flags resource for release
 
 	private:
-	D3D12ResourceWrapper* pResource = nullptr;
+	ID3D12Resource* pResource = nullptr;
 	bool shouldDestroy = false;
 };
 

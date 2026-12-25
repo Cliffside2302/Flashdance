@@ -11,8 +11,7 @@ void Flashdance::Initialize(EngineCreateParams& params)
 	// Platform Module (Win or Linux)
 	this->window = WindowFactory::Create();
 
-	// Renderer Module
-	this->renderer = RendererFactory::Create();
+
 
 	//Input Manager Module (Converts keyBuffers to game Actions)
 	this->inputManager = std::make_unique<InputManager>();
@@ -35,8 +34,7 @@ void Flashdance::Initialize(EngineCreateParams& params)
 	window->Initialize(params);
 	window->Show();
 
-	//Initialize Render
-	renderer->Initialize(window.get());
+
 
 	//Setup internal timers
 	engineTimer = std::make_unique<Timer>(); //for physics, etc
@@ -62,6 +60,20 @@ void Flashdance::Initialize(EngineCreateParams& params)
 	//Create the default origin/Spawn
 	CreateDefaultScene();
 
+	//Initialize graphics
+	meshManager = std::make_unique<D3D12MeshManager>();
+	resourceManager = std::make_unique<D3D12ResourceManager>();
+	deviceManager = std::make_unique<D3D12DeviceManager>();
+	
+	deviceManager->Initialize();
+	deviceManager->CreateDevice();
+	meshManager->Initialize(deviceManager->GetDevice());
+	resourceManager->Initialize(deviceManager->GetDevice());
+
+	// Renderer Module
+	this->renderer = RendererFactory::Create();
+	//Initialize Render
+	renderer->Initialize(deviceManager->GetDevice(), window.get());
 }
 
 void Flashdance::Update()

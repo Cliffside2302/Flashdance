@@ -92,6 +92,8 @@
     </FxCompile>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="Engine\Renderer\Private\D3D12DeviceManager.cpp" />
+    <ClCompile Include="Engine\Renderer\Private\D3D12MeshManager.cpp" />
     <ClCompile Include="Engine\Renderer\Private\D3D12Mesh.cpp" />
     <ClCompile Include="Engine\Renderer\Private\D3D12ResourceWrapper.cpp" />
     <ClCompile Include="Engine\Renderer\Private\D3D12ResourceManager.cpp" />
@@ -116,9 +118,11 @@
     <ClCompile Include="Engine\EngineFramework\Private\SceneObject.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="Engine\Renderer\Private\D3D12DeviceManager.h" />
+    <ClInclude Include="Engine\Renderer\Private\D3D12MeshManager.h" />
     <ClInclude Include="Engine\Renderer\Private\D3D12Mesh.h" />
     <ClInclude Include="Engine\Renderer\Private\D3D12ResourceWrapper.h" />
-    <ClInclude Include="Engine\EngineFramework\Private\EngineHandles.h" />
+    <ClInclude Include="Engine\Core\Private\EngineHandles.h" />
     <ClInclude Include="Engine\Renderer\Private\D3D12ResourceManager.h" />
     <ClInclude Include="Engine\App\Private\Engine.h" />
     <ClInclude Include="Engine\App\Private\EngineContext.h" />
@@ -147,6 +151,7 @@
     <ClInclude Include="Engine\Physics\Private\PhysicsWorld.h" />
     <ClInclude Include="Engine\EngineFramework\Private\SceneManager.h" />
     <ClInclude Include="Engine\EngineFramework\Private\SceneObject.h" />
+    <ClInclude Include="Engine\Core\Private\ManagerTemplate.h" />
   </ItemGroup>
   <ItemGroup>
     <FxCompile Include="Engine\Shaders\PixelShader.hlsl">
