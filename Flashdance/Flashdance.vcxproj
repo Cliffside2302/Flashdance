@@ -110,6 +110,7 @@
     <ClCompile Include="Engine\Renderer\Private\Vertex.cpp" />
     <ClCompile Include="Engine\Physics\Private\PhysicsWorld.cpp" />
     <ClCompile Include="Engine\EngineFramework\Private\SceneManager.cpp" />
+    <ClCompile Include="Engine\EngineFramework\Private\SceneObject.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Engine\App\Private\Engine.h" />
@@ -138,6 +139,7 @@
     <ClInclude Include="Engine\Renderer\Public\RenderFactory.h" />
     <ClInclude Include="Engine\Physics\Private\PhysicsWorld.h" />
     <ClInclude Include="Engine\EngineFramework\Private\SceneManager.h" />
+    <ClInclude Include="Engine\EngineFramework\Private\SceneObject.h" />
   </ItemGroup>
   <ItemGroup>
     <FxCompile Include="Engine\Shaders\PixelShader.hlsl">

@@ -6,8 +6,8 @@ void SceneManager::Initialize()
 ObjectHandle SceneManager::CreateObject()
 {
     SceneObject o = { };
-    unsigned int nextGen = 0;
-    unsigned int nextFree = 0;
+    std::uint32_t nextGen = 0;
+    std::uint32_t nextFree = 0;
     ObjectHandle handle = { };
     if ( freeSlots.empty() )
     {

@@ -17,14 +17,14 @@
 #include <Core\\Public\\Timer.h>
 #include <App\\Private\\EngineContext.h> //For Callback CreateStruct
 
+//Framework
+#include <EngineFramework\\Private\\SceneManager.h>
+#include <Physics\\Private\\PhysicsWorld.h>
+
+
 //WIP - but is working as intended for now
 #include <EngineFramework\\Private\\PlayerController.h>
 #include <Renderer\\Private\\RenderData.h>
-
-//WIP 
-#include <Physics\\Private\\PhysicsWorld.h>
-#include <EngineFramework\\Private\\SceneManager.h>
-
 
 
 

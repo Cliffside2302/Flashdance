@@ -26,8 +26,8 @@ void Timer::Restart( ) {
 
 
 
-double Timer::GetMillisecondsElapsed( ) const {
-	std::chrono::duration<double, std::milli> duration = { };
+float Timer::GetMillisecondsElapsed( ) const {
+	std::chrono::duration<float, std::milli> duration = { };
 
 	if ( isRunning ) {
 		duration = ( std::chrono::high_resolution_clock::now( ) - start );
@@ -39,8 +39,8 @@ double Timer::GetMillisecondsElapsed( ) const {
 	return duration.count( );
 }
 
-double Timer::RestartAndGetMilliseconds( ) {
-	std::chrono::duration<double, std::milli> duration = { };
+float Timer::RestartAndGetMilliseconds( ) {
+	std::chrono::duration<float, std::milli> duration = { };
 
 	if ( isRunning ) {
 		duration = ( std::chrono::high_resolution_clock::now( ) - start );
@@ -58,9 +58,9 @@ Timer::operator bool const( ) {
 	return this->isRunning;
 }
 
-double Timer::GetNanosecondsElapsed() const
+float Timer::GetNanosecondsElapsed() const
 {
-	std::chrono::duration<double, std::nano> duration;
+	std::chrono::duration<float, std::nano> duration;
 
 	if ( isRunning ) {
 		duration = std::chrono::high_resolution_clock::now() - start;
@@ -71,8 +71,8 @@ double Timer::GetNanosecondsElapsed() const
 	return duration.count();
 }
 
-double Timer::RestartAndGetNanoseconds() {
-	std::chrono::duration<double, std::nano> duration = { };
+float Timer::RestartAndGetNanoseconds() {
+	std::chrono::duration<float, std::nano> duration = { };
 
 	if ( isRunning ) {
 		duration = (std::chrono::high_resolution_clock::now() - start);
