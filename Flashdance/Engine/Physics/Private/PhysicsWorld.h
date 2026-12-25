@@ -22,7 +22,7 @@ class PhysicsWorld
 
 	private:
 	void ApplyGravity(RigidBody* newObject, float timestep);
-	float gravity = -9.81;
+	float gravity = -9.81f;
 	float speedmodifier = 1.0f; //Modifier for the physics time itself
 	float tickrate = 20.0f; //How many times per second the Physics update
 

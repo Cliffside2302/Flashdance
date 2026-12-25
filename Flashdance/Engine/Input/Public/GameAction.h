@@ -4,7 +4,7 @@
 //For Input MANAGER - no pressed key translation, only FORWARD, JUMP, etc
 enum ActionEventType : unsigned int
 {
-	INVALID = -1,
+	INVALID = UINT32_MAX,
 
 	JUMP = 0,
 	FORWARD = 1,

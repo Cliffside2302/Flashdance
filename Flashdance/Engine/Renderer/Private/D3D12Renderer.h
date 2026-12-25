@@ -14,16 +14,19 @@
 
 
 
-
+// Handles all the draw calls and resource binding
+// Queries Resource Manager for resources it needs and asks
+// What do i Draw? To what window? How? How often? With what resources bound?
+// Not a single resource should reside in D3D12Renderer
 class D3D12Renderer : public IRenderer
 {
 	public:
 	virtual void Initialize(IWindow* window) override;
 	virtual void Shutdown() override;
 
-	virtual void BeginFrame() override; //Frame prep
-	virtual void EndFrame() override; //Cleanup and present
-	virtual void Render(const RenderData& data) override; //Draw Calls
+	virtual void BeginFrame() override; //Frame prep - bind resources and query manager for handles
+	virtual void EndFrame() override; //Cleanup and present 
+	virtual void Render(const RenderData& data) override; //Execute draw Calls
 
 	private: //constants
 	HWND window; //associated HWND

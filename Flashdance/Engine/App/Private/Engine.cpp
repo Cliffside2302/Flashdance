@@ -125,7 +125,7 @@ void Flashdance::Update()
 			//Set Text to Window
 			std::wstring text = L"Flashdance Main Window";
 			text += L" Time of last frame: " + std::to_wstring(frameTime) + L" ms";
-			unsigned int fps = (framesSinceLast * (1000 / sampleTime));
+			unsigned int fps = static_cast<unsigned int>(framesSinceLast * (1000 / sampleTime));
 			text += L" | " + std::to_wstring(fps) + L"FPS";
 			framesSinceLast = 0;
 

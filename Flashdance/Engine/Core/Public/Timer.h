@@ -8,10 +8,10 @@ public:
 	bool Stop( );
 	void Restart( );
 	float GetSecondsElapsed() const;
-	double GetMillisecondsElapsed( ) const;
-	double GetNanosecondsElapsed( ) const;
-	double RestartAndGetMilliseconds( );
-	double RestartAndGetNanoseconds( );
+	float GetMillisecondsElapsed( ) const;
+	float GetNanosecondsElapsed( ) const;
+	float RestartAndGetMilliseconds( );
+	float RestartAndGetNanoseconds( );
 	float RestartAndGetSeconds( );
 	operator bool const( );
 

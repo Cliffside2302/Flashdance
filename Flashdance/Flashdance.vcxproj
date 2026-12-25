@@ -92,6 +92,8 @@
     </FxCompile>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="Engine\Renderer\Private\D3D12Resource.cpp" />
+    <ClCompile Include="Engine\Renderer\Private\D3D12ResourceManager.cpp" />
     <ClCompile Include="Engine\App\Private\Engine.cpp" />
     <ClCompile Include="Engine\App\Private\EngineFactory.cpp" />
     <ClCompile Include="Engine\App\Private\main.cpp" />
@@ -110,8 +112,12 @@
     <ClCompile Include="Engine\Renderer\Private\Vertex.cpp" />
     <ClCompile Include="Engine\Physics\Private\PhysicsWorld.cpp" />
     <ClCompile Include="Engine\EngineFramework\Private\SceneManager.cpp" />
+    <ClCompile Include="Engine\EngineFramework\Private\SceneObject.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="Engine\Renderer\Private\D3D12Resource.h" />
+    <ClInclude Include="Engine\EngineFramework\Private\EngineHandles.h" />
+    <ClInclude Include="Engine\Renderer\Private\D3D12ResourceManager.h" />
     <ClInclude Include="Engine\App\Private\Engine.h" />
     <ClInclude Include="Engine\App\Private\EngineContext.h" />
     <ClInclude Include="Engine\App\Public\CreateParams.h" />
@@ -138,6 +144,7 @@
     <ClInclude Include="Engine\Renderer\Public\RenderFactory.h" />
     <ClInclude Include="Engine\Physics\Private\PhysicsWorld.h" />
     <ClInclude Include="Engine\EngineFramework\Private\SceneManager.h" />
+    <ClInclude Include="Engine\EngineFramework\Private\SceneObject.h" />
   </ItemGroup>
   <ItemGroup>
     <FxCompile Include="Engine\Shaders\PixelShader.hlsl">
