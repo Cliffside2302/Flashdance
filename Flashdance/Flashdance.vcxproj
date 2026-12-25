@@ -92,7 +92,8 @@
     </FxCompile>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClCompile Include="Engine\Renderer\Private\D3D12Resource.cpp" />
+    <ClCompile Include="Engine\Renderer\Private\D3D12Mesh.cpp" />
+    <ClCompile Include="Engine\Renderer\Private\D3D12ResourceWrapper.cpp" />
     <ClCompile Include="Engine\Renderer\Private\D3D12ResourceManager.cpp" />
     <ClCompile Include="Engine\App\Private\Engine.cpp" />
     <ClCompile Include="Engine\App\Private\EngineFactory.cpp" />
@@ -115,7 +116,8 @@
     <ClCompile Include="Engine\EngineFramework\Private\SceneObject.cpp" />
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="Engine\Renderer\Private\D3D12Resource.h" />
+    <ClInclude Include="Engine\Renderer\Private\D3D12Mesh.h" />
+    <ClInclude Include="Engine\Renderer\Private\D3D12ResourceWrapper.h" />
     <ClInclude Include="Engine\EngineFramework\Private\EngineHandles.h" />
     <ClInclude Include="Engine\Renderer\Private\D3D12ResourceManager.h" />
     <ClInclude Include="Engine\App\Private\Engine.h" />

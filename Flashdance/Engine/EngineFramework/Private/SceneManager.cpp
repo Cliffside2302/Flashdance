@@ -5,29 +5,25 @@ void SceneManager::Initialize()
 
 ObjectHandle SceneManager::CreateObject()
 {
-    SceneObject o = { };
-    std::uint32_t nextGen = 0;
-    std::uint32_t nextFree = 0;
-    ObjectHandle handle = { };
+    std::uint32_t gen = 0;
+    std::uint32_t ind = 0;
+
     if ( freeSlots.empty() )
     {
-        objectCollection.push_back(o);
-        nextFree = objectCollection.size() - 1;
-        nextGen = 1;
-        handle = { .index = nextFree,  .generation = nextGen };
-        handles.push_back(handle);
+        objectCollection.push_back(SceneObject()); //Add new
+        ind = objectCollection.size() - 1; //Index for it
+        gen = 1; //Brand new slot, so gen = 1
+        handles.push_back(ObjectHandle(ind, gen)); //add Handle to handle collection
     }
     else
     {
-        nextFree = freeSlots.back(); //keeps number of freed up slots in vector of SceneObjects
-        freeSlots.pop_back();
-        objectCollection.at(nextFree) = o;
-        nextGen = handles.at(nextFree).generation;
-        handle = { .index = nextFree,  .generation = nextGen };
+        ind = freeSlots.back(); //keeps number of freed up slots in vector of SceneObjects
+        freeSlots.pop_back(); //take free slot out
+        objectCollection.at(ind) = SceneObject(); //Create new object in free Slot
+        gen = handles.at(ind).generation; // keep generation of handle of free slot, since it was increased by cleanup
     }
 
-
-    return handle;
+    return ObjectHandle(ind, gen);
 }
 
 void SceneManager::EndFrame()
@@ -48,15 +44,10 @@ void SceneManager::EndFrame()
 
 SceneObject* SceneManager::LookupHandle(ObjectHandle handle)
 {
-    //Out of bounds
-    if ( handle.index > handles.size() - 1 ) return nullptr;
+    if ( handle.index > handles.size() - 1 ) return nullptr; //Out of bounds vector
+    if ( handles.at(handle.index).generation != handle.generation ) return nullptr; //Handle is stale
 
-    //test for valid hadnle and if it is still the same
-    if ( handles.at(handle.index).generation == handle.generation )
-    {
-        return &objectCollection.at(handle.index);
-    }
-    return nullptr;
+    return &objectCollection.at(handle.index);
 }
 
 void SceneManager::DestroyObject(ObjectHandle handle)
