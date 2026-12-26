@@ -28,6 +28,9 @@ MeshHandle D3D12MeshManager::CreateMesh(void* data, unsigned int count, unsigned
     memcpy(pData, data, buffersize);
     mesh.vertexBuffer->Unmap(0, 0);
 
+    mesh.vertexCount = count;
+    mesh.vertexStride = stride;
+
     if ( freeSlots.empty() )
     {
         meshes.push_back(mesh);

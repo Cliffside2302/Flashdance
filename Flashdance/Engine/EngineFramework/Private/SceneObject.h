@@ -3,7 +3,7 @@
 
 
 #include <Physics\\Private\\RigidBody.h> //For Object WorldData
-//#include <Renderer\\Private\\MeshClass> //For Mesh Data
+//#include <Graphics\\Private\\MeshClass> //For Mesh Data
 
 #include <Core\\Public\\EngineHandles.h>
 
@@ -26,6 +26,4 @@ struct SceneObject
 
 	MeshHandle meshComponent = { }; //Handles to vertex and index buffer views residing on the gpu - also the mesh itself
 	RigidBodyHandle rigidBodyComponent = { }; //Handled by Physics and holds positional data
-	void* vertexBufferViews = nullptr;//Passed to shaders after Buffer Uplaoded to GPU, managed by renderer
-
 };

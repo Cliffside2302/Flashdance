@@ -4,7 +4,7 @@
 #include <Core\\Public\\EngineHandles.h>
 
 
-#include <Renderer\\Public\\IResource.h>
+#include <Graphics\\Public\\IResource.h>
 
 // Handles resource management on the GPU side like loading, unloading, deleting and streaming
 // What is on the GPU? How much space available? Should it get deleted or is it still in use?

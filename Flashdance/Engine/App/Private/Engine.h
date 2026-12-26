@@ -4,32 +4,27 @@
 #include <App\\Public\\IEngine.h>
 
 //Render
-#include <PlatformWin32\\Public\\IWindow.h>
-#include <PlatformWin32\\Public\\WindowFactory.h>
-#include <Renderer\\Public\\IGraphicsBackend.h>
-#include <Renderer\\Public\\RenderFactory.h>
+#include <App\\Public\\IWindow.h>
+#include <App\\Private\\WindowFactory.h>
+#include <Graphics\\Public\\IGraphicsBackend.h>
+#include <Graphics\\Public\\RenderFactory.h>
 
 //Input
 #include <Input\\Public\\IInputSink.h>
 #include <Input\\Private\\InputManager.h>
 
 //Misc
-#include <Core\\Public\\Timer.h>
 #include <App\\Private\\EngineContext.h> //For Callback CreateStruct
+#include <Core\\Public\\Timer.h>
+#include <Core\\Public\\Vertex.h>
 
 //Framework
+#include <Core\\Public\\RenderData.h>
 #include <EngineFramework\\Private\\SceneManager.h>
 #include <Physics\\Private\\PhysicsWorld.h>
 
-
-//WIP - but is working as intended for now
+//Refine
 #include <EngineFramework\\Private\\PlayerController.h>
-#include <Renderer\\Private\\RenderData.h>
-#include <Renderer\\Private\\D3D12MeshManager.h>
-#include <Renderer\\Private\\D3D12ResourceManager.h>
-#include <Renderer\\Private\\D3D12DeviceManager.h>
-
-
 
 
 class Flashdance : public IEngine

@@ -7,9 +7,9 @@
 #include <d3dcompiler.h>
 #include <DirectXMath.h>
 
-#include <PlatformWin32\\Public\\IWindow.h>
-#include <Renderer\\Private\\RenderData.h>
-#include <Renderer\\Private\\D3D12MeshManager.h>
+#include <App\\Public\\IWindow.h>
+#include <Core\\Public\\RenderData.h>
+#include <Graphics\\Private\\D3D12MeshManager.h>
 #include <Core\\Public\\Timer.h>
 #include <wrl\\client.h>
 
@@ -20,6 +20,9 @@
 // Not a single resource or heap or fence should reside in D3D12Renderer
 class D3D12Renderer
 {
+	public:
+	//possible Interface implementing function so that the engine can syncronise with other subsystems
+	//virtual void WaitForGPU()
 public:
 	void Initialize(ID3D12Device10* pDevice, IWindow& window, D3D12MeshManager* meshManager); //Needs a reference to the meshmanager for Looking up Vertex Buffers
 	void Shutdown();

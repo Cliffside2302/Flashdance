@@ -1,9 +1,9 @@
 #pragma once
 
-#include <Renderer\\Public\\IGraphicsBackend.h>
+#include <Graphics\\Public\\IGraphicsBackend.h>
 
-#include <PlatformWin32\\Public\\IWindow.h>
-#include <Renderer\\Private\\RenderData.h>
+#include <App\\Public\\IWindow.h>
+#include <Core\\Public\\RenderData.h>
 #include <wrl\\client.h>
 
 #include "D3D12DeviceManager.h"

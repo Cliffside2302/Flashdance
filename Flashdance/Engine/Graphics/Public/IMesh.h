@@ -1,6 +1,5 @@
 #pragma once
 
-#include <Renderer\\Private\\Vertex.h>
 
 //Methods exposed to the Engine so it can call them
 class IMesh

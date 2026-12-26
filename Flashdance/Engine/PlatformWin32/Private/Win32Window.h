@@ -1,7 +1,7 @@
 #pragma once
 
 
-#include <PlatformWin32\\Public\\IWindow.h>
+#include <App\\Public\\IWindow.h>
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>

@@ -4,7 +4,7 @@
 #include <Core\\Public\\EngineHandles.h>
 #include "D3D12Mesh.h"
 
-#include <Renderer\\Public\\IMesh.h>
+#include <Graphics\\Public\\IMesh.h>
 
 #include <wrl\\client.h>
 

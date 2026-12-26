@@ -1,8 +1,8 @@
-#include <Renderer\\Private\\D3D12Renderer.h>
+#include <Graphics\\Private\\D3D12Renderer.h>
 #include <PlatformWin32\\Private\\Win32Window.h>
 
 
-#include <Renderer\\Private\\Vertex.h>
+#include <Core\\Public\\Vertex.h>
 
 #include <vector>
 
@@ -57,13 +57,15 @@ void D3D12Renderer::Render(const RenderData& data)
 		return;
 	}
 
-	D3D12_VERTEX_BUFFER_VIEW view = mesh1->GetVBView();
+	std::uint32_t buffersize = mesh1->vertexCount * mesh1->vertexStride;
+
+	D3D12_VERTEX_BUFFER_VIEW view = { .BufferLocation = mesh1->vertexBuffer->GetGPUVirtualAddress(), .SizeInBytes = buffersize, .StrideInBytes = mesh1->vertexStride };
 
 	graphicsList->SetGraphicsRoot32BitConstants(0, 16, &data.viewProjMatrix, 0);
 
 	graphicsList->IASetPrimitiveTopology(D3D_PRIMITIVE_TOPOLOGY_TRIANGLELIST);
 	graphicsList->IASetVertexBuffers(0, 1, &view);
-	graphicsList->DrawInstanced(6, 1, 0, 0); //TODO: same here
+	graphicsList->DrawInstanced(mesh1->vertexCount, 1, 0, 0); //TODO: same here
 
 
 	this->EndFrame();

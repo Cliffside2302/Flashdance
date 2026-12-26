@@ -1,9 +1,9 @@
 #pragma once
 
-#include <PlatformWin32\\Public\\IWindow.h>
+#include <App\\Public\\IWindow.h>
 #include <Core\\Public\\EngineHandles.h>
-#include <Renderer\\Public\\IMesh.h>
-#include <Renderer\\Public\\IResource.h>
+#include <Graphics\\Public\\IMesh.h>
+#include <Graphics\\Public\\IResource.h>
 
 struct RenderData;
 
@@ -23,4 +23,5 @@ class IGraphicsBackend
 	//Hand out interfaces to subsystems. TODO: Make them RETURN interfaces aswell
 	virtual IMesh& Mesh() = 0;
 	virtual IResource& Resources() = 0;
+
 };

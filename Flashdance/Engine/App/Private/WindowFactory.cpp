@@ -1,5 +1,5 @@
-#include <PlatformWin32\\Public\\WindowFactory.h>
-#include "Win32Window.h"
+#include <App\\Private\\WindowFactory.h>
+#include <PlatformWin32\\Private\\Win32Window.h>
 
 std::unique_ptr<IWindow> WindowFactory::Create()
 {

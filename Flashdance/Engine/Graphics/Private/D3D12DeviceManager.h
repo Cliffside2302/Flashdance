@@ -8,7 +8,7 @@
 #include <wrl\\client.h>
 
 
-#include <PlatformWin32\\Public\\IWindow.h>
+#include <App\\Public\\IWindow.h>
 
 
 //The Entry point of all things DirectX12. Creates the device and manages SwapChain

@@ -21,10 +21,7 @@
     <ClCompile Include="Engine\PlatformWin32\Private\Win32Window.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="Engine\Renderer\Private\RenderFactory.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="Engine\PlatformWin32\Private\WindowFactory.cpp">
+    <ClCompile Include="Engine\App\Private\WindowFactory.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="Engine\Input\Private\InputAdapter.cpp">
@@ -39,7 +36,7 @@
     <ClCompile Include="Engine\EngineFramework\Private\PlayerController.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="Engine\Renderer\Private\Vertex.cpp">
+    <ClCompile Include="Engine\Core\Private\Vertex.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="Engine\App\Private\Engine.cpp">
@@ -69,25 +66,25 @@
     <ClCompile Include="Engine\EngineFramework\Private\SceneObject.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="Engine\Renderer\Private\D3D12ResourceManager.cpp">
+    <ClCompile Include="Engine\Graphics\Private\D3D12ResourceManager.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="Engine\Renderer\Private\D3D12ResourceWrapper.cpp">
+    <ClCompile Include="Engine\Graphics\Private\D3D12ResourceWrapper.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="Engine\Renderer\Private\D3D12Mesh.cpp">
+    <ClCompile Include="Engine\Graphics\Private\D3D12MeshManager.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="Engine\Renderer\Private\D3D12MeshManager.cpp">
+    <ClCompile Include="Engine\Graphics\Private\D3D12DeviceManager.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="Engine\Renderer\Private\D3D12DeviceManager.cpp">
+    <ClCompile Include="Engine\Graphics\Private\D3D12Backend.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="Engine\Renderer\Private\D3D12Backend.cpp">
+    <ClCompile Include="Engine\Graphics\Private\D3D12Renderer.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="Engine\Renderer\Private\D3D12Renderer.cpp">
+    <ClCompile Include="Engine\Graphics\Private\RenderFactory.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
   </ItemGroup>
@@ -95,16 +92,16 @@
     <ClInclude Include="Engine\PlatformWin32\Private\Win32Window.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="Engine\Renderer\Public\IGraphicsBackend.h">
+    <ClInclude Include="Engine\Graphics\Public\IGraphicsBackend.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="Engine\PlatformWin32\Public\IWindow.h">
+    <ClInclude Include="Engine\App\Public\IWindow.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="Engine\Renderer\Public\RenderFactory.h">
+    <ClInclude Include="Engine\Graphics\Public\RenderFactory.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="Engine\PlatformWin32\Public\WindowFactory.h">
+    <ClInclude Include="Engine\App\Private\WindowFactory.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="Engine\Input\Private\InputManager.h">
@@ -125,7 +122,7 @@
     <ClInclude Include="Engine\Input\Public\InputEvent.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="Engine\Renderer\Private\Vertex.h">
+    <ClInclude Include="Engine\Core\Public\Vertex.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="Engine\App\Private\Engine.h">
@@ -149,7 +146,7 @@
     <ClInclude Include="Engine\EngineFramework\Private\Camera.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="Engine\Renderer\Private\RenderData.h">
+    <ClInclude Include="Engine\Core\Public\RenderData.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="Engine\Input\Public\IInputSink.h">
@@ -170,37 +167,37 @@
     <ClInclude Include="Engine\EngineFramework\Private\SceneObject.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="Engine\Renderer\Private\D3D12ResourceManager.h">
+    <ClInclude Include="Engine\Graphics\Private\D3D12ResourceManager.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="Engine\Core\Public\EngineHandles.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="Engine\Renderer\Private\D3D12ResourceWrapper.h">
+    <ClInclude Include="Engine\Graphics\Private\D3D12ResourceWrapper.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="Engine\Renderer\Private\D3D12Mesh.h">
+    <ClInclude Include="Engine\Graphics\Private\D3D12Mesh.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="Engine\Renderer\Private\D3D12MeshManager.h">
+    <ClInclude Include="Engine\Graphics\Private\D3D12MeshManager.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="Engine\Renderer\Private\D3D12DeviceManager.h">
+    <ClInclude Include="Engine\Graphics\Private\D3D12DeviceManager.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="Engine\Renderer\Private\D3D12Backend.h">
+    <ClInclude Include="Engine\Graphics\Private\D3D12Backend.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="Engine\Core\Public\Debugger.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="Engine\Renderer\Public\IMesh.h">
+    <ClInclude Include="Engine\Graphics\Public\IMesh.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="Engine\Renderer\Public\IResource.h">
+    <ClInclude Include="Engine\Graphics\Public\IResource.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="Engine\Renderer\Private\D3D12Renderer.h">
+    <ClInclude Include="Engine\Graphics\Private\D3D12Renderer.h">
       <Filter>Header Files</Filter>
     </ClInclude>
   </ItemGroup>

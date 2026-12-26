@@ -1,6 +1,6 @@
 #pragma once
 
-#include <Renderer\\Public\\IGraphicsBackend.h>
+#include <Graphics\\Public\\IGraphicsBackend.h>
 #include <memory>
 
 namespace GraphicsFactory

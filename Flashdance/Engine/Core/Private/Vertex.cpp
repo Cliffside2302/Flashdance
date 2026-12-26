@@ -1,4 +1,4 @@
-#include "Vertex.h"
+#include <Core\\Public\\Vertex.h>
 
 
 
