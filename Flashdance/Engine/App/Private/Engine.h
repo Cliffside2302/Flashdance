@@ -62,10 +62,6 @@ private:
 	//WIP
 	std::unique_ptr<PlayerController> playerController = nullptr;
 	std::unique_ptr<SceneManager> sceneManager = nullptr;
-	//Graphics
-	std::unique_ptr<D3D12DeviceManager> deviceManager = nullptr;
-	std::unique_ptr<D3D12MeshManager> meshManager = nullptr;
-	std::unique_ptr<D3D12ResourceManager> resourceManager = nullptr;
 
 	void CreateDefaultScene();
 };

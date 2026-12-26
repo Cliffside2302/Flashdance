@@ -92,6 +92,7 @@
     </FxCompile>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="Engine\Renderer\Private\D3D12Backend.cpp" />
     <ClCompile Include="Engine\Renderer\Private\D3D12DeviceManager.cpp" />
     <ClCompile Include="Engine\Renderer\Private\D3D12MeshManager.cpp" />
     <ClCompile Include="Engine\Renderer\Private\D3D12Mesh.cpp" />
@@ -110,7 +111,6 @@
     <ClCompile Include="Engine\Physics\Private\RigidBody.cpp" />
     <ClCompile Include="Engine\PlatformWin32\Private\Win32Window.cpp" />
     <ClCompile Include="Engine\PlatformWin32\Private\WindowFactory.cpp" />
-    <ClCompile Include="Engine\Renderer\Private\D3D12Renderer.cpp" />
     <ClCompile Include="Engine\Renderer\Private\RenderFactory.cpp" />
     <ClCompile Include="Engine\Renderer\Private\Vertex.cpp" />
     <ClCompile Include="Engine\Physics\Private\PhysicsWorld.cpp" />
@@ -118,11 +118,13 @@
     <ClCompile Include="Engine\EngineFramework\Private\SceneObject.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="Engine\Core\Public\Debugger.h" />
+    <ClInclude Include="Engine\Renderer\Private\D3D12Backend.h" />
     <ClInclude Include="Engine\Renderer\Private\D3D12DeviceManager.h" />
     <ClInclude Include="Engine\Renderer\Private\D3D12MeshManager.h" />
     <ClInclude Include="Engine\Renderer\Private\D3D12Mesh.h" />
     <ClInclude Include="Engine\Renderer\Private\D3D12ResourceWrapper.h" />
-    <ClInclude Include="Engine\Core\Private\EngineHandles.h" />
+    <ClInclude Include="Engine\Core\Public\EngineHandles.h" />
     <ClInclude Include="Engine\Renderer\Private\D3D12ResourceManager.h" />
     <ClInclude Include="Engine\App\Private\Engine.h" />
     <ClInclude Include="Engine\App\Private\EngineContext.h" />
@@ -143,15 +145,15 @@
     <ClInclude Include="Engine\PlatformWin32\Private\Win32Window.h" />
     <ClInclude Include="Engine\PlatformWin32\Public\IWindow.h" />
     <ClInclude Include="Engine\PlatformWin32\Public\WindowFactory.h" />
-    <ClInclude Include="Engine\Renderer\Private\D3D12Renderer.h" />
     <ClInclude Include="Engine\Renderer\Private\RenderData.h" />
     <ClInclude Include="Engine\Renderer\Private\Vertex.h" />
+    <ClInclude Include="Engine\Renderer\Public\IMesh.h" />
     <ClInclude Include="Engine\Renderer\Public\IRenderer.h" />
+    <ClInclude Include="Engine\Renderer\Public\IResource.h" />
     <ClInclude Include="Engine\Renderer\Public\RenderFactory.h" />
     <ClInclude Include="Engine\Physics\Private\PhysicsWorld.h" />
     <ClInclude Include="Engine\EngineFramework\Private\SceneManager.h" />
     <ClInclude Include="Engine\EngineFramework\Private\SceneObject.h" />
-    <ClInclude Include="Engine\Core\Private\ManagerTemplate.h" />
   </ItemGroup>
   <ItemGroup>
     <FxCompile Include="Engine\Shaders\PixelShader.hlsl">

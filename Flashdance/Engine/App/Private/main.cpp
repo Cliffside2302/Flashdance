@@ -24,8 +24,6 @@ int WINAPI wWinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, PWSTR pCmdLine
 	params.platform.win32.pCmdLine = (void*)pCmdLine;
 	params.platform.win32.nCmdShow = nCmdShow;
 
-
-
 	engine->Initialize(params);
 
 	//Win32 Message Loop

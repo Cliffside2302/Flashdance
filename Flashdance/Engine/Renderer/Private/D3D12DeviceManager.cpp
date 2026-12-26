@@ -1,7 +1,10 @@
 #include "D3D12DeviceManager.h"
 
 void D3D12DeviceManager::Initialize()
-{}
+{
+	EnableDebugLayer();
+	CreateDevice();
+}
 
 void D3D12DeviceManager::CreateDevice()
 {
@@ -17,7 +20,7 @@ void D3D12DeviceManager::CreateDevice()
 		++adapterIndex;
 	}
 
-	hr = D3D12CreateDevice(adapters.at(0), D3D_FEATURE_LEVEL_1_0_CORE, IID_PPV_ARGS(&device));
+	hr = D3D12CreateDevice(adapters.at(0), D3D_FEATURE_LEVEL_11_0, IID_PPV_ARGS(&device));
 }
 
 void D3D12DeviceManager::EnableDebugLayer()

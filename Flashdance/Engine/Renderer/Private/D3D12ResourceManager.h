@@ -1,25 +1,28 @@
 #pragma once
 
 #include "D3D12ResourceWrapper.h"
-#include <Core\\Private\\EngineHandles.h>
+#include <Core\\Public\\EngineHandles.h>
+
+
+#include <Renderer\\Public\\IResource.h>
 
 // Handles resource management on the GPU side like loading, unloading, deleting and streaming
 // What is on the GPU? How much space available? Should it get deleted or is it still in use?
-class D3D12ResourceManager
+class D3D12ResourceManager : public IResource
 {
 	public:
-	void Initialize(ID3D12Device8* pDevice);
-	ResourceHandle CreateResource();
-	void EndFrame(); //Cleans up and releases flagged resources
-	void DestroyResource(ResourceHandle handle); //Flags resource to be destroyed - TODO: Use fences here
-	D3D12ResourceWrapper* Lookup(ResourceHandle handle); //Returns pointer to resource
+	virtual void Initialize() override;
+	virtual ResourceHandle CreateResource() override;
+	virtual void EndFrame() override; //Cleans up and releases flagged resources
+	virtual void DestroyResource(ResourceHandle handle) override; //Flags resource to be destroyed - TODO: Use fences here
 
-	//Moved here from D3D12Renderer
+	void AssignDevice(ID3D12Device8* in);
+	D3D12ResourceWrapper* Lookup(ResourceHandle handle); //Returns pointer to resource
 	void CopyDataToBuffer(void* src, SIZE_T size);
 
 	private:
+	ID3D12Device8* pDevice = nullptr;
 	HRESULT hr = S_OK;
-	ID3D12Device8* device = nullptr;
 	ID3D12Heap* resourceHeap;
 	ID3D12Heap* uploadHeap;
 

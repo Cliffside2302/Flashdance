@@ -1,8 +1,8 @@
 #include "D3D12MeshManager.h"
 
-void D3D12MeshManager::Initialize(ID3D12Device8* pDevice)
+void D3D12MeshManager::Initialize()
 {
-    CreateHeaps(pDevice);
+    CreateHeaps(this->pDevice);
 
     //TODO: Create Command lists for MeshManager to handle copies and streaming and/or readback
 }
@@ -38,6 +38,11 @@ D3D12Mesh* D3D12MeshManager::LookupMesh(MeshHandle handle)
     if ( handle.generation != handles.at(handle.index).generation ) return nullptr; //Handle is stale
 
     return &meshes.at(handle.index);
+}
+
+void D3D12MeshManager::AssignDevice(ID3D12Device8* pDevice)
+{
+    this->pDevice = pDevice;
 }
 
 void D3D12MeshManager::DestroyMesh(MeshHandle handle)

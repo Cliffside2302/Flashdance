@@ -1,22 +1,27 @@
 #pragma once
 
 #include <vector>
-#include <Core\\Private\\EngineHandles.h>
+#include <Core\\Public\\EngineHandles.h>
 #include "D3D12Mesh.h"
+
+#include <Renderer\\Public\\IMesh.h>
 
 
 
 //Find out wich D3D12 memebers are worth storing (Device maybe)
-class D3D12MeshManager
+class D3D12MeshManager : public IMesh
 {
 	public:
-	void Initialize(ID3D12Device8* pDevice);
-	MeshHandle CreateMesh();
+	virtual void Initialize() override;
+	virtual MeshHandle CreateMesh() override;
+	virtual void DestroyMesh(MeshHandle handle) override; //Flags resource to be destroyed - TODO: Use fences here
+	virtual void EndFrame() override; //Cleans up and releases flagged resources
+
 	D3D12Mesh* LookupMesh(MeshHandle handle); //Returns pointer to resource
-	void DestroyMesh(MeshHandle handle); //Flags resource to be destroyed - TODO: Use fences here
-	void EndFrame(); //Cleans up and releases flagged resources
+	void AssignDevice(ID3D12Device8* pDevice);
 
 	private:
+	ID3D12Device8* pDevice = nullptr;
 	HRESULT hr = S_OK;
 	ID3D12Heap* meshHeap = nullptr;
 	ID3D12Heap* uploadHeap = nullptr;

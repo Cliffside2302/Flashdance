@@ -6,9 +6,11 @@
 
 #include <vector>
 
-void D3D12Renderer::Initialize(ID3D12Device8* device, IWindow* pWindow)
+void D3D12Renderer::Initialize(IWindow& window)
 {
 	this->device = device;
+
+	CreateSwapChain(&window);
 
 	CreateRootSignatures();
 	CreateDescriptorHeaps();
@@ -21,42 +23,7 @@ void D3D12Renderer::Initialize(ID3D12Device8* device, IWindow* pWindow)
 	graphicsTimer.Start();
 }
 
-//Maybe leave swapChain owned by renderer
-void D3D12Renderer::CreateSwapChain(IWindow* pWindow)
-{
-	HWND windowHandle = static_cast<HWND>(pWindow->GetNativeWindowHandle().value);
 
-	IDXGIFactory7* factory;
-	HRESULT hr = CreateDXGIFactory2(DXGI_CREATE_FACTORY_DEBUG, IID_PPV_ARGS(&factory));
-	IDXGISwapChain1* tmp = nullptr;
-
-	DXGI_SWAP_CHAIN_DESC1 desc = { };
-	desc.BufferCount = 3;
-	desc.BufferUsage = DXGI_USAGE_RENDER_TARGET_OUTPUT;
-	desc.Flags = DXGI_SWAP_CHAIN_FLAG_ALLOW_TEARING;
-	desc.Format = DXGI_FORMAT_R8G8B8A8_UNORM;
-	desc.Height = 1080;
-	desc.Width = 1920;
-	desc.SampleDesc = { 1, 0 };
-	desc.Scaling = DXGI_SCALING_NONE;
-	desc.Stereo = FALSE;
-	desc.SwapEffect = DXGI_SWAP_EFFECT_FLIP_DISCARD;
-
-	//Create Swapchain
-	hr = factory->CreateSwapChainForHwnd(cmdQueue, this->window, &desc, nullptr, nullptr, &tmp);
-
-	//Turn swapChain1 into a swapChain4
-	hr = tmp->QueryInterface(IID_PPV_ARGS(&swapChain));
-
-
-	D3D12_CPU_DESCRIPTOR_HANDLE rtvHandle = renderTargetDescHeap->GetCPUDescriptorHandleForHeapStart();
-	for ( UINT i = 0; i < 3; ++i )
-	{
-		hr = swapChain->GetBuffer(i, IID_PPV_ARGS(&swapChainRTV[i]));
-		device->CreateRenderTargetView(swapChainRTV[i], nullptr, rtvHandle);
-		rtvHandle.ptr += device->GetDescriptorHandleIncrementSize(D3D12_DESCRIPTOR_HEAP_TYPE_RTV);
-	}
-}
 
 
 void D3D12Renderer::BeginFrame()
@@ -87,19 +54,12 @@ void D3D12Renderer::BeginFrame()
 
 void D3D12Renderer::Render(const RenderData& data)
 {
-
 	graphicsList->SetGraphicsRoot32BitConstants(0, 16, &data.wvpMatrix, 0);
-
-	D3D12_VERTEX_BUFFER_VIEW view; //TODO: make this process cleaner and less hard coded
-	view.BufferLocation = defaultBuffer->GetGPUVirtualAddress();
-	view.SizeInBytes = 72;
-	view.StrideInBytes = sizeof(VertexPos);
 
 
 	graphicsList->IASetPrimitiveTopology(D3D_PRIMITIVE_TOPOLOGY_TRIANGLELIST);
-	graphicsList->IASetVertexBuffers(0, 1, &view);
+	graphicsList->IASetVertexBuffers(0, 1, &data.vbView);
 	graphicsList->DrawInstanced(6, 1, 0, 0); //TODO: same here
-
 }
 
 void D3D12Renderer::EndFrame()
@@ -114,15 +74,10 @@ void D3D12Renderer::EndFrame()
 	hr = swapChain->Present(0, 0);
 }
 
-
-
 void D3D12Renderer::Shutdown()
 {
 	WaitForGPU();
 }
-
-
-
 
 void D3D12Renderer::WaitForGPU()
 {
@@ -136,9 +91,6 @@ void D3D12Renderer::WaitForGPU()
 		WaitForSingleObject(fenceEvent, 5000); //Wait max 1 second for frame to be completed
 	}
 }
-
-
-
 
 void D3D12Renderer::CreatePSOs()
 {
@@ -177,7 +129,6 @@ void D3D12Renderer::CreatePSOs()
 	hr = device->CreateGraphicsPipelineState(&desc, IID_PPV_ARGS(&pipelineState));
 }
 
-
 void D3D12Renderer::CreateFences()
 {
 	device->CreateFence(fenceValue, D3D12_FENCE_FLAGS::D3D12_FENCE_FLAG_NONE, IID_PPV_ARGS(&graphicsFence));
@@ -187,7 +138,6 @@ void D3D12Renderer::CreateFences()
 											FALSE,
 											nullptr); //Create a dummy Event Handle to wait on
 }
-
 
 void D3D12Renderer::CreateRootSignatures()
 {
@@ -251,7 +201,6 @@ void D3D12Renderer::CompileShaders()
 	hr = D3DCompileFromFile(psPath.c_str(), nullptr, nullptr, "main", "ps_5_1", 0, 0, &pixelShaderBlobs, nullptr);
 }
 
-
 void D3D12Renderer::CreateDescriptorHeaps()
 {
 	D3D12_DESCRIPTOR_HEAP_DESC desc;
@@ -267,7 +216,6 @@ void D3D12Renderer::CreateCommandLists()
 {
 	device->CreateCommandList1(NULL, D3D12_COMMAND_LIST_TYPE_DIRECT, D3D12_COMMAND_LIST_FLAG_NONE, IID_PPV_ARGS(&graphicsList));
 }
-
 
 void D3D12Renderer::CreateCommandQueues()
 {

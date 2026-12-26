@@ -39,3 +39,13 @@ void D3D12Mesh::CreateBuffers(ID3D12Device* device, ID3D12Heap* heap)
 	//	CopyDataToBuffer(floor, sizeof(floor));
 	//}
 }
+
+D3D12_VERTEX_BUFFER_VIEW D3D12Mesh::GetVBView()
+{
+	D3D12_VERTEX_BUFFER_VIEW view; //TODO: make this process cleaner and less hard coded
+	view.BufferLocation = vertexBuffer->GetGPUVirtualAddress();
+	view.SizeInBytes = 72;
+	view.StrideInBytes = 12;
+
+	return view;
+}

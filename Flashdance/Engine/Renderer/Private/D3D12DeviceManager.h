@@ -16,8 +16,8 @@ class D3D12DeviceManager
 {
 	public:
 	void Initialize();
-	void CreateDevice();
 	ID3D12Device8* GetDevice();
+
 
 	private:
 	HRESULT hr = S_OK;
@@ -25,9 +25,9 @@ class D3D12DeviceManager
 	ID3D12Debug6* debug = nullptr;
 	ID3D12Device8* device = nullptr;
 
-
 	private:
 	void EnableDebugLayer();
+	void CreateDevice();
 
 
 };

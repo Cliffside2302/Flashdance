@@ -21,9 +21,6 @@
     <ClCompile Include="Engine\PlatformWin32\Private\Win32Window.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="Engine\Renderer\Private\D3D12Renderer.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
     <ClCompile Include="Engine\Renderer\Private\RenderFactory.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
@@ -87,12 +84,12 @@
     <ClCompile Include="Engine\Renderer\Private\D3D12DeviceManager.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="Engine\Renderer\Private\D3D12Backend.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Engine\PlatformWin32\Private\Win32Window.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="Engine\Renderer\Private\D3D12Renderer.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="Engine\Renderer\Public\IRenderer.h">
@@ -173,7 +170,7 @@
     <ClInclude Include="Engine\Renderer\Private\D3D12ResourceManager.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="Engine\Core\Private\EngineHandles.h">
+    <ClInclude Include="Engine\Core\Public\EngineHandles.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="Engine\Renderer\Private\D3D12ResourceWrapper.h">
@@ -185,10 +182,19 @@
     <ClInclude Include="Engine\Renderer\Private\D3D12MeshManager.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="Engine\Core\Private\ManagerTemplate.h">
+    <ClInclude Include="Engine\Renderer\Private\D3D12DeviceManager.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="Engine\Renderer\Private\D3D12DeviceManager.h">
+    <ClInclude Include="Engine\Renderer\Private\D3D12Backend.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="Engine\Core\Public\Debugger.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="Engine\Renderer\Public\IMesh.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="Engine\Renderer\Public\IResource.h">
       <Filter>Header Files</Filter>
     </ClInclude>
   </ItemGroup>

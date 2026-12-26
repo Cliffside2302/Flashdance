@@ -60,20 +60,11 @@ void Flashdance::Initialize(EngineCreateParams& params)
 	//Create the default origin/Spawn
 	CreateDefaultScene();
 
-	//Initialize graphics
-	meshManager = std::make_unique<D3D12MeshManager>();
-	resourceManager = std::make_unique<D3D12ResourceManager>();
-	deviceManager = std::make_unique<D3D12DeviceManager>();
-	
-	deviceManager->Initialize();
-	deviceManager->CreateDevice();
-	meshManager->Initialize(deviceManager->GetDevice());
-	resourceManager->Initialize(deviceManager->GetDevice());
 
 	// Renderer Module
 	this->renderer = RendererFactory::Create();
-	//Initialize Render
-	renderer->Initialize(deviceManager->GetDevice(), window.get());
+	renderer->Initialize(*window);
+
 }
 
 void Flashdance::Update()
@@ -115,15 +106,15 @@ void Flashdance::Update()
 
 	}
 
+	IMesh & meshManager = renderer->Mesh();
+	MeshHandle mesh1 = meshManager.CreateMesh();
 
 	//Do render work with gathered data (POD)
 	DirectX::XMMATRIX wvp = playerController->camera.GetViewProjMatrix();
-	RenderData data = { .wvpMatrix = wvp };
+	RenderData data = { .wvpMatrix = wvp, .vbView = { }/*Pass MeshHandles into here*/ };
+	renderer->Render(data); 
 
-	renderer->BeginFrame();
-	renderer->Render(data);
-	renderer->EndFrame();
-
+	//renderer->Render(data);
 
 	//Print FRAMES PER SECOND and/or GPU TIME
 	//TODO: make this a method and create a CLOCK class (similar to TIMER) that gives me a bool() operator overload if the tickrate is matched

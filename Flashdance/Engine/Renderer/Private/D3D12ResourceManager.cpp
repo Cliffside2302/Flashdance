@@ -1,8 +1,7 @@
 #include "D3D12ResourceManager.h"
 
-void D3D12ResourceManager::Initialize(ID3D12Device8* pDevice)
+void D3D12ResourceManager::Initialize()
 {
-    this->device = device;
     CreateHeaps();
 
 
@@ -47,6 +46,11 @@ void D3D12ResourceManager::DestroyResource(ResourceHandle handle)
     //TODO: give error
 }
 
+void D3D12ResourceManager::AssignDevice(ID3D12Device8* in)
+{
+    this->pDevice = in;
+}
+
 D3D12ResourceWrapper* D3D12ResourceManager::Lookup(ResourceHandle handle)
 {
     //Check handle is valid and not out of bounds
@@ -63,13 +67,14 @@ void D3D12ResourceManager::CreateHeaps()
     CreateUploadHeap(1'000'000);
 
     D3D12_HEAP_DESC defaultHeapDesc = CD3DX12_HEAP_DESC(512'000, D3D12_HEAP_TYPE_DEFAULT);
-    hr = device->CreateHeap(&defaultHeapDesc, IID_PPV_ARGS(&resourceHeap));
+    hr = pDevice->CreateHeap(&defaultHeapDesc, IID_PPV_ARGS(&resourceHeap));
 }
 
 void D3D12ResourceManager::CreateUploadHeap(SIZE_T sizeInBytes)
 {
     D3D12_HEAP_DESC uploadHeapDesc = CD3DX12_HEAP_DESC(sizeInBytes, D3D12_HEAP_TYPE_UPLOAD);
-    hr = device->CreateHeap(&uploadHeapDesc, IID_PPV_ARGS(&uploadHeap));
+
+    hr = pDevice->CreateHeap(&uploadHeapDesc, IID_PPV_ARGS(&uploadHeap));
 }
 
 void D3D12ResourceManager::CopyDataToBuffer(void* src, SIZE_T size)
@@ -87,7 +92,7 @@ void D3D12ResourceManager::CopyDataToBuffer(void* src, SIZE_T size)
         ID3D12Resource2* uploadBuffer = nullptr;
 
         D3D12_RESOURCE_DESC uploadBufferDesc = CD3DX12_RESOURCE_DESC::Buffer(size);
-        hr = device->CreatePlacedResource(uploadHeap, 0, &uploadBufferDesc, D3D12_RESOURCE_STATE_COMMON, nullptr, IID_PPV_ARGS(&uploadBuffer));
+        hr = pDevice->CreatePlacedResource(uploadHeap, 0, &uploadBufferDesc, D3D12_RESOURCE_STATE_COMMON, nullptr, IID_PPV_ARGS(&uploadBuffer));
 
         //Copy data to upload buffer
         void* pDest = nullptr;

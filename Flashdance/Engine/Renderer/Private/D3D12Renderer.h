@@ -20,15 +20,18 @@
 // Not a single resource or heap or fence should reside in D3D12Renderer
 class D3D12Renderer : public IRenderer
 {
-	public:
-	virtual void Initialize(ID3D12Device8* device, IWindow* pWindow) override;
-	virtual void Shutdown() override;
+public:
+	virtual void Initialize(IWindow& window) override;
+	 
 
-	virtual void BeginFrame() override; //Frame prep - bind resources and query manager for handles
-	virtual void EndFrame() override; //Cleanup and present 
+	virtual void Shutdown() override;
 	virtual void Render(const RenderData& data) override; //Execute draw Calls
 
-	private: //constants
+
+private:
+	void BeginFrame(); //Frame prep - bind resources and query manager for handles
+	void EndFrame(); //Cleanup and present 
+private: //constants
 	HWND window; //associated HWND
 	HRESULT hr = S_OK;
 	ID3D12Device8* device = nullptr;
