@@ -11,7 +11,6 @@
 class TransformationBase
 {
 	public:
-
 	void SetPosition(const DirectX::XMVECTOR& pos);
 	void SetPosition(const DirectX::XMFLOAT3& position);
 	void SetPosition(float x, float y, float z);

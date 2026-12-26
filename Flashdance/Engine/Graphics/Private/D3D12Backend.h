@@ -2,7 +2,7 @@
 
 #include <Graphics\\Public\\IGraphicsBackend.h>
 
-#include <App\\Public\\IWindow.h>
+#include <Window\\Public\\IWindow.h>
 #include <Core\\Public\\RenderData.h>
 #include <wrl\\client.h>
 

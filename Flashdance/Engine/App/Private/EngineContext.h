@@ -1,7 +1,7 @@
 #pragma once
 
 
-#include <App\\Public\\IWindow.h>
+#include <Window\\Public\\IWindow.h>
 #include <Input\\Public\\IInputSink.h>
 
 

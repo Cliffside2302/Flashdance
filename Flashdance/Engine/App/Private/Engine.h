@@ -4,8 +4,8 @@
 #include <App\\Public\\IEngine.h>
 
 //Render
-#include <App\\Public\\IWindow.h>
-#include <App\\Private\\WindowFactory.h>
+#include <Window\\Public\\IWindow.h>
+#include <Window\\Private\\WindowFactory.h>
 #include <Graphics\\Public\\IGraphicsBackend.h>
 #include <Graphics\\Public\\RenderFactory.h>
 
@@ -15,7 +15,7 @@
 
 //Misc
 #include <App\\Private\\EngineContext.h> //For Callback CreateStruct
-#include <Core\\Public\\Timer.h>
+#include <Core\\Private\\Timer.h>
 #include <Core\\Public\\Vertex.h>
 
 //Framework

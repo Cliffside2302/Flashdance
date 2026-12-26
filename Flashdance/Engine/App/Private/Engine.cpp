@@ -144,14 +144,15 @@ void Flashdance::Update()
 
 }
 
-
 void Flashdance::Shutdown()
 {
+	physicsWorld->Shutdown();
 	graphics->Shutdown();
 }
 
 void Flashdance::CreateDefaultScene()
 {
+	//TODO: import vertex data stream here for meshes
 	VertexPos floor[] = {
 		{ 100.0f,  0.0f, 100.0f },
 		{ 100.0f, 0.0f, -100.0f },

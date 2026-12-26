@@ -18,10 +18,10 @@
     <ClCompile Include="Engine\App\Private\main.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="Engine\PlatformWin32\Private\Win32Window.cpp">
+    <ClCompile Include="Engine\Window\Private\Win32Window.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="Engine\App\Private\WindowFactory.cpp">
+    <ClCompile Include="Engine\Window\Private\WindowFactory.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="Engine\Input\Private\InputAdapter.cpp">
@@ -89,19 +89,19 @@
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="Engine\PlatformWin32\Private\Win32Window.h">
+    <ClInclude Include="Engine\Window\Private\Win32Window.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="Engine\Graphics\Public\IGraphicsBackend.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="Engine\App\Public\IWindow.h">
+    <ClInclude Include="Engine\Window\Public\IWindow.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="Engine\Graphics\Public\RenderFactory.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="Engine\App\Private\WindowFactory.h">
+    <ClInclude Include="Engine\Window\Private\WindowFactory.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="Engine\Input\Private\InputManager.h">
@@ -110,7 +110,7 @@
     <ClInclude Include="Engine\Input\Private\InputAdapter.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="Engine\Core\Public\Logger.h">
+    <ClInclude Include="Engine\Core\Private\Logger.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="Engine\EngineFramework\Private\PlayerController.h">
@@ -137,7 +137,7 @@
     <ClInclude Include="Engine\App\Public\CreateParams.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="Engine\Core\Public\Timer.h">
+    <ClInclude Include="Engine\Core\Private\Timer.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="Engine\EngineFramework\Private\TransformBase.h">

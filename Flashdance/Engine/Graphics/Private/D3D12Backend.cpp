@@ -4,16 +4,15 @@ void D3D12Backend::Initialize(IWindow& window)
 {
 	this->deviceManager.Initialize();
 
-	ID3D12Device8* pDevice = deviceManager.GetDevice();
+	ID3D12Device10* pDevice = deviceManager.GetDevice();
 
 	meshManager = std::make_unique<D3D12MeshManager>();
 	resourceManager = std::make_unique<D3D12ResourceManager>();
 	renderer = std::make_unique<D3D12Renderer>();
 
-	ID3D12Device10* device = deviceManager.GetDevice();
-	meshManager->Initialize(device);
-	resourceManager->Initialize(device);
-	renderer->Initialize(device, window, meshManager.get());
+	meshManager->Initialize(pDevice);
+	resourceManager->Initialize(pDevice);
+	renderer->Initialize(pDevice, window, meshManager.get());
 }
 
 void D3D12Backend::Render(const RenderData& renderData)
@@ -24,7 +23,9 @@ void D3D12Backend::Render(const RenderData& renderData)
 
 void D3D12Backend::Shutdown()
 {
-
+	//Destroy every Mesh Object and every resource
+	//Wait for every piece of GPU work to be finished and then release subsystems
+	this->renderer->Shutdown();
 }
 
 

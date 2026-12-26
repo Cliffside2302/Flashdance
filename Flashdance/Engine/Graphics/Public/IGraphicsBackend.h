@@ -1,6 +1,6 @@
 #pragma once
 
-#include <App\\Public\\IWindow.h>
+#include <Window\\Public\\IWindow.h>
 #include <Core\\Public\\EngineHandles.h>
 #include <Graphics\\Public\\IMesh.h>
 #include <Graphics\\Public\\IResource.h>
@@ -23,5 +23,4 @@ class IGraphicsBackend
 	//Hand out interfaces to subsystems. TODO: Make them RETURN interfaces aswell
 	virtual IMesh& Mesh() = 0;
 	virtual IResource& Resources() = 0;
-
 };

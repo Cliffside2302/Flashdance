@@ -13,7 +13,7 @@ MeshHandle D3D12MeshManager::CreateMesh(void* data, unsigned int count, unsigned
     std::uint32_t buffersize = count * stride;
 
     D3D12Mesh mesh = D3D12Mesh();
-    Microsoft::WRL::ComPtr<ID3D12Resource2> resource;
+    Microsoft::WRL::ComPtr<ID3D12Resource2> resource = nullptr;
     D3D12_HEAP_PROPERTIES heapProps = CD3DX12_HEAP_PROPERTIES(D3D12_HEAP_TYPE_UPLOAD);
     D3D12_RESOURCE_DESC resourceDesc = CD3DX12_RESOURCE_DESC::Buffer(buffersize);
     hr = pDevice->CreateCommittedResource(&heapProps,

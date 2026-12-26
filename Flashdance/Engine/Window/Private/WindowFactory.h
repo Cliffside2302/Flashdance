@@ -1,6 +1,6 @@
 #pragma once
 
-#include <App\\Public\\IWindow.h>
+#include <Window\\Public\\IWindow.h>
 #include <memory>
 
 namespace WindowFactory

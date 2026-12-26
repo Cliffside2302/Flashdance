@@ -5,7 +5,6 @@ const DirectX::XMVECTOR TransformationBase::GLOBAL_Y = DirectX::XMVectorSet(0.0f
 const DirectX::XMVECTOR TransformationBase::GLOBAL_Z = DirectX::XMVectorSet(0.0f, 0.0f, 1.0f, 0.0f);
 
 
-
 void TransformationBase::SetPosition(const DirectX::XMFLOAT3& position)
 {
     this->pos = position;
@@ -69,6 +68,17 @@ void TransformationBase::AdjustPositionLocal(float x, float y, float z)
     DirectX::XMStoreFloat3(&this->pos, this->posVec);
 
     this->UpdateMatrices();
+}
+
+void TransformationBase::AdjustPositionLocal(const DirectX::XMFLOAT3 dpos)
+{
+    this->AdjustPositionLocal(dpos.x, dpos.y, dpos.z);
+}
+
+void TransformationBase::AdjustPositionLocal(const DirectX::XMVECTOR & dpos)
+{
+    DirectX::XMVectorAdd(this->posVec, dpos);
+    DirectX::XMStoreFloat3(&this->pos, this->posVec);
 }
 
 void TransformationBase::SetRotation(const DirectX::XMVECTOR& rotQuaternion)
@@ -139,8 +149,8 @@ void TransformationBase::AdjustScale(float x, float y, float z)
 void TransformationBase::AdjustScaleLocal(float x, float y, float z)
 {
 
-}
 
+}
 
 const DirectX::XMFLOAT3& TransformationBase::GetPosition() const
 {
@@ -152,7 +162,6 @@ const DirectX::XMVECTOR& TransformationBase::GetPositionVec() const
     return this->posVec;
 }
 
-
 const DirectX::XMVECTOR& TransformationBase::GetRotation() const
 {
     return this->quatRot;
@@ -163,7 +172,6 @@ const DirectX::XMMATRIX TransformationBase::GetRotationMatrix() const
     const DirectX::XMMATRIX result = DirectX::XMMatrixRotationQuaternion(this->quatRot);
     return result;
 }
-
 
 void TransformationBase::UpdateLocalTransforms()
 {

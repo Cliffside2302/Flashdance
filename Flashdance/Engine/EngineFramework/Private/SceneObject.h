@@ -17,8 +17,8 @@
 struct SceneObject
 {
 	public:
-	void Initialize();
-	void Destroy(); //Call components destroy methods
+	//void Initialize();
+	//void Destroy(); //Call components destroy methods
 
 	bool requestDestroy = false;
 

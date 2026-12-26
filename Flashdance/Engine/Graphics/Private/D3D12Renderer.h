@@ -6,13 +6,14 @@
 #include <dxgi1_6.h>
 #include <d3dcompiler.h>
 #include <DirectXMath.h>
-
-#include <App\\Public\\IWindow.h>
-#include <Core\\Public\\RenderData.h>
-#include <Graphics\\Private\\D3D12MeshManager.h>
-#include <Core\\Public\\Timer.h>
 #include <wrl\\client.h>
 
+#include <Core\\Public\\RenderData.h>
+#include <Window\\Public\\IWindow.h>
+#include <Core\\Private\\Timer.h>
+#include <Graphics\\Private\\D3D12MeshManager.h>
+
+static const FLOAT worldBackground[4] = { 0.2f, 0.2f, 0.4f, 0.4f };
 
 // Handles all the draw calls and resource binding
 // Queries Resource Manager for resources it needs and asks
@@ -39,7 +40,6 @@ private: //constants
 	Microsoft::WRL::ComPtr<IDXGISwapChain4> swapChain = nullptr;
 	Microsoft::WRL::ComPtr<ID3D12Resource2> swapChainRTV[3] = { };
 
-	FLOAT clearColor[4] = { 1.0f, 0.5, 1.0f, 1.0f };
 	UINT currentFrame;
 	D3D12_VIEWPORT viewport{ .TopLeftX = 0, .TopLeftY = 0, .Width = 1920, .Height = 1080, .MinDepth = 0.01f, .MaxDepth = 1.0f };
 	D3D12_RECT scissorRect{ .left = 0, .top = 0, .right = 1920, .bottom = 1080 };

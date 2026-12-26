@@ -23,6 +23,5 @@ class IWindow
 
 	virtual void SetInputSink(IInputSink* sink) = 0;
 
-	// Views the InputAdapter as an InputSink
-	IInputSink* inputSink = nullptr;
+
 };

@@ -28,17 +28,19 @@ int WINAPI wWinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, PWSTR pCmdLine
 
 	//Win32 Message Loop
 	MSG msg = { };
-	while ( msg.message != WM_QUIT )
+	bool running = true;
+	while ( running )
 	{
 		while ( PeekMessageW(&msg, NULL, 0, 0, PM_NOREMOVE) != 0 )
 		{
 			GetMessage(&msg, NULL, 0, 0);
+			if ( msg.message == WM_QUIT ) running = false;
+
 			TranslateMessage(&msg);
 			DispatchMessage(&msg);
 		}
 		engine->Update(); //I think after the window closes and WM_QUIT gets called, the engine still updates ONE LAST TIME. TODO: find this out
 	}
-
 	engine->Shutdown();
 
 	return 0;

@@ -16,7 +16,7 @@ ObjectHandle SceneManager::CreateObject()
         handles.push_back(ObjectHandle(ind, gen)); //add Handle to handle collection
     }
     else
-    {
+    { 
         ind = freeSlots.back(); //keeps number of freed up slots in vector of SceneObjects
         freeSlots.pop_back(); //take free slot out
         objectCollection.at(ind) = SceneObject(); //Create new object in free Slot

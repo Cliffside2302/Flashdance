@@ -113,8 +113,8 @@
     <ClCompile Include="Engine\Input\Private\InputManager.cpp" />
     <ClCompile Include="Engine\Input\Private\InputAdapter.cpp" />
     <ClCompile Include="Engine\Physics\Private\RigidBody.cpp" />
-    <ClCompile Include="Engine\PlatformWin32\Private\Win32Window.cpp" />
-    <ClCompile Include="Engine\App\Private\WindowFactory.cpp" />
+    <ClCompile Include="Engine\Window\Private\Win32Window.cpp" />
+    <ClCompile Include="Engine\Window\Private\WindowFactory.cpp" />
     <ClCompile Include="Engine\Core\Private\Vertex.cpp" />
     <ClCompile Include="Engine\Physics\Private\PhysicsWorld.cpp" />
     <ClCompile Include="Engine\EngineFramework\Private\SceneManager.cpp" />
@@ -135,8 +135,8 @@
     <ClInclude Include="Engine\App\Public\CreateParams.h" />
     <ClInclude Include="Engine\App\Public\EngineFactory.h" />
     <ClInclude Include="Engine\App\Public\IEngine.h" />
-    <ClInclude Include="Engine\Core\Public\Logger.h" />
-    <ClInclude Include="Engine\Core\Public\Timer.h" />
+    <ClInclude Include="Engine\Core\Private\Logger.h" />
+    <ClInclude Include="Engine\Core\Private\Timer.h" />
     <ClInclude Include="Engine\EngineFramework\Private\Camera.h" />
     <ClInclude Include="Engine\EngineFramework\Private\PlayerController.h" />
     <ClInclude Include="Engine\EngineFramework\Private\TransformBase.h" />
@@ -146,9 +146,9 @@
     <ClInclude Include="Engine\Input\Public\IInputSink.h" />
     <ClInclude Include="Engine\Input\Public\InputEvent.h" />
     <ClInclude Include="Engine\Physics\Private\RigidBody.h" />
-    <ClInclude Include="Engine\PlatformWin32\Private\Win32Window.h" />
-    <ClInclude Include="Engine\App\Public\IWindow.h" />
-    <ClInclude Include="Engine\App\Private\WindowFactory.h" />
+    <ClInclude Include="Engine\Window\Private\Win32Window.h" />
+    <ClInclude Include="Engine\Window\Public\IWindow.h" />
+    <ClInclude Include="Engine\Window\Private\WindowFactory.h" />
     <ClInclude Include="Engine\Core\Public\RenderData.h" />
     <ClInclude Include="Engine\Core\Public\Vertex.h" />
     <ClInclude Include="Engine\Graphics\Public\IMesh.h" />

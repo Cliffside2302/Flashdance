@@ -1,10 +1,10 @@
 #include <Graphics\\Private\\D3D12Renderer.h>
-#include <PlatformWin32\\Private\\Win32Window.h>
 
-
-#include <Core\\Public\\Vertex.h>
 
 #include <vector>
+#include <Core\\Public\\Vertex.h>
+#include <Window\\Private\\Win32Window.h>
+
 
 void D3D12Renderer::Initialize(ID3D12Device10* pDevice, IWindow& window, D3D12MeshManager* meshManager)
 {
@@ -37,7 +37,7 @@ void D3D12Renderer::BeginFrame()
 	graphicsList->ResourceBarrier(1, &barrier);
 	graphicsList->SetGraphicsRootSignature(rootSignature);
 	graphicsList->SetPipelineState(pipelineState);
-	graphicsList->ClearRenderTargetView(rtvHandle, clearColor, 0, nullptr);
+	graphicsList->ClearRenderTargetView(rtvHandle, worldBackground, 0, nullptr);
 
 
 	graphicsList->RSSetViewports(1, &viewport);
@@ -204,8 +204,8 @@ void D3D12Renderer::CompileShaders()
 	std::wstring shaderPath = SOLUTION_DIR;
 
 
-	std::wstring vsPath = shaderPath + L"\Flashdance\\Engine\\Shaders\\VertexShader.hlsl";
-	std::wstring psPath = shaderPath + L"\Flashdance\\Engine\\Shaders\\PixelShader.hlsl";
+	std::wstring vsPath = shaderPath + L"\\Flashdance\\Engine\\Shaders\\VertexShader.hlsl";
+	std::wstring psPath = shaderPath + L"\\Flashdance\\Engine\\Shaders\\PixelShader.hlsl";
 
 	hr = D3DCompileFromFile(vsPath.c_str(), nullptr, nullptr, "main", "vs_5_1", 0, 0, &vertexShaderBlobs, nullptr);
 	hr = D3DCompileFromFile(psPath.c_str(), nullptr, nullptr, "main", "ps_5_1", 0, 0, &pixelShaderBlobs, nullptr);

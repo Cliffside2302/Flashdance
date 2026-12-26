@@ -1,4 +1,4 @@
-#include <Core\\Public\\Logger.h>
+#include <Core\\Private\\Logger.h>
 
 std::wstring Logger::outputFolder;
 std::wstring Logger::currentFile;

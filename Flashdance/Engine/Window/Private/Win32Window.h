@@ -1,12 +1,12 @@
 #pragma once
 
 
-#include <App\\Public\\IWindow.h>
+#include <Window\\Public\\IWindow.h>
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
 
-#include <Core\\Public\\Logger.h>
+#include <Core\\Private\\Logger.h>
 
 
 LRESULT CALLBACK MainWindowProc(HWND hwnd, UINT uMsg, WPARAM wParam, LPARAM lParam);
@@ -34,6 +34,8 @@ class Win32Window : public IWindow
 	void EnableRawInput();
 	void DisableRawInput();
 
+	// Views the InputAdapter as an InputSink
+	IInputSink* inputSink = nullptr;
 	HWND handle;
 };
 

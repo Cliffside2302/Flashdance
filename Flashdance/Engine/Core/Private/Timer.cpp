@@ -1,4 +1,4 @@
-#include <Core\\Public\\Timer.h>
+#include <Core\\Private\\Timer.h>
 
 bool Timer::Start( ) {
 	if ( !isRunning ) {

@@ -1,6 +1,4 @@
-#include <PlatformWin32\\Private\\Win32Window.h>
-
-
+#include <Window\\Private\\Win32Window.h>
 
 #include <Input\\Private\\InputAdapter.h>
 #include <Input\\Public\\InputEvent.h>
