@@ -6,10 +6,10 @@
 
 #include <vector>
 
-void D3D12Renderer::Initialize(ID3D12Device10* pDevice, IWindow& window)
+void D3D12Renderer::Initialize(ID3D12Device10* pDevice, IWindow& window, D3D12MeshManager* meshManager)
 {
 	this->device = pDevice;
-
+	this->meshManager = meshManager;
 
 	CreateRootSignatures();
 	CreateDescriptorHeaps();
@@ -22,9 +22,6 @@ void D3D12Renderer::Initialize(ID3D12Device10* pDevice, IWindow& window)
 	CreateSwapChain(window);
 	graphicsTimer.Start();
 }
-
-
-
 
 void D3D12Renderer::BeginFrame()
 {
@@ -46,21 +43,30 @@ void D3D12Renderer::BeginFrame()
 	graphicsList->RSSetViewports(1, &viewport);
 	graphicsList->RSSetScissorRects(1, &scissorRect);
 	graphicsList->OMSetRenderTargets(1, &rtvHandle, false, nullptr);
-
-
-
 }
-
 
 void D3D12Renderer::Render(const RenderData& data)
 {
-	//TODO: Lookup Mesh and extract its VB and IB
-	//graphicsList->SetGraphicsRoot32BitConstants(0, 16, &data.wvpMatrix, 0);
+	this->BeginFrame();
 
+	//TODO: Lookup Meshes and extract their VB and IB
+	D3D12Mesh* mesh1 = meshManager->LookupMesh(data.mesh);
+	if ( mesh1 == nullptr ) //nothing to draw
+	{
+		this->EndFrame();
+		return;
+	}
+
+	D3D12_VERTEX_BUFFER_VIEW view = mesh1->GetVBView();
+
+	graphicsList->SetGraphicsRoot32BitConstants(0, 16, &data.viewProjMatrix, 0);
 
 	graphicsList->IASetPrimitiveTopology(D3D_PRIMITIVE_TOPOLOGY_TRIANGLELIST);
-	//graphicsList->IASetVertexBuffers(0, 1, &data.mesh);
+	graphicsList->IASetVertexBuffers(0, 1, &view);
 	graphicsList->DrawInstanced(6, 1, 0, 0); //TODO: same here
+
+
+	this->EndFrame();
 }
 
 void D3D12Renderer::EndFrame()
@@ -78,6 +84,7 @@ void D3D12Renderer::EndFrame()
 void D3D12Renderer::Shutdown()
 {
 	WaitForGPU();
+	//Release everything
 }
 
 void D3D12Renderer::WaitForGPU()

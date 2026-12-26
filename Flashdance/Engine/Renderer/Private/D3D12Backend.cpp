@@ -13,7 +13,7 @@ void D3D12Backend::Initialize(IWindow& window)
 	ID3D12Device10* device = deviceManager.GetDevice();
 	meshManager->Initialize(device);
 	resourceManager->Initialize(device);
-	renderer->Initialize(device, window);
+	renderer->Initialize(device, window, meshManager.get());
 }
 
 void D3D12Backend::Render(const RenderData& renderData)

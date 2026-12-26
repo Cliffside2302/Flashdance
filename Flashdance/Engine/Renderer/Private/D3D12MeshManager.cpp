@@ -3,17 +3,34 @@
 void D3D12MeshManager::Initialize(ID3D12Device8* pDevice)
 {
     this->pDevice = pDevice;
-    CreateHeaps(this->pDevice);
 }
 
-MeshHandle D3D12MeshManager::CreateMesh()
+
+MeshHandle D3D12MeshManager::CreateMesh(void* data, unsigned int count, unsigned int stride)
 {
     std::uint32_t ind = 0;
     std::uint32_t gen = 0;
+    std::uint32_t buffersize = count * stride;
+
+    D3D12Mesh mesh = D3D12Mesh();
+    Microsoft::WRL::ComPtr<ID3D12Resource2> resource;
+    D3D12_HEAP_PROPERTIES heapProps = CD3DX12_HEAP_PROPERTIES(D3D12_HEAP_TYPE_UPLOAD);
+    D3D12_RESOURCE_DESC resourceDesc = CD3DX12_RESOURCE_DESC::Buffer(buffersize);
+    hr = pDevice->CreateCommittedResource(&heapProps,
+                                     D3D12_HEAP_FLAG_ALLOW_ALL_BUFFERS_AND_TEXTURES,
+                                     &resourceDesc, D3D12_RESOURCE_STATE_GENERIC_READ,
+                                     nullptr, IID_PPV_ARGS(&resource));
+
+
+    void* pData = nullptr;
+    mesh.vertexBuffer = resource;
+    mesh.vertexBuffer->Map(0, 0, &pData);
+    memcpy(pData, data, buffersize);
+    mesh.vertexBuffer->Unmap(0, 0);
 
     if ( freeSlots.empty() )
     {
-        meshes.push_back(D3D12Mesh());
+        meshes.push_back(mesh);
         ind = meshes.size() - 1;
         gen = 1;
         handles.push_back(MeshHandle(ind, gen));
@@ -24,7 +41,7 @@ MeshHandle D3D12MeshManager::CreateMesh()
         freeSlots.pop_back();
         gen = handles.at(ind).generation;
 
-        meshes.at(ind) = D3D12Mesh();
+        meshes.at(ind) = mesh;
     }
 
     return MeshHandle{ .index = ind, .generation = gen };
@@ -60,17 +77,3 @@ void D3D12MeshManager::EndFrame()
     }
 }
 
-void D3D12MeshManager::CreateHeaps(ID3D12Device8* pDevice)
-{
-    if ( meshHeap ) uploadHeap->Release();
-
-    //Required method inputs:
-    SIZE_T sizeInBytes = 0;
-
-
-    D3D12_HEAP_DESC uploadHeapDesc = CD3DX12_HEAP_DESC(sizeInBytes, D3D12_HEAP_TYPE_UPLOAD);
-    hr = pDevice->CreateHeap(&uploadHeapDesc, IID_PPV_ARGS(&uploadHeap));
-
-    D3D12_HEAP_DESC defaultHeapDesc = CD3DX12_HEAP_DESC(512'000, D3D12_HEAP_TYPE_DEFAULT);
-    hr = pDevice->CreateHeap(&defaultHeapDesc, IID_PPV_ARGS(&meshHeap));
-}

@@ -11,8 +11,6 @@ void Flashdance::Initialize(EngineCreateParams& params)
 	// Platform Module (Win or Linux)
 	this->window = WindowFactory::Create();
 
-
-
 	//Input Manager Module (Converts keyBuffers to game Actions)
 	this->inputManager = std::make_unique<InputManager>();
 	inputManager->Initialize(); //InputAdapter gets deleted here cause it was moved to belong to inputManager
@@ -109,7 +107,7 @@ void Flashdance::Update()
 
 	//Do render work with gathered data (POD)
 	DirectX::XMMATRIX vpMat = playerController->camera.GetViewProjMatrix();
-	RenderData data = { .viewProjMatrix = vpMat, .mesh = MeshHandle() }; //TODO: create a mesh here
+	RenderData data = { .viewProjMatrix = vpMat, .mesh = this->mesh }; //TODO: create a mesh here
 	graphics->Render(data); 
 
 	//Print FRAMES PER SECOND and/or GPU TIME
@@ -143,12 +141,6 @@ void Flashdance::Update()
 		physicsTimer->Restart();
 	}
 
-	ObjectHandle h = sceneManager->CreateObject();
-	SceneObject* p = this->sceneManager->LookupHandle(h);
-	sceneManager->DestroyObject(h);
-	p = this->sceneManager->LookupHandle(h);
-	sceneManager->EndFrame();
-	p = this->sceneManager->LookupHandle(h);
 
 }
 
@@ -160,8 +152,19 @@ void Flashdance::Shutdown()
 
 void Flashdance::CreateDefaultScene()
 {
+	VertexPos floor[] = {
+		{ 100.0f,  0.0f, 100.0f },
+		{ 100.0f, 0.0f, -100.0f },
+		{ -100.0f, 0.0f, 100.0f },
+		
+		{ -100.0f, 0.0f, 100.0f },
+		{ 100.0f, 0.0f, -100.0f },
+		{ -100.0f, 0.0f, -100.0f },
+	};
+
 	IMesh& meshManager = graphics->Mesh();
-	MeshHandle mesh1 = meshManager.CreateMesh();
+
+	this->mesh = meshManager.CreateMesh(floor, _countof(floor), sizeof(VertexPos));
 
 	physicsWorld->AddRigidBody(playerController->GetPhysicsComponent());
 }

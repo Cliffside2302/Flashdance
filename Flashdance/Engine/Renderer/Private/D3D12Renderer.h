@@ -9,6 +9,7 @@
 
 #include <PlatformWin32\\Public\\IWindow.h>
 #include <Renderer\\Private\\RenderData.h>
+#include <Renderer\\Private\\D3D12MeshManager.h>
 #include <Core\\Public\\Timer.h>
 #include <wrl\\client.h>
 
@@ -20,7 +21,7 @@
 class D3D12Renderer
 {
 public:
-	void Initialize(ID3D12Device10* pDevice, IWindow& window);
+	void Initialize(ID3D12Device10* pDevice, IWindow& window, D3D12MeshManager* meshManager); //Needs a reference to the meshmanager for Looking up Vertex Buffers
 	void Shutdown();
 	void Render(const RenderData& data); //Execute draw Calls
 
@@ -31,6 +32,7 @@ private: //constants
 	HWND window; //associated HWND
 	HRESULT hr = S_OK;
 	ID3D12Device8* device = nullptr;
+	D3D12MeshManager* meshManager = nullptr;
 	Microsoft::WRL::ComPtr<IDXGISwapChain4> swapChain = nullptr;
 	Microsoft::WRL::ComPtr<ID3D12Resource2> swapChainRTV[3] = { };
 
@@ -66,7 +68,6 @@ private: //constants
 	ID3D12Heap* defaultHeap;
 	ID3D12Resource2* defaultBuffer;
 
-
 	private:
 	void WaitForGPU();
 	void ResetCommandLists();
@@ -82,7 +83,6 @@ private: //constants
 	void CreateRootSignatures();
 	void CreateFences();
 	void CompileShaders();
-
 };
 
 

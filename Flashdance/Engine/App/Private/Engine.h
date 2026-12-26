@@ -41,10 +41,8 @@ public:
 	virtual void Shutdown();
 
 private:
-EngineContext currentContext = { };
-
+MeshHandle mesh = { };
 private:
-	//Working
 	//Interfaces
 	std::unique_ptr<IWindow> window = nullptr;
 	std::unique_ptr<IGraphicsBackend> graphics = nullptr;
@@ -57,12 +55,10 @@ private:
 	std::unique_ptr<Timer> frameTimer = nullptr;
 	std::unique_ptr<Timer> physicsTimer = nullptr;
 
-
-
-	//WIP
 	std::unique_ptr<PlayerController> playerController = nullptr;
 	std::unique_ptr<SceneManager> sceneManager = nullptr;
 
+	EngineContext currentContext = { };
 	void CreateDefaultScene();
 };
 
