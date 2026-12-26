@@ -11,14 +11,17 @@
 //Find out wich D3D12 memebers are worth storing (Device maybe)
 class D3D12MeshManager : public IMesh
 {
+	//Callable by Engine
 	public:
-	virtual void Initialize() override;
 	virtual MeshHandle CreateMesh() override;
 	virtual void DestroyMesh(MeshHandle handle) override; //Flags resource to be destroyed - TODO: Use fences here
-	virtual void EndFrame() override; //Cleans up and releases flagged resources
+
+	//D3D12 Implementation
+	public:
+	void Initialize(ID3D12Device8* pDevice);
+	void EndFrame(); //Cleans up and releases flagged resources
 
 	D3D12Mesh* LookupMesh(MeshHandle handle); //Returns pointer to resource
-	void AssignDevice(ID3D12Device8* pDevice);
 
 	private:
 	ID3D12Device8* pDevice = nullptr;

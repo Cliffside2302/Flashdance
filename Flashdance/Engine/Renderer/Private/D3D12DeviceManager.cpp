@@ -20,7 +20,11 @@ void D3D12DeviceManager::CreateDevice()
 		++adapterIndex;
 	}
 
-	hr = D3D12CreateDevice(adapters.at(0), D3D_FEATURE_LEVEL_11_0, IID_PPV_ARGS(&device));
+	ID3D12Device8* tmp = nullptr;
+	hr = D3D12CreateDevice(adapters.at(0), D3D_FEATURE_LEVEL_11_0, IID_PPV_ARGS(&tmp));
+
+	//Query D3D12Device16 Interface
+	hr = tmp->QueryInterface(IID_PPV_ARGS(&this->device));
 }
 
 void D3D12DeviceManager::EnableDebugLayer()
@@ -29,12 +33,9 @@ void D3D12DeviceManager::EnableDebugLayer()
 	debug->EnableDebugLayer();
 }
 
-
-
-
-ID3D12Device8* D3D12DeviceManager::GetDevice()
+ID3D12Device10* D3D12DeviceManager::GetDevice()
 {
-	return this->device;
+	return this->device.Get();
 }
 
 

@@ -6,7 +6,7 @@
 //Render
 #include <PlatformWin32\\Public\\IWindow.h>
 #include <PlatformWin32\\Public\\WindowFactory.h>
-#include <Renderer\\Public\\IRenderer.h>
+#include <Renderer\\Public\\IGraphicsBackend.h>
 #include <Renderer\\Public\\RenderFactory.h>
 
 //Input
@@ -47,7 +47,7 @@ private:
 	//Working
 	//Interfaces
 	std::unique_ptr<IWindow> window = nullptr;
-	std::unique_ptr<IRenderer> renderer = nullptr;
+	std::unique_ptr<IGraphicsBackend> graphics = nullptr;
 
 	//Concrete Types
 	std::unique_ptr<InputManager> inputManager = nullptr; //Should be a singleton anyway

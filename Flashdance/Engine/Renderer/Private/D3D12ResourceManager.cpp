@@ -1,11 +1,9 @@
 #include "D3D12ResourceManager.h"
 
-void D3D12ResourceManager::Initialize()
+void D3D12ResourceManager::Initialize(ID3D12Device8* pDevice)
 {
+    this->pDevice = pDevice;
     CreateHeaps();
-
-
-    //TODO: Create Command lists for MeshManager to handle copies and streaming and/or readback
 }
 
 ResourceHandle D3D12ResourceManager::CreateResource()
@@ -44,11 +42,6 @@ void D3D12ResourceManager::DestroyResource(ResourceHandle handle)
     if ( pResource ) pResource->Destroy();
 
     //TODO: give error
-}
-
-void D3D12ResourceManager::AssignDevice(ID3D12Device8* in)
-{
-    this->pDevice = in;
 }
 
 D3D12ResourceWrapper* D3D12ResourceManager::Lookup(ResourceHandle handle)

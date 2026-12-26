@@ -57,14 +57,13 @@ void Flashdance::Initialize(EngineCreateParams& params)
 
 	sceneManager->CreateObject();
 
+
+	// Graphics Module
+	this->graphics = GraphicsFactory::Create();
+	graphics->Initialize(*window);
+
 	//Create the default origin/Spawn
 	CreateDefaultScene();
-
-
-	// Renderer Module
-	this->renderer = RendererFactory::Create();
-	renderer->Initialize(*window);
-
 }
 
 void Flashdance::Update()
@@ -106,15 +105,12 @@ void Flashdance::Update()
 
 	}
 
-	IMesh & meshManager = renderer->Mesh();
-	MeshHandle mesh1 = meshManager.CreateMesh();
+
 
 	//Do render work with gathered data (POD)
-	DirectX::XMMATRIX wvp = playerController->camera.GetViewProjMatrix();
-	RenderData data = { .wvpMatrix = wvp, .vbView = { }/*Pass MeshHandles into here*/ };
-	renderer->Render(data); 
-
-	//renderer->Render(data);
+	DirectX::XMMATRIX vpMat = playerController->camera.GetViewProjMatrix();
+	RenderData data = { .viewProjMatrix = vpMat, .mesh = MeshHandle() }; //TODO: create a mesh here
+	graphics->Render(data); 
 
 	//Print FRAMES PER SECOND and/or GPU TIME
 	//TODO: make this a method and create a CLOCK class (similar to TIMER) that gives me a bool() operator overload if the tickrate is matched
@@ -159,11 +155,14 @@ void Flashdance::Update()
 
 void Flashdance::Shutdown()
 {
-	renderer->Shutdown();
+	graphics->Shutdown();
 }
 
 void Flashdance::CreateDefaultScene()
 {
+	IMesh& meshManager = graphics->Mesh();
+	MeshHandle mesh1 = meshManager.CreateMesh();
+
 	physicsWorld->AddRigidBody(playerController->GetPhysicsComponent());
 }
 

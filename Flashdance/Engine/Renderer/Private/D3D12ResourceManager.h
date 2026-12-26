@@ -10,15 +10,16 @@
 // What is on the GPU? How much space available? Should it get deleted or is it still in use?
 class D3D12ResourceManager : public IResource
 {
+	//Callable by the Engine
 	public:
-	virtual void Initialize() override;
 	virtual ResourceHandle CreateResource() override;
-	virtual void EndFrame() override; //Cleans up and releases flagged resources
 	virtual void DestroyResource(ResourceHandle handle) override; //Flags resource to be destroyed - TODO: Use fences here
 
-	void AssignDevice(ID3D12Device8* in);
-	D3D12ResourceWrapper* Lookup(ResourceHandle handle); //Returns pointer to resource
+
+	void Initialize(ID3D12Device8* pDevice);
+	void EndFrame(); //Cleans up and releases flagged resources
 	void CopyDataToBuffer(void* src, SIZE_T size);
+	D3D12ResourceWrapper* Lookup(ResourceHandle handle); //Returns pointer to resource
 
 	private:
 	ID3D12Device8* pDevice = nullptr;

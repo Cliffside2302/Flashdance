@@ -3,8 +3,8 @@
 
 
 //TODO: Make this a template so i can create different renderers for testing 
-std::unique_ptr<IRenderer> RendererFactory::Create()
+std::unique_ptr<IGraphicsBackend> GraphicsFactory::Create()
 {
-    std::unique_ptr<IRenderer> p = std::make_unique<D3D12Backend>();
+    std::unique_ptr<IGraphicsBackend> p = std::make_unique<D3D12Backend>();
     return p;
 }

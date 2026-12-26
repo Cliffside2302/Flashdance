@@ -1,10 +1,10 @@
 #pragma once
 
-#include <Renderer\\Public\\IRenderer.h>
+#include <Renderer\\Public\\IGraphicsBackend.h>
 #include <memory>
 
-namespace RendererFactory
+namespace GraphicsFactory
 {
-std::unique_ptr<IRenderer> Create();
+std::unique_ptr<IGraphicsBackend> Create();
 }
 

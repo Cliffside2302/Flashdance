@@ -6,11 +6,10 @@
 
 #include <vector>
 
-void D3D12Renderer::Initialize(IWindow& window)
+void D3D12Renderer::Initialize(ID3D12Device10* pDevice, IWindow& window)
 {
-	this->device = device;
+	this->device = pDevice;
 
-	CreateSwapChain(&window);
 
 	CreateRootSignatures();
 	CreateDescriptorHeaps();
@@ -20,6 +19,7 @@ void D3D12Renderer::Initialize(IWindow& window)
 	CreatePSOs();
 	CreateFences();
 
+	CreateSwapChain(window);
 	graphicsTimer.Start();
 }
 
@@ -30,12 +30,12 @@ void D3D12Renderer::BeginFrame()
 {
 	ResetCommandLists();
 	currentFrame = swapChain->GetCurrentBackBufferIndex();
-	
+
 	D3D12_CPU_DESCRIPTOR_HANDLE rtvHandle = renderTargetDescHeap->GetCPUDescriptorHandleForHeapStart();
 	rtvHandle.ptr += (SIZE_T)currentFrame * device->GetDescriptorHandleIncrementSize(D3D12_DESCRIPTOR_HEAP_TYPE_RTV);
 
-	D3D12_RESOURCE_BARRIER barrier  = CD3DX12_RESOURCE_BARRIER::Transition(swapChainRTV[currentFrame], D3D12_RESOURCE_STATE_COMMON, D3D12_RESOURCE_STATE_RENDER_TARGET);
-	
+	D3D12_RESOURCE_BARRIER barrier = CD3DX12_RESOURCE_BARRIER::Transition(swapChainRTV[currentFrame].Get(), D3D12_RESOURCE_STATE_COMMON, D3D12_RESOURCE_STATE_RENDER_TARGET);
+
 
 	graphicsList->ResourceBarrier(1, &barrier);
 	graphicsList->SetGraphicsRootSignature(rootSignature);
@@ -54,17 +54,18 @@ void D3D12Renderer::BeginFrame()
 
 void D3D12Renderer::Render(const RenderData& data)
 {
-	graphicsList->SetGraphicsRoot32BitConstants(0, 16, &data.wvpMatrix, 0);
+	//TODO: Lookup Mesh and extract its VB and IB
+	//graphicsList->SetGraphicsRoot32BitConstants(0, 16, &data.wvpMatrix, 0);
 
 
 	graphicsList->IASetPrimitiveTopology(D3D_PRIMITIVE_TOPOLOGY_TRIANGLELIST);
-	graphicsList->IASetVertexBuffers(0, 1, &data.vbView);
+	//graphicsList->IASetVertexBuffers(0, 1, &data.mesh);
 	graphicsList->DrawInstanced(6, 1, 0, 0); //TODO: same here
 }
 
 void D3D12Renderer::EndFrame()
 {
-	D3D12_RESOURCE_BARRIER barrier = CD3DX12_RESOURCE_BARRIER::Transition(swapChainRTV[currentFrame], D3D12_RESOURCE_STATE_RENDER_TARGET, D3D12_RESOURCE_STATE_PRESENT);
+	D3D12_RESOURCE_BARRIER barrier = CD3DX12_RESOURCE_BARRIER::Transition(swapChainRTV[currentFrame].Get(), D3D12_RESOURCE_STATE_RENDER_TARGET, D3D12_RESOURCE_STATE_PRESENT);
 	graphicsList->ResourceBarrier(1, &barrier);
 	graphicsList->Close();
 	ID3D12CommandList* lists[] = { graphicsList };
@@ -97,7 +98,7 @@ void D3D12Renderer::CreatePSOs()
 	CompileShaders();
 
 	D3D12_INPUT_ELEMENT_DESC pInputElements[] = {
-		{"POSITION", 0, DXGI_FORMAT_R32G32B32_FLOAT, 0, 0, D3D12_INPUT_CLASSIFICATION_PER_VERTEX_DATA, 0},
+		{ "POSITION", 0, DXGI_FORMAT_R32G32B32_FLOAT, 0, 0, D3D12_INPUT_CLASSIFICATION_PER_VERTEX_DATA, 0 },
 		//{"COLOR", 0, DXGI_FORMAT_R32G32B32A32_FLOAT, 0, D3D12_APPEND_ALIGNED_ELEMENT, D3D12_INPUT_CLASSIFICATION_PER_VERTEX_DATA, 0},
 	};
 
@@ -238,4 +239,40 @@ void D3D12Renderer::ResetCommandLists()
 {
 	commandAllocator->Reset();
 	graphicsList->Reset(commandAllocator, nullptr);
+}
+
+void D3D12Renderer::CreateSwapChain(IWindow& window)
+{
+	IDXGIFactory7* factory;
+	HRESULT hr = CreateDXGIFactory2(DXGI_CREATE_FACTORY_DEBUG, IID_PPV_ARGS(&factory));
+	IDXGISwapChain1* tmp = nullptr;
+
+	HWND handle = static_cast<HWND>(window.GetNativeWindowHandle().value);
+
+	DXGI_SWAP_CHAIN_DESC1 desc = { };
+	desc.BufferCount = 3;
+	desc.BufferUsage = DXGI_USAGE_RENDER_TARGET_OUTPUT;
+	desc.Flags = DXGI_SWAP_CHAIN_FLAG_ALLOW_TEARING;
+	desc.Format = DXGI_FORMAT_R8G8B8A8_UNORM;
+	desc.Height = 1080;
+	desc.Width = 1920;
+	desc.SampleDesc = { 1, 0 };
+	desc.Scaling = DXGI_SCALING_NONE;
+	desc.Stereo = FALSE;
+	desc.SwapEffect = DXGI_SWAP_EFFECT_FLIP_DISCARD;
+
+	//Create Swapchain
+	hr = factory->CreateSwapChainForHwnd(cmdQueue, handle, &desc, nullptr, nullptr, &tmp);
+
+	//Turn swapChain1 into a swapChain4
+	hr = tmp->QueryInterface(IID_PPV_ARGS(this->swapChain.GetAddressOf()));
+
+
+	D3D12_CPU_DESCRIPTOR_HANDLE rtvHandle = renderTargetDescHeap->GetCPUDescriptorHandleForHeapStart();
+	for ( UINT i = 0; i < 3; ++i )
+	{
+		hr = swapChain->GetBuffer(i, IID_PPV_ARGS(this->swapChainRTV[i].GetAddressOf()));
+		device->CreateRenderTargetView(this->swapChainRTV[i].Get(), nullptr, rtvHandle);
+		rtvHandle.ptr += device->GetDescriptorHandleIncrementSize(D3D12_DESCRIPTOR_HEAP_TYPE_RTV);
+	}
 }

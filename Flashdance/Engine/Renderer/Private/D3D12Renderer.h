@@ -7,26 +7,22 @@
 #include <d3dcompiler.h>
 #include <DirectXMath.h>
 
-#include <Renderer\\Public\\IRenderer.h>
+#include <PlatformWin32\\Public\\IWindow.h>
 #include <Renderer\\Private\\RenderData.h>
-
 #include <Core\\Public\\Timer.h>
-
+#include <wrl\\client.h>
 
 
 // Handles all the draw calls and resource binding
 // Queries Resource Manager for resources it needs and asks
 // What do i Draw? To what window? How? How often? With what resources bound?
 // Not a single resource or heap or fence should reside in D3D12Renderer
-class D3D12Renderer : public IRenderer
+class D3D12Renderer
 {
 public:
-	virtual void Initialize(IWindow& window) override;
-	 
-
-	virtual void Shutdown() override;
-	virtual void Render(const RenderData& data) override; //Execute draw Calls
-
+	void Initialize(ID3D12Device10* pDevice, IWindow& window);
+	void Shutdown();
+	void Render(const RenderData& data); //Execute draw Calls
 
 private:
 	void BeginFrame(); //Frame prep - bind resources and query manager for handles
@@ -35,8 +31,8 @@ private: //constants
 	HWND window; //associated HWND
 	HRESULT hr = S_OK;
 	ID3D12Device8* device = nullptr;
-	IDXGISwapChain4* swapChain = nullptr;
-	ID3D12Resource2* swapChainRTV[3] = { };
+	Microsoft::WRL::ComPtr<IDXGISwapChain4> swapChain = nullptr;
+	Microsoft::WRL::ComPtr<ID3D12Resource2> swapChainRTV[3] = { };
 
 	FLOAT clearColor[4] = { 1.0f, 0.5, 1.0f, 1.0f };
 	UINT currentFrame;
@@ -74,7 +70,7 @@ private: //constants
 	private:
 	void WaitForGPU();
 	void ResetCommandLists();
-	void CreateSwapChain(IWindow* pWindow);
+	void CreateSwapChain(IWindow& window);
 
 	//Create Graphics Pipeline
 	void CreateCommandAllocators();

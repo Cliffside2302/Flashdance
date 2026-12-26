@@ -1,11 +1,10 @@
 #pragma once
 
-
-
 #include <DirectXMath.h>
+#include <Core\\Public\\EngineHandles.h>
 
 struct RenderData
 {
-	DirectX::XMMATRIX wvpMatrix;
-	D3D12_VERTEX_BUFFER_VIEW vbView;
+	DirectX::XMMATRIX viewProjMatrix;
+	MeshHandle mesh;
 };

@@ -87,12 +87,15 @@
     <ClCompile Include="Engine\Renderer\Private\D3D12Backend.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="Engine\Renderer\Private\D3D12Renderer.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Engine\PlatformWin32\Private\Win32Window.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="Engine\Renderer\Public\IRenderer.h">
+    <ClInclude Include="Engine\Renderer\Public\IGraphicsBackend.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="Engine\PlatformWin32\Public\IWindow.h">
@@ -195,6 +198,9 @@
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="Engine\Renderer\Public\IResource.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="Engine\Renderer\Private\D3D12Renderer.h">
       <Filter>Header Files</Filter>
     </ClInclude>
   </ItemGroup>

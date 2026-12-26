@@ -9,7 +9,9 @@ static const HRDUMMY checkHR;
 
 HRESULT operator >> (HRESULT& hr, HRDUMMY dummy) {
 	if ( SUCCEEDED(hr) ) return hr;
+
 	Logger& log = Logger::GetInstance();
 	log.LogError(L"Hresult failed", SYSTEM_RENDERER);
 
+	return hr;
 }
