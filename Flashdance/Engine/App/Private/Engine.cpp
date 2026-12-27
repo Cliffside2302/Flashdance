@@ -22,15 +22,13 @@ void Flashdance::Initialize(EngineCreateParams& params)
 	//Setup internal timers
 	engineTimer = std::make_unique<Timer>(); //for physics, etc
 	frameTimer = std::make_unique<Timer>(); //for FPS counters
-	physicsTimer = std::make_unique<Timer>(); //For Physics
 	engineTimer->Start();
 	frameTimer->Start();
-	physicsTimer->Start();
 
 	//Initialize Physics World
 	physicsWorld = std::make_unique<PhysicsWorld>();
 	physicsWorld->Initialize();
-	physicsWorld->SetSpeedModifier(1.0f); //Default speed multiplier
+	physicsWorld->SetSpeedModifier(0.1f); //Default speed multiplier
 	physicsWorld->SetTickrate(60.0f); //How oftenper second Physics shoud update
 
 	// Graphics Module
@@ -57,23 +55,13 @@ void Flashdance::Update()
 	playerController->Update(currentInputState, dt);
 
 	EvaluateActionQueue();
+	UpdateWindowTitle();
+	physicsWorld->Update(dt); //Time since last update.
 
 	//Do render work with gathered data (POD)
 	DirectX::XMMATRIX vpMat = playerController->camera.GetViewProjMatrix();
 	RenderData data = { .viewProjMatrix = vpMat, .mesh = &meshes }; //TODO: create a mesh here
 	graphics->Render(data);
-
-	UpdateWindowTitle();
-
-	//timestep for physics is the time between physics update instances
-	float physicTarget = 1 / physicsWorld->GetTickrate();
-	float physicsTime = physicsTimer->GetSecondsElapsed();
-
-	if ( physicsTime > physicTarget )
-	{
-		physicsWorld->Update(physicsTime); //Time since last update
-		physicsTimer->Restart();
-	}
 }
 
 void Flashdance::Shutdown()
@@ -93,6 +81,8 @@ void Flashdance::OnMinimized()
 
 void Flashdance::CreateDefaultScene()
 {
+	IMesh& meshManager = graphics->Mesh();
+
 	//TODO: import vertex data stream here for meshes
 	VertexPos floor[] = {
 		{ 100.0f,  0.0f, 100.0f },
@@ -104,7 +94,6 @@ void Flashdance::CreateDefaultScene()
 		{ -100.0f, 0.0f, -100.0f },
 	};
 
-	IMesh& meshManager = graphics->Mesh();
 
 	this->meshes.push_back(meshManager.CreateMesh(floor, _countof(floor), sizeof(VertexPos)));
 
@@ -147,7 +136,8 @@ void Flashdance::UpdateWindowTitle()
 }
 
 void Flashdance::EvaluateActionQueue()
-{	//TODO: maybe make input polling also run only 40 times a second to save resources
+{
+	//TODO: maybe make input polling also run only 40 times a second to save resources
 	inputManager->UpdateInputState(); //Evaluate InputState
 	InputState& currentInputState = inputManager->GetCurrentInputState(); //Can become obsolete
 	std::queue<ActionEvent>& actionQueue = currentInputState.actionEvents;

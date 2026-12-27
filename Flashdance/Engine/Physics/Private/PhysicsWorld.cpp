@@ -1,20 +1,33 @@
 #include "PhysicsWorld.h"
 
+float PhysicsWorld::accumulatedUpdateTime;
+
 void PhysicsWorld::Initialize()
 {
-
+	physicsTimer.Start();
+	accumulatedUpdateTime = 0.0f;
 }
 
 void PhysicsWorld::Update(float dt)
 {
+	//timestep for physics is the time between physics update instances
+	float physicTarget = 1 / tickrate;
+	float physicsTime = physicsTimer.GetSecondsElapsed();
+	if ( physicsTime < physicTarget )
+	{
+		accumulatedUpdateTime += dt;
+		return;
+	}
+
 	for ( RigidBody* obj : objectCollection )
 	{
 		if ( obj->IsActive() )
 		{
-			ApplyGravity(obj, dt);
+			ApplyGravity(obj, accumulatedUpdateTime);
 		}
-
 	}
+	physicsTimer.Restart();
+	accumulatedUpdateTime = 0.0f;
 }
 
 void PhysicsWorld::AddRigidBody(RigidBody* newObject)

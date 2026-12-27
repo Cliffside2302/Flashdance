@@ -20,14 +20,12 @@ void D3D12Backend::Render(const RenderData& renderData)
 	this->renderer->Render(renderData);
 }
 
-
 void D3D12Backend::Shutdown()
 {
 	//Destroy every Mesh Object and every resource
 	//Wait for every piece of GPU work to be finished and then release subsystems
 	this->renderer->Shutdown();
 }
-
 
 IMesh& D3D12Backend::Mesh()
 {

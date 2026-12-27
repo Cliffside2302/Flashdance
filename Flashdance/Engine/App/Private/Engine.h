@@ -40,7 +40,6 @@ class Flashdance : public IEngine, public IWindowListener
 	virtual void OnMinimized() override;
 
 	private:
-
 	std::vector<MeshHandle> meshes = { };
 
 	private:
@@ -54,7 +53,6 @@ class Flashdance : public IEngine, public IWindowListener
 
 	std::unique_ptr<Timer> engineTimer = nullptr;
 	std::unique_ptr<Timer> frameTimer = nullptr;
-	std::unique_ptr<Timer> physicsTimer = nullptr;
 
 	std::unique_ptr<PlayerController> playerController = nullptr;
 	std::unique_ptr<SceneManager> sceneManager = nullptr;
