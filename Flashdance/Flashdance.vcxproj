@@ -121,6 +121,7 @@
     <ClCompile Include="Engine\EngineFramework\Private\SceneObject.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="Engine\Window\Public\IWindowListener.h" />
     <ClInclude Include="Engine\Core\Public\Debugger.h" />
     <ClInclude Include="Engine\Graphics\Private\D3D12Backend.h" />
     <ClInclude Include="Engine\Graphics\Private\D3D12DeviceManager.h" />
@@ -131,7 +132,6 @@
     <ClInclude Include="Engine\Core\Public\EngineHandles.h" />
     <ClInclude Include="Engine\Graphics\Private\D3D12ResourceManager.h" />
     <ClInclude Include="Engine\App\Private\Engine.h" />
-    <ClInclude Include="Engine\App\Private\EngineContext.h" />
     <ClInclude Include="Engine\App\Public\CreateParams.h" />
     <ClInclude Include="Engine\App\Public\EngineFactory.h" />
     <ClInclude Include="Engine\App\Public\IEngine.h" />

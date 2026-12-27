@@ -3,22 +3,21 @@
 #include <Input\\Private\\InputAdapter.h>
 #include <Input\\Public\\InputEvent.h>
 
-//For passing Engine Context
-#include <App\\Private\\EngineContext.h>
 
+LRESULT CALLBACK MainWindowProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lParam) {
 
-LRESULT CALLBACK MainWindowProc(HWND hwnd, UINT uMsg, WPARAM wParam, LPARAM lParam) {
+	Win32Window* pWindow = (Win32Window*)GetWindowLongPtr(hwnd, GWLP_USERDATA);
 
-	EngineContext* context = (EngineContext*)GetWindowLongPtr(hwnd, GWLP_USERDATA);
-
-	switch (uMsg)
+	switch (msg)
 	{
 	case WM_CREATE:
 	{
+		//Window Create Function passes pointer to the window itself
 		CREATESTRUCT params = *(LPCREATESTRUCT(lParam));
-		void* createPtr = params.lpCreateParams;
-		SetWindowLongPtrW(hwnd, GWLP_USERDATA, (LONG_PTR)createPtr);
-		return 0;
+		Win32Window* pWindow = reinterpret_cast<Win32Window*>(params.lpCreateParams);
+		SetWindowLongPtrW(hwnd, GWLP_USERDATA, (LONG_PTR)pWindow);
+
+		if ( !pWindow ) return DefWindowProcW(hwnd, msg, wParam, lParam);
 	}
 	case WM_INPUT:
 	{
@@ -96,7 +95,8 @@ LRESULT CALLBACK MainWindowProc(HWND hwnd, UINT uMsg, WPARAM wParam, LPARAM lPar
 		//Push event to Window InputSink
 		}
 
-		context->inputSink->OnInputEvent(e);
+		pWindow->inputSink->OnInputEvent(e);
+
 		return 0;
 	}
 	case WM_SIZE:
@@ -108,21 +108,19 @@ LRESULT CALLBACK MainWindowProc(HWND hwnd, UINT uMsg, WPARAM wParam, LPARAM lPar
 			// Resize Window
 			UINT width = LOWORD(lParam);
 			UINT height = HIWORD(lParam);
-			context->pWindow->OnResize(100, 100);
 			return 0;
 		}
 		case SIZE_MINIMIZED:
 		{
-			context->pWindow->OnMinimized();
+			pWindow->listener->OnMinimized();
 			return 0;
 		}
 		case SIZE_MAXIMIZED:
 		{
-			context->pWindow->OnMaximized();
 			return 0;
 		}
 		default:
-			return DefWindowProc(hwnd, uMsg, wParam, lParam);
+			return DefWindowProc(hwnd, msg, wParam, lParam);
 		}
 	}
 
@@ -143,7 +141,7 @@ LRESULT CALLBACK MainWindowProc(HWND hwnd, UINT uMsg, WPARAM wParam, LPARAM lPar
 	}
 	}
 
-	return DefWindowProc(hwnd, uMsg, wParam, lParam);
+	return DefWindowProc(hwnd, msg, wParam, lParam);
 }
 
 void Win32Window::Initialize(const EngineCreateParams& params)
@@ -177,7 +175,7 @@ void Win32Window::Initialize(const EngineCreateParams& params)
 		NULL,
 		NULL,
 		hInstance,
-		params.engineContext);
+		this);
 
 
 		if ( handle == NULL )
@@ -186,8 +184,6 @@ void Win32Window::Initialize(const EngineCreateParams& params)
 		}
 
 		EnableRawInput();
-
-		this->inputSink = (IInputSink*)params.inputSink;
 }
 
 void Win32Window::Show()

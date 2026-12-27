@@ -77,8 +77,9 @@ void TransformationBase::AdjustPositionLocal(const DirectX::XMFLOAT3 dpos)
 
 void TransformationBase::AdjustPositionLocal(const DirectX::XMVECTOR & dpos)
 {
-    DirectX::XMVectorAdd(this->posVec, dpos);
-    DirectX::XMStoreFloat3(&this->pos, this->posVec);
+    DirectX::XMFLOAT3 d;
+    DirectX::XMStoreFloat3(&d, dpos);
+    AdjustPositionLocal(d.x, d.y, d.z);
 }
 
 void TransformationBase::SetRotation(const DirectX::XMVECTOR& rotQuaternion)

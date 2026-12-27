@@ -1,5 +1,6 @@
 #pragma once
 
+#include <vector>
 #include <DirectXMath.h>
 #include <Core\\Public\\EngineHandles.h>
 
@@ -7,5 +8,5 @@
 struct RenderData
 {
 	DirectX::XMMATRIX viewProjMatrix;
-	MeshHandle mesh;
+	std::vector<MeshHandle>* mesh;
 };

@@ -16,9 +16,6 @@ struct LinuxParams
 
 struct EngineCreateParams
 {
-	void* engineContext;
-	void* inputSink;
-
 	union
 	{
 		Win32Params win32;

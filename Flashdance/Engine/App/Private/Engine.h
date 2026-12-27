@@ -14,7 +14,6 @@
 #include <Input\\Private\\InputManager.h>
 
 //Misc
-#include <App\\Private\\EngineContext.h> //For Callback CreateStruct
 #include <Core\\Private\\Timer.h>
 #include <Core\\Public\\Vertex.h>
 
@@ -22,22 +21,29 @@
 #include <Core\\Public\\RenderData.h>
 #include <EngineFramework\\Private\\SceneManager.h>
 #include <Physics\\Private\\PhysicsWorld.h>
+#include <Window\\Public\\IWindowListener.h>
 
 //Refine
 #include <EngineFramework\\Private\\PlayerController.h>
 
 
-class Flashdance : public IEngine
+class Flashdance : public IEngine, public IWindowListener
 {
+	public: //IEngine methods
+	virtual void Initialize(EngineCreateParams& params) override;
+	virtual void Update() override;
+	virtual void Shutdown() override;
 
-public:
-	virtual void Initialize(EngineCreateParams& params);
-	virtual void Update();
-	virtual void Shutdown();
+	public: //IWindowListener methods
+	virtual void OnResize(unsigned int nexX, unsigned int newY) override;
+	virtual void OnCreate() override;
+	virtual void OnMinimized() override;
 
-private:
-MeshHandle mesh = { };
-private:
+	private:
+
+	std::vector<MeshHandle> meshes = { };
+
+	private:
 	//Interfaces
 	std::unique_ptr<IWindow> window = nullptr;
 	std::unique_ptr<IGraphicsBackend> graphics = nullptr;
@@ -53,8 +59,9 @@ private:
 	std::unique_ptr<PlayerController> playerController = nullptr;
 	std::unique_ptr<SceneManager> sceneManager = nullptr;
 
-	EngineContext currentContext = { };
 	void CreateDefaultScene();
+	void UpdateWindowTitle();
+	void EvaluateActionQueue();
 };
 
 

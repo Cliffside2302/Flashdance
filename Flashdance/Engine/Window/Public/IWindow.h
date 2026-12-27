@@ -2,6 +2,7 @@
 
 
 #include <App\\Public\\CreateParams.h>
+#include <Window\\Public\\IWindowListener.h>
 #include <Input\\Public\\IInputSink.h>
 #include <string>
 
@@ -22,6 +23,5 @@ class IWindow
 	virtual NativeWindowHandle GetNativeWindowHandle() const = 0;
 
 	virtual void SetInputSink(IInputSink* sink) = 0;
-
-
+	virtual void SetWindowListener(IWindowListener* listener) = 0;
 };

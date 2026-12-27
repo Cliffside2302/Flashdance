@@ -50,22 +50,27 @@ void D3D12Renderer::Render(const RenderData& data)
 	this->BeginFrame();
 
 	//TODO: Lookup Meshes and extract their VB and IB
-	D3D12Mesh* mesh1 = meshManager->LookupMesh(data.mesh);
-	if ( mesh1 == nullptr ) //nothing to draw
+	for ( MeshHandle h : *data.mesh )
 	{
-		this->EndFrame();
-		return;
+		D3D12Mesh* pMesh = meshManager->LookupMesh(h);
+		if ( pMesh == nullptr ) //nothing to draw
+		{
+			this->EndFrame();
+			return;
+		}
+		std::uint32_t buffersize = pMesh->vertexCount * pMesh->vertexStride;
+
+		D3D12_VERTEX_BUFFER_VIEW view = { .BufferLocation = pMesh->vertexBuffer->GetGPUVirtualAddress(), .SizeInBytes = buffersize, .StrideInBytes = pMesh->vertexStride };
+
+		graphicsList->SetGraphicsRoot32BitConstants(0, 16, &data.viewProjMatrix, 0);
+
+		graphicsList->IASetPrimitiveTopology(D3D_PRIMITIVE_TOPOLOGY_TRIANGLELIST);
+		graphicsList->IASetVertexBuffers(0, 1, &view);
+		graphicsList->DrawInstanced(pMesh->vertexCount, 1, 0, 0); //TODO: same here
 	}
 
-	std::uint32_t buffersize = mesh1->vertexCount * mesh1->vertexStride;
 
-	D3D12_VERTEX_BUFFER_VIEW view = { .BufferLocation = mesh1->vertexBuffer->GetGPUVirtualAddress(), .SizeInBytes = buffersize, .StrideInBytes = mesh1->vertexStride };
 
-	graphicsList->SetGraphicsRoot32BitConstants(0, 16, &data.viewProjMatrix, 0);
-
-	graphicsList->IASetPrimitiveTopology(D3D_PRIMITIVE_TOPOLOGY_TRIANGLELIST);
-	graphicsList->IASetVertexBuffers(0, 1, &view);
-	graphicsList->DrawInstanced(mesh1->vertexCount, 1, 0, 0); //TODO: same here
 
 
 	this->EndFrame();
