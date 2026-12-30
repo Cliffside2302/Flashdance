@@ -10,7 +10,6 @@
 class IWindow
 {
 	public:
-	virtual ~IWindow() = default;
 
 	virtual void Initialize(const EngineCreateParams& params) = 0;
 	virtual void Show() = 0;

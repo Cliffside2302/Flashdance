@@ -38,7 +38,6 @@ void Flashdance::Initialize(EngineCreateParams& params)
 	//Initialize Scene Manager
 	sceneManager = std::make_unique<SceneManager>();
 	sceneManager->Initialize();
-	sceneManager->CreateObject(); //dummy for the moment
 
 	//Create the default origin/Spawn
 	CreateDefaultScene();

@@ -17,7 +17,7 @@ LRESULT CALLBACK MainWindowProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lPara
 		Win32Window* pWindow = reinterpret_cast<Win32Window*>(params.lpCreateParams);
 		SetWindowLongPtrW(hwnd, GWLP_USERDATA, (LONG_PTR)pWindow);
 
-		if ( !pWindow ) return DefWindowProcW(hwnd, msg, wParam, lParam);
+		return DefWindowProcW(hwnd, msg, wParam, lParam);
 	}
 	case WM_INPUT:
 	{

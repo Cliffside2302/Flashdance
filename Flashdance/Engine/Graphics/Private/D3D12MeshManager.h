@@ -9,7 +9,6 @@
 #include <wrl\\client.h>
 
 
-
 //Find out wich D3D12 memebers are worth storing (Device maybe)
 class D3D12MeshManager : public IMesh
 {
@@ -24,6 +23,7 @@ class D3D12MeshManager : public IMesh
 	void EndFrame(); //Cleans up and releases flagged resources
 
 	D3D12Mesh* LookupMesh(MeshHandle handle); //Returns pointer to resource
+
 
 	private:
 	ID3D12Device8* pDevice = nullptr;
