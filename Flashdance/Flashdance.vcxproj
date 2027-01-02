@@ -96,7 +96,6 @@
     <ClCompile Include="Engine\Graphics\Private\D3D12DeviceManager.cpp" />
     <ClCompile Include="Engine\Graphics\Private\D3D12MeshManager.cpp" />
     <ClCompile Include="Engine\Graphics\Private\D3D12Renderer.cpp" />
-    <ClCompile Include="Engine\Graphics\Private\D3D12ResourceWrapper.cpp" />
     <ClCompile Include="Engine\Graphics\Private\D3D12ResourceManager.cpp" />
     <ClCompile Include="Engine\App\Private\Engine.cpp" />
     <ClCompile Include="Engine\App\Private\EngineFactory.cpp" />
@@ -118,16 +117,15 @@
     <ClCompile Include="Engine\Core\Private\Vertex.cpp" />
     <ClCompile Include="Engine\Physics\Private\PhysicsWorld.cpp" />
     <ClCompile Include="Engine\EngineFramework\Private\SceneManager.cpp" />
-    <ClCompile Include="Engine\EngineFramework\Private\SceneObject.cpp" />
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="Engine\Core\Public\ManagerTemplate.h" />
+    <ClInclude Include="Engine\Core\Public\HandlePoolTemplate.h" />
+    <ClInclude Include="Engine\Graphics\Private\D3D12Mesh.h" />
     <ClInclude Include="Engine\Window\Public\IWindowListener.h" />
     <ClInclude Include="Engine\Core\Public\Debugger.h" />
     <ClInclude Include="Engine\Graphics\Private\D3D12Backend.h" />
     <ClInclude Include="Engine\Graphics\Private\D3D12DeviceManager.h" />
     <ClInclude Include="Engine\Graphics\Private\D3D12MeshManager.h" />
-    <ClInclude Include="Engine\Graphics\Private\D3D12Mesh.h" />
     <ClInclude Include="Engine\Graphics\Private\D3D12Renderer.h" />
     <ClInclude Include="Engine\Graphics\Private\D3D12ResourceWrapper.h" />
     <ClInclude Include="Engine\Core\Public\EngineHandles.h" />

@@ -81,6 +81,7 @@ void Flashdance::OnMinimized()
 void Flashdance::CreateDefaultScene()
 {
 	IMesh& meshManager = graphics->Mesh();
+	MeshHandle handle = meshManager.Create();
 
 	//TODO: import vertex data stream here for meshes
 	VertexPos floor[] = {

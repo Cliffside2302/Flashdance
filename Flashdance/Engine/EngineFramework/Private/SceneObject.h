@@ -16,12 +16,9 @@
 //Holds only transforms and Handles to components
 struct SceneObject
 {
-	public:
-
+	SceneObject() = default;
 	bool requestDestroy = false;
-
-	private:
-
 	MeshHandle meshComponent = { }; //Handles to vertex and index buffer views residing on the gpu - also the mesh itself
 	RigidBodyHandle rigidBodyComponent = { }; //Handled by Physics and holds positional data
+	//Texture Handle
 };

@@ -6,7 +6,7 @@
 // CPU Data in manager is kept separate from GPU data (meshes, buffers, etc)
 ///////////////////////////////////////////////////////////////////////////////////////
 
-
+#include <Core\\Public\\HandlePoolTemplate.h>
 #include "SceneObject.h"
 
 //Manages all the object in a scene and owns them
@@ -20,10 +20,6 @@ class SceneManager
 	void DestroyObject(ObjectHandle handle); //Flags an object as to be destroyed in EndFrame()
 
 	private:
-
-	//TODO: These 3 could be make into a template since its very useful in this engine
-	std::vector<SceneObject> objectCollection = { }; //Stores the scene objects - index is the same as its handle in slots
-	std::vector<ObjectHandle> handles = { }; //Store all handles to the scene Objects
-	std::vector<unsigned int> freeSlots; //Stores the free slots of objectCollection and thus slots
+	HandlePool<SceneObject, ObjectHandle> pool = { };
 };
 

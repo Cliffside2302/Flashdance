@@ -5,7 +5,7 @@
 #include "D3D12Mesh.h"
 
 #include <Graphics\\Public\\IMesh.h>
-
+#include <Core\\Public\\HandlePoolTemplate.h>
 #include <wrl\\client.h>
 
 
@@ -16,6 +16,7 @@ class D3D12MeshManager : public IMesh
 	public:
 	virtual MeshHandle CreateMesh(void* data, unsigned int count, unsigned int stride) override;
 	virtual void DestroyMesh(MeshHandle handle) override; //Flags resource to be destroyed - TODO: Use fences here
+	virtual MeshHandle Create();
 
 	//D3D12 Implementation
 	public:
@@ -29,8 +30,6 @@ class D3D12MeshManager : public IMesh
 	ID3D12Device8* pDevice = nullptr;
 	HRESULT hr = S_OK;
 
-	std::vector<MeshHandle> handles = { }; //Handles to the meshes
-	std::vector<std::uint32_t> freeSlots = { };
-	std::vector<D3D12Mesh> meshes; //Mesh wrappers that contain buffers directly
+	HandlePool<D3D12Mesh, MeshHandle> pool = { };
 };
 

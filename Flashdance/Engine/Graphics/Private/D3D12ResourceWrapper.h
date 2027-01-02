@@ -11,12 +11,6 @@
 // Can get flagged by owner to be destroyed/released after next frame
 class D3D12ResourceWrapper
 {
-	public:
-	void Create();
-	void Destroy(); //Flags resource for release
-
-	private:
 	ID3D12Resource* pResource = nullptr;
-	bool shouldDestroy = false;
 };
 

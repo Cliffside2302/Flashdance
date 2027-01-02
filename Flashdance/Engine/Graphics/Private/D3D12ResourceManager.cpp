@@ -8,49 +8,28 @@ void D3D12ResourceManager::Initialize(ID3D12Device8* pDevice)
 
 ResourceHandle D3D12ResourceManager::CreateResource()
 {
-    std::uint32_t ind = 0;
-    std::uint32_t gen = 0;
-
-    if ( freeSlots.empty() )
-    {
-        resources.push_back(D3D12ResourceWrapper());
-        ind = resources.size() - 1;
-        gen = 1;
-        handles.push_back(ResourceHandle(ind, gen));
-    }
-    else //Free slots available
-    {
-        ind = freeSlots.back();
-        freeSlots.pop_back();
-        gen = handles.at(ind).generation;
-
-        resources.at(ind) = D3D12ResourceWrapper();
-    }
-
-    return ResourceHandle{ .index = ind, .generation = gen };
+    ResourceHandle handle = handlePool.Add();
+    D3D12ResourceWrapper* ptr = handlePool.LookupHandle(handle);
+    
+    //this->pDevice->CreateCommittedResource();
+    
+    return handle;
 }
 
 void D3D12ResourceManager::EndFrame()
 {
-    
+    handlePool.EndFrame();
 
 }
 
 void D3D12ResourceManager::DestroyResource(ResourceHandle handle)
 {
-    D3D12ResourceWrapper* pResource = Lookup(handle);
-    if ( pResource ) pResource->Destroy();
-
-    //TODO: give error
+    handlePool.DestroyHandle(handle);
 }
 
 D3D12ResourceWrapper* D3D12ResourceManager::Lookup(ResourceHandle handle)
 {
-    //Check handle is valid and not out of bounds
-    if ( handle.index >= handles.size() ) return nullptr;
-    if ( handle.generation != handles.at(handle.index).generation ) return nullptr; //Handle is stale
-
-    return &resources.at(handle.index);
+    return handlePool.LookupHandle(handle);
 }
 
 void D3D12ResourceManager::CreateHeaps()

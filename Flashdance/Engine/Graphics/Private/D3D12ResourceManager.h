@@ -3,7 +3,7 @@
 #include "D3D12ResourceWrapper.h"
 #include <Core\\Public\\EngineHandles.h>
 
-
+#include <Core\\Public\\HandlePoolTemplate.h>
 #include <Graphics\\Public\\IResource.h>
 
 // Handles resource management on the GPU side like loading, unloading, deleting and streaming
@@ -26,10 +26,8 @@ class D3D12ResourceManager : public IResource
 	HRESULT hr = S_OK;
 	ID3D12Heap* resourceHeap;
 	ID3D12Heap* uploadHeap;
-
-	std::vector<ResourceHandle> handles = { }; //Virtual Handles to all GPU resources
-	std::vector<std::uint32_t> freeSlots = { };
-	std::vector<D3D12ResourceWrapper> resources; //All resources like buffers, textures, etc
+	
+	HandlePool<D3D12ResourceWrapper, ResourceHandle> handlePool;
 
 	private:
 	void CreateHeaps();

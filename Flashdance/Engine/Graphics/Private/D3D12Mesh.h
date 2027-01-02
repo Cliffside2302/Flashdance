@@ -8,6 +8,9 @@
 // Contains 2 optional ptr: Index and Vertex Buffer
 struct D3D12Mesh
 {
+
+	D3D12Mesh() = default;
+	
 	bool requestDestroy = false;
 
 	Microsoft::WRL::ComPtr<ID3D12Resource> vertexBuffer;

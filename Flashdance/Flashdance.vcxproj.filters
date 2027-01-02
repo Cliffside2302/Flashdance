@@ -63,13 +63,7 @@
     <ClCompile Include="Engine\EngineFramework\Private\SceneManager.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="Engine\EngineFramework\Private\SceneObject.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
     <ClCompile Include="Engine\Graphics\Private\D3D12ResourceManager.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="Engine\Graphics\Private\D3D12ResourceWrapper.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="Engine\Graphics\Private\D3D12MeshManager.cpp">
@@ -173,9 +167,6 @@
     <ClInclude Include="Engine\Graphics\Private\D3D12ResourceWrapper.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="Engine\Graphics\Private\D3D12Mesh.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
     <ClInclude Include="Engine\Graphics\Private\D3D12MeshManager.h">
       <Filter>Header Files</Filter>
     </ClInclude>
@@ -200,7 +191,10 @@
     <ClInclude Include="Engine\Window\Public\IWindowListener.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="Engine\Core\Public\ManagerTemplate.h">
+    <ClInclude Include="Engine\Core\Public\HandlePoolTemplate.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="Engine\Graphics\Private\D3D12Mesh.h">
       <Filter>Header Files</Filter>
     </ClInclude>
   </ItemGroup>
